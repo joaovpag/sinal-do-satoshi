@@ -174,6 +174,7 @@ def processar(dados, agora):
     for chave, faixa, titulo, texto, prio in enviar:
         if not topico:
             print(f"[alerta, push desligado] {titulo} — {texto}")
+            novo_estado.pop(chave, None)  # sem push configurado, não marca como avisado
             continue
         try:
             enviar_ntfy(topico, titulo, texto, prio)
