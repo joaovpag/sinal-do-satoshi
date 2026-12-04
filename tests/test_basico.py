@@ -105,3 +105,47 @@ class TestSinal(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAlertas(Base):
+    def _velas(self, agora, inicio, fim):
+        from src import historico
+        from src.coletores.preco import CAMPOS
+        base = agora - agora % 900 - 900
+        linhas = []
+        for i, preco in enumerate([inicio] * 8 + [fim]):
+            ts = base - (8 - i) * 900
+            linhas.append({"ts": historico.iso(ts), "ts_unix": ts, "open": preco, "high": preco,
+                           "low": preco, "close": preco, "volume": 1, "fonte": "coinbase"})
+        historico.gravar("preco_15m", linhas, CAMPOS, ("ts_unix",))
+
+    def test_queda_1h_e_24h(self):
+        from src import alertas
+        agora = 1800000000
+        self._velas(agora, 50000, 47000)  # -6% em 1h
+        dados = {"preco_usd": 47000, "atraso_dados_min": 15, "variacao_24h_pct": -10.6,
+                 "derivativos": {"funding_8h_medio": 0.0001}}
+        c = {x[0]: x for x in alertas.candidatos(dados, agora)}
+        self.assertEqual(c["queda_1h"][1], 2)
+        self.assertEqual(c["queda_24h"][1], 2)
+        self.assertNotIn("funding_alto", c)
+
+    def test_nao_repete_e_aprofunda(self):
+        from src import alertas
+        a = [("queda_24h", 1, "t", "x", 4)]
+        env, est = alertas.filtrar(a, {}, 1000)
+        self.assertEqual(len(env), 1)
+        env, est = alertas.filtrar(a, est, 2000)
+        self.assertEqual(env, [])
+        env, est = alertas.filtrar([("queda_24h", 2, "t", "x", 5)], est, 3000)
+        self.assertEqual(len(env), 1)
+        env, est = alertas.filtrar(a, est, 3000 + alertas.REPETIR_APOS_S)
+        self.assertEqual(len(env), 1)
+        env, est = alertas.filtrar([], est, 9999999)
+        self.assertEqual(est, {})
+
+    def test_dado_velho_nao_alerta(self):
+        from src import alertas
+        dados = {"preco_usd": 47000, "atraso_dados_min": 300, "variacao_24h_pct": -12,
+                 "derivativos": {"funding_8h_medio": 0.001}}
+        self.assertEqual(alertas.candidatos(dados, 1800000000), [])

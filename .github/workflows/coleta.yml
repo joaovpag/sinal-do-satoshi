@@ -53,6 +53,8 @@ jobs:
           fi
 
       - name: Coletar
+        env:
+          NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
         run: python -m src.coletar
 
       - name: Salvar dados

@@ -212,4 +212,24 @@ Dados que mudam devagar (macro, on-chain, ETFs) são atualizados 1x por dia ou p
 
 ---
 
+## 14. Alertas de movimento (antecipados em 04/12/2026)
+
+Antes do sinal calibrado existir, o push do ntfy já avisa **fatos medidos**, nunca previsões:
+
+| Alerta | Regra | Prioridade |
+|---|---|---|
+| Preço em 1h | A cada 3% de queda ou alta | Queda: alta; alta: normal |
+| Preço em 24h | A cada 5% de queda ou alta (5, 10, 15...) | Queda de 10%+: máxima |
+| Funding médio | ≥ 0,05% ou ≤ -0,03% por 8h | Alta |
+| Open interest total | Variação de 8%+ em ~4h | Alta |
+
+- Um alerta só se repete se o movimento aprofundar para a faixa seguinte, ou depois de 6h.
+- Dado com mais de 45 min de atraso não gera alerta (não repetir dado velho como novo).
+- Toda mensagem diz que é fato medido, não sinal de compra ou venda.
+- Quando o sinal calibrado existir (etapa 3), a regra do push da seção 13 passa a valer junto com estes alertas.
+
+Motivo: em 04/12/2026 o BTC caiu ~10,6% em 24h e o sistema não tinha como avisar. Alertas de fato não exigem backtest e não criam confiança falsa.
+
+---
+
 *Versão base v0.1 fechada em 25/10/2026. Próxima etapa: Fundação (seção 12, item 1).*

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Satoshi">
+<title>Sinal do Satoshi</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22cc; --txt:#e6edf3; --mut:#8b949e; --linha:#30363d;
+          --verde:#3fb950; --verm:#f85149; --amar:#d29922; --cinza:#6e7681; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:-apple-system,system-ui,"Segoe UI",sans-serif; background:var(--bg); color:var(--txt);
+         min-height:100vh; padding:max(20px,env(safe-area-inset-top)) 16px 40px; }
+  svg.fundo { position:fixed; inset:0; width:100%; height:100%; z-index:-1; opacity:.55; }
+  main { max-width:520px; margin:0 auto; display:grid; gap:14px; }
+  .card { background:var(--card); border:1px solid var(--linha); border-radius:14px; padding:16px;
+          backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  h1 { font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); font-weight:600; }
+  .preco { font-size:44px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:6px; }
+  .vars { display:flex; gap:16px; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .neg { color:var(--verm); } .pos { color:var(--verde); }
+  .rot { color:var(--mut); font-size:13px; }
+  .sinais { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .sinal { text-align:center; border-radius:10px; padding:12px 6px; background:#21262d; }
+  .sinal b { display:block; font-size:18px; margin:4px 0; color:var(--cinza); }
+  .teste { font-size:13px; color:var(--amar); margin-top:10px; line-height:1.4; }
+  .alerta { border-left:3px solid var(--verm); padding:6px 10px; margin-top:8px; }
+  .alerta p { color:var(--mut); font-size:14px; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; font-size:14px; }
+  dd { text-align:right; font-variant-numeric:tabular-nums; }
+  .rodape { font-size:12px; color:var(--mut); text-align:center; line-height:1.5; }
+  .velho { color:var(--amar); }
+</style>
+</head>
+<body>
+<svg class="fundo" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <polygon points="0,0 180,0 60,160" fill="#1b2230"/><polygon points="180,0 400,0 300,140" fill="#161d2a"/>
+  <polygon points="60,160 180,0 300,140" fill="#121826"/><polygon points="0,0 60,160 0,300" fill="#0f1520"/>
+  <polygon points="300,140 400,0 400,320" fill="#1a1f2b"/><polygon points="60,160 300,140 200,360" fill="#141a26"/>
+  <polygon points="0,300 60,160 200,360" fill="#1c2333"/><polygon points="300,140 400,320 200,360" fill="#111723"/>
+  <polygon points="0,300 200,360 0,560" fill="#121928"/><polygon points="200,360 400,320 400,600" fill="#182032"/>
+  <polygon points="0,560 200,360 260,620" fill="#0f1420"/><polygon points="200,360 400,600 260,620" fill="#151c2b"/>
+  <polygon points="0,560 260,620 0,800" fill="#1a2130"/><polygon points="260,620 400,600 400,800" fill="#10161f"/>
+  <polygon points="0,800 260,620 400,800" fill="#141b29"/><polygon points="240,90 270,60 300,140" fill="#f7931a22"/>
+</svg>
+<main>
+  <section class="card">
+    <h1>Bitcoin · USD</h1>
+    <div class="preco" id="preco">…</div>
+    <div class="vars">
+      <span><span class="rot">1h </span><span id="v1">–</span></span>
+      <span><span class="rot">24h </span><span id="v24">–</span></span>
+    </div>
+  </section>
+
+  <section class="card" id="caixa-alertas" hidden>
+    <h1>Alertas agora</h1>
+    <div id="alertas"></div>
+  </section>
+
+  <section class="card">
+    <h1>Sinal</h1>
+    <div class="sinais" id="sinais"></div>
+    <p class="teste">Em teste: o sinal só sai do SEGURA depois do backtest (etapa 3). Até lá, nenhum COMPRA ou VENDE aqui tem confiança medida.</p>
+  </section>
+
+  <section class="card">
+    <h1>Derivativos</h1>
+    <dl id="deriv"></dl>
+  </section>
+
+  <p class="rodape" id="rodape">Carregando…</p>
+  <p class="rodape">Uso pessoal. Não é recomendação de investimento.</p>
+</main>
+<script>
+const URL_SINAL = "https://raw.githubusercontent.com/joaovpag/sinal-do-satoshi/dados/signal.json";
+const usd = n => n == null ? "–" : "US$ " + n.toLocaleString("pt-BR", {maximumFractionDigits: 0});
+function pct(el, v) {
+  el.textContent = v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(2).replace(".", ",") + "%";
+  el.className = v == null ? "" : v < 0 ? "neg" : "pos";
+}
+function el(tag, attrs, ...filhos) {
+  const e = document.createElement(tag);
+  Object.assign(e, attrs || {});
+  filhos.forEach(f => e.append(f));
+  return e;
+}
+async function carregar() {
+  try {
+    const r = await fetch(URL_SINAL + "?t=" + Date.now(), {cache: "no-store"});
+    const d = await r.json();
+    document.getElementById("preco").textContent = usd(d.preco_usd);
+    pct(document.getElementById("v1"), d.variacao_1h_pct);
+    pct(document.getElementById("v24"), d.variacao_24h_pct);
+
+    const caixa = document.getElementById("caixa-alertas"), lista = document.getElementById("alertas");
+    lista.replaceChildren(...(d.alertas || []).map(a => el("div", {className: "alerta"},
+      el("b", {textContent: a.titulo}), el("p", {textContent: a.texto}))));
+    caixa.hidden = !(d.alertas && d.alertas.length);
+
+    const nomes = {curto: "24h", medio: "7 dias", longo: "30–90d"};
+    document.getElementById("sinais").replaceChildren(...Object.entries(d.sinais).map(([k, s]) =>
+      el("div", {className: "sinal"}, el("span", {className: "rot", textContent: nomes[k] || k}),
+         el("b", {textContent: s.acao}), el("span", {className: "rot", textContent: "nível " + s.nivel}))));
+
+    const dv = d.derivativos || {};
+    const linhas = [["Funding médio (8h)", dv.funding_8h_medio == null ? "–" : (dv.funding_8h_medio * 100).toFixed(4).replace(".", ",") + "%"],
+                    ["Open interest", dv.oi_btc_total == null ? "–" : Math.round(dv.oi_btc_total).toLocaleString("pt-BR") + " BTC"]];
+    Object.entries(dv.por_fonte || {}).forEach(([f, v]) =>
+      linhas.push([f, v.funding_8h == null ? "–" : (v.funding_8h * 100).toFixed(4).replace(".", ",") + "%"]));
+    document.getElementById("deriv").replaceChildren(...linhas.flatMap(([a, b]) =>
+      [el("dt", {className: "rot", textContent: a}), el("dd", {textContent: b})]));
+
+    const quando = new Date(d.atualizado_em), min = Math.round((Date.now() - quando) / 60000);
+    const rod = document.getElementById("rodape");
+    rod.textContent = "Atualizado há " + min + " min (" + quando.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"}) + ")" +
+      (d.fontes_fora_do_ar.length ? " · fora do ar: " + d.fontes_fora_do_ar.join(", ") : "");
+    rod.className = "rodape" + (min > 45 ? " velho" : "");
+    if (min > 45) rod.textContent += " · dados atrasados";
+  } catch (e) {
+    document.getElementById("rodape").textContent = "Não consegui ler o signal.json agora. Tentando de novo em 1 min.";
+  }
+}
+carregar();
+setInterval(carregar, 60000);
+</script>
+</body>
+</html>

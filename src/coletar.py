@@ -4,7 +4,7 @@ Uso: DATA_DIR=dados python -m src.coletar
 """
 import time
 
-from src import historico, sinal
+from src import alertas, historico, sinal
 from src.coletores import derivativos, preco
 
 
@@ -24,6 +24,12 @@ def main():
     print(f"derivativos: {[l['fonte'] for l in linhas]} ok; erros: {erros}")
 
     dados = sinal.montar(agora, status_preco, linhas, erros, time.time() - inicio)
+    dados["variacao_1h_pct"] = alertas.variacao_1h(agora)
+    try:
+        dados["alertas"] = alertas.processar(dados, agora)
+    except Exception as e:  # alerta nunca derruba a coleta
+        historico.registrar_falha("alertas", "alertas", e, agora)
+        dados["alertas"] = []
     sinal.salvar(dados)
     print(f"preço atual: {dados['preco_usd']} | fora do ar: {dados['fontes_fora_do_ar']}")
 

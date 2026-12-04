@@ -176,3 +176,9 @@ Conclusão: o histórico de funding da Deribit (7 anos) resolve a preocupação 
 - [ ] Passo 8: GitHub Pages. Enquanto isso, o `signal.json` fica em
   `https://raw.githubusercontent.com/joaovpag/sinal-do-satoshi/dados/signal.json`.
 - [ ] Passo 9–10: observar 7 dias.
+
+### Diagnóstico de 04/12/2026
+- O agendamento do GitHub quase parou: novembro teve 661 coletas de ~2.880 esperadas (23%); dezembro, 6 coletas em 4 dias (uma por dia).
+- O preço se recupera sozinho (a Coinbase devolve as velas que faltaram), mas **funding e open interest não**: cada coleta perdida é um buraco permanente.
+- Decisão: o passo 10 (agendador externo gratuito, cron-job.org chamando o workflow a cada 15 min) virou urgente. Passo a passo no README.
+- Antecipados da etapa 4: alertas de movimento (documento base, seção 14), página no GitHub Pages (`docs/index.html`) e widget do Scriptable (`widget/`). O sinal continua SEGURA nível 1 até o backtest.
