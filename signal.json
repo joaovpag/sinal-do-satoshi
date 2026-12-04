@@ -1,12 +1,12 @@
 {
   "versao": "0.1-fundacao",
   "status": "em_teste",
-  "atualizado_em": "2026-12-04T23:36:13Z",
-  "preco_usd": 44793.84,
+  "atualizado_em": "2026-12-04T23:51:33Z",
+  "preco_usd": 45774.75,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-04T23:15:00Z",
-  "atraso_dados_min": 21,
-  "variacao_24h_pct": -15.03,
+  "ultima_vela_15m": "2026-12-04T23:30:00Z",
+  "atraso_dados_min": 22,
+  "variacao_24h_pct": -13.55,
   "regime": null,
   "sinais": {
     "curto": {
@@ -34,45 +34,45 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 1.36773e-05,
-        "oi_btc": 33349.85840000012,
-        "oi_usd": 1505849491.3210454
+        "funding_8h": -5.4436e-06,
+        "oi_btc": 33322.35380000011,
+        "oi_usd": 1506050431.286325
       },
       "deribit": {
-        "funding_8h": -0.00028666,
-        "oi_btc": 20682.01792859657,
-        "oi_usd": 932482490.0
+        "funding_8h": -0.00031551,
+        "oi_btc": 20681.115839533144,
+        "oi_usd": 931762650.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 48428.9010600001,
-        "oi_usd": 2189228472.4173045
+        "oi_btc": 48831.8919,
+        "oi_usd": 2208519974.9613
       }
     },
-    "funding_8h_medio": -5.766e-05,
-    "oi_btc_total": 102460.78
+    "funding_8h_medio": -7.365e-05,
+    "oi_btc_total": 102835.36
   },
   "placar": null,
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 0.8,
+    "duracao_s": 1.2,
     "velas_novas": {
-      "15m": 0,
+      "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -6.73,
+  "variacao_1h_pct": -3.23,
   "alertas": [
     {
       "tipo": "queda_1h",
-      "titulo": "BTC caiu -6,7% em 1h",
-      "texto": "Agora: US$ 44.794."
+      "titulo": "BTC caiu -3,2% em 1h",
+      "texto": "Agora: US$ 45.775."
     },
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -15,0% em 24h",
-      "texto": "Agora: US$ 44.794."
+      "titulo": "BTC caiu -13,6% em 24h",
+      "texto": "Agora: US$ 45.775."
     }
   ]
 }
