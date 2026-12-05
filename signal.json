@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-05T05:00:29Z",
-  "preco_usd": 44493.48,
+  "atualizado_em": "2026-12-05T05:15:20Z",
+  "preco_usd": 44730.13,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-05T04:45:00Z",
+  "ultima_vela_15m": "2026-12-05T05:00:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -13.7,
+  "variacao_24h_pct": -12.88,
   "regime": null,
   "sinais": {
     "curto": {
@@ -72,23 +72,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 2.46218e-05,
-        "oi_btc": 33292.97120000008,
-        "oi_usd": 1482612581.3697636
+        "funding_8h": 1.89558e-05,
+        "oi_btc": 33247.29810000009,
+        "oi_usd": 1486732728.056944
       },
       "deribit": {
-        "funding_8h": -0.00102257,
-        "oi_btc": 21163.900754593506,
-        "oi_usd": 939818780.0
+        "funding_8h": -0.00104297,
+        "oi_btc": 21095.38492193648,
+        "oi_usd": 942236970.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 49774.85816,
-        "oi_usd": 2216275334.4321604
+        "oi_btc": 49555.90198,
+        "oi_usd": 2218419508.03668
       }
     },
-    "funding_8h_medio": -0.00029932,
-    "oi_btc_total": 104231.73
+    "funding_8h_medio": -0.000308,
+    "oi_btc_total": 103898.59
   },
   "placar": {
     "modelo": "A1",
@@ -139,19 +139,24 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.6,
+    "duracao_s": 1.5,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 1.01,
+  "variacao_1h_pct": 0.23,
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -13,7% em 24h",
-      "texto": "Agora: US$ 44.493."
+      "titulo": "BTC caiu -12,9% em 24h",
+      "texto": "Agora: US$ 44.730."
+    },
+    {
+      "tipo": "funding_negativo",
+      "titulo": "Funding muito negativo",
+      "texto": "Média -0.031% por 8h: muita gente alavancada vendendo."
     }
   ]
 }
