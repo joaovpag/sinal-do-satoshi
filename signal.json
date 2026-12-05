@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-05T10:45:21Z",
-  "preco_usd": 44335.4,
+  "atualizado_em": "2026-12-05T11:00:30Z",
+  "preco_usd": 44049.86,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-05T10:30:00Z",
-  "atraso_dados_min": 15,
-  "variacao_24h_pct": -14.0,
+  "ultima_vela_15m": "2026-12-05T10:45:00Z",
+  "atraso_dados_min": 16,
+  "variacao_24h_pct": -13.9,
   "regime": null,
   "sinais": {
     "curto": {
@@ -25,7 +25,7 @@
       "risco_queda": {
         "queda_pct": 3,
         "janela": "24h",
-        "chance": 0.526,
+        "chance": 0.528,
         "normal": 0.25,
         "fonte": "B1 (probabilidade calibrada, validada fora da amostra)",
         "acima_da_faixa_validada": true
@@ -48,7 +48,7 @@
       "risco_queda": {
         "queda_pct": 7,
         "janela": "7 dias",
-        "chance": 0.449,
+        "chance": 0.452,
         "normal": 0.293,
         "fonte": "B1 (probabilidade calibrada, validada fora da amostra)",
         "acima_da_faixa_validada": true
@@ -84,23 +84,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -1.94185e-05,
-        "oi_btc": 32744.8488000001,
-        "oi_usd": 1453006822.7116845
+        "funding_8h": -9.2541e-06,
+        "oi_btc": 32145.05730000011,
+        "oi_usd": 1425440420.9112048
       },
       "deribit": {
-        "funding_8h": -0.00063849,
-        "oi_btc": 22960.24503903848,
-        "oi_usd": 1017136100.0
+        "funding_8h": -0.00063525,
+        "oi_btc": 23004.026137993766,
+        "oi_usd": 1016690540.0
       },
       "hyperliquid": {
-        "funding_8h": 0.0001,
-        "oi_btc": 49109.82052,
-        "oi_usd": 2179935823.06228
+        "funding_8h": 0.0002236048,
+        "oi_btc": 49673.67198,
+        "oi_usd": 2200444321.37004
       }
     },
-    "funding_8h_medio": -0.00018597,
-    "oi_btc_total": 104814.91
+    "funding_8h_medio": -0.0001403,
+    "oi_btc_total": 104822.76
   },
   "placar": {
     "modelo": "A1",
@@ -151,19 +151,19 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.6,
+    "duracao_s": 1.4,
     "velas_novas": {
       "15m": 1,
-      "1h": 0,
+      "1h": 1,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.3,
+  "variacao_1h_pct": -0.52,
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -14,0% em 24h",
-      "texto": "Agora: US$ 44.335."
+      "titulo": "BTC caiu -13,9% em 24h",
+      "texto": "Agora: US$ 44.050."
     }
   ]
 }
