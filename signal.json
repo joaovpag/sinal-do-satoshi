@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-05T19:42:04Z",
-  "preco_usd": 43173.71,
+  "atualizado_em": "2026-12-05T19:45:21Z",
+  "preco_usd": 42849.26,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-05T19:15:00Z",
-  "atraso_dados_min": 27,
-  "variacao_24h_pct": -12.59,
+  "ultima_vela_15m": "2026-12-05T19:30:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": -12.68,
   "regime": null,
   "sinais": {
     "curto": {
@@ -195,23 +195,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.54508e-05,
-        "oi_btc": 31622.172200000077,
-        "oi_usd": 1354377635.3260033
+        "funding_8h": 3.63261e-05,
+        "oi_btc": 31703.878300000077,
+        "oi_usd": 1360369032.4233832
       },
       "deribit": {
-        "funding_8h": -0.00118701,
-        "oi_btc": 22584.125551875022,
-        "oi_usd": 965618390.0
+        "funding_8h": -0.00118644,
+        "oi_btc": 22548.368473456103,
+        "oi_usd": 965874020.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 50259.59818,
-        "oi_usd": 2151261580.89854
+        "oi_btc": 50207.69582,
+        "oi_usd": 2154964512.2902203
       }
     },
-    "funding_8h_medio": -0.00035052,
-    "oi_btc_total": 104465.9
+    "funding_8h_medio": -0.00035004,
+    "oi_btc_total": 104459.94
   },
   "placar": {
     "modelo": "A1",
@@ -272,14 +272,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.5,
+    "duracao_s": 1.4,
     "velas_novas": {
-      "15m": 0,
+      "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -1.81,
+  "variacao_1h_pct": -1.22,
   "carteira": {
     "btc_pct": 0.0,
     "usdt_pct": 100.0,
@@ -290,8 +290,8 @@
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -12,6% em 24h",
-      "texto": "Agora: US$ 43.174."
+      "titulo": "BTC caiu -12,7% em 24h",
+      "texto": "Agora: US$ 42.849."
     },
     {
       "tipo": "funding_negativo",
