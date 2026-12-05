@@ -90,6 +90,26 @@ def calcular(agora):
     return sinais, _placar(calib), f24
 
 
+def contexto(agora):
+    """Valores atuais das famílias diárias. Só informação: no modelo A1 (o validado) elas não entram no sinal."""
+    try:
+        dia = diarios.Diarios()
+    except Exception:
+        return None
+    oc, mc, st = dia.em("onchain", agora), dia.em("macro", agora), dia.em("sentimento", agora)
+    def r(x, n=4):
+        return None if x is None else round(x, n)
+    return {
+        "onchain": oc and {"mvrv": r(oc["mvrv"], 3), "fluxo_corretoras_7d_pct": r(oc["fluxo_7d_pct"] and oc["fluxo_7d_pct"] * 100, 2),
+                           "nota": modelo.nota_onchain(oc)},
+        "macro": mc and {"dolar_28d_pct": r(mc["dolar_28d"] and mc["dolar_28d"] * 100, 2),
+                         "juros_10a_28d_pp": r(mc["juros_28d"], 2),
+                         "nasdaq_28d_pct": r(mc["nasdaq_28d"] and mc["nasdaq_28d"] * 100, 2),
+                         "vix": r(mc["vix"], 1), "nota": modelo.nota_macro(mc)},
+        "sentimento": st and {"fear_greed": st["fear_greed"], "nota": modelo.nota_sentimento(st)},
+    }
+
+
 def _janela(h):
     return {"curto": "24h", "medio": "7 dias", "longo": "30 dias"}[h]
 

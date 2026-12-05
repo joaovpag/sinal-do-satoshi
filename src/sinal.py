@@ -44,6 +44,7 @@ def montar(agora, status_preco, linhas_deriv, erros_deriv, duracao_s):
             "oi_btc_total": round(sum(l["oi_btc"] or 0 for l in linhas_deriv), 2) if linhas_deriv else None,
         },
         "placar": placar,
+        "contexto": ao_vivo.contexto(agora),
         "fontes_fora_do_ar": fora,
         "execucao": {"duracao_s": round(duracao_s, 1),
                      "velas_novas": {k: s["novas"] for k, s in status_preco.items()}},

@@ -24,7 +24,7 @@ Nenhum cruzamento de dados torna o mercado previsível com certeza. O sistema n�
 | Definição de acerto | Foco em evitar quedas (ver seção 5) |
 | Frequência | Recalcula a cada 15 minutos |
 | Infraestrutura | Nuvem gratuita, repositório público no GitHub (minutos ilimitados; senhas nos Secrets) |
-| Dados | Todas as famílias: técnico + derivativos, on-chain, macro + ETFs, sentimento + notícias |
+| Dados | Coletados: técnico, derivativos, on-chain, macro, sentimento (seção 16). Pendentes: ETFs e notícias |
 | Confiança | 5 níveis, cada um com cor |
 | Widget iPhone | Preço + sinal (mínimo e limpo) |
 | Moeda | Dólar (USD) |
@@ -269,4 +269,33 @@ Conclusão honesta: VENDE não chega a acertar mais da metade das vezes, então 
 
 ---
 
-*Versão base v0.1 fechada em 25/10/2026. Backtest A1 em 05/12/2026.*
+## 16. Etapa 2 — dados completos e modelo A2 (05/12/2026)
+
+### Fontes novas (testadas no GitHub Actions, todas grátis e sem chave)
+| Família | Fonte | Dados | Histórico |
+|---|---|---|---|
+| On-chain | CoinMetrics Community | MVRV, endereços ativos, hashrate, fluxo de BTC para corretoras, saldo das corretoras | desde 2015 |
+| Macro | FRED (CSV público) | dólar amplo, juros de 10 anos, Nasdaq, VIX | desde 2015 |
+| Sentimento | alternative.me | Fear & Greed | desde 02/2018 |
+
+Baixadas a cada 6h (`src/coletores/diarios.py`), usadas só depois de publicadas (defasagem em `src/diarios.py`).
+
+**Ficaram de fora, por enquanto:**
+- **ETFs:** não há fonte gratuita com API estável, e o histórico só começa em 01/2024 (pouco para validar).
+- **Notícias com IA:** exige chave de um modelo de IA e não tem histórico para backtest. Pela regra do projeto, só poderia entrar como contexto, nunca no sinal.
+
+### Modelo A2
+Mesmas regras do A1, mais três notas fixadas antes do teste: on-chain (MVRV contra 1,8 e fluxo de 7 dias para corretoras), macro (dólar, juros, Nasdaq em 28 dias e VIX) e sentimento (Fear & Greed, lido ao contrário). Pesos por horizonte em `src/modelo.py`. Consenso por maioria e freio também para macro ou on-chain ≤ -60.
+
+### Resultado (walk-forward 2021–2026, fora da amostra)
+| | A1 | A2 |
+|---|---|---|
+| Níveis liberados | COMPRA 7 dias nível 2 (53%, 28 janelas) | **nenhum** (COMPRA 7 dias 53%, mas só 18 janelas) |
+| Chance de queda de 7% em 7 dias quando inclina COMPRA / VENDE | 22% / 45% | 18% / 48% |
+| Chance de queda de 15% em 30 dias quando inclina COMPRA | 24% | 19% |
+
+O A2 separa um pouco melhor o risco, mas emite menos sinais e **não liberou nenhum nível**. Pela regra da seção 15, **o sinal ao vivo continua no A1**. As famílias novas aparecem na tela como **contexto** (valores atuais), sem entrar no sinal. O A2 será testado de novo quando houver mais histórico; os pesos **não** serão ajustados olhando este resultado, para não "decorar" o passado.
+
+---
+
+*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026.*

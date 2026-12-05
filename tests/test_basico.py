@@ -161,10 +161,10 @@ class TestModelo(unittest.TestCase):
         self.assertEqual(modelo.decidir("medio", n(-60, -10), 0.0002)[0], "VENDE")
         self.assertEqual(modelo.decidir("medio", n(5, 5), 0.0001)[0], "SEGURA")
         # freio macro (só A2) e família faltando limita o nível
-        self.assertEqual(modelo.decidir("medio", n(80, 60, macro=-70, onchain=50, sentimento=50))[0], "SEGURA")
-        acao, _, _, faltando = modelo.decidir("longo", n(60, 0, sentimento=40))
+        self.assertEqual(modelo.decidir("medio", n(80, 60, macro=-70, onchain=50, sentimento=50), None, "A2")[0], "SEGURA")
+        acao, _, _, faltando = modelo.decidir("longo", n(60, 0, sentimento=40), None, "A2")
         self.assertEqual(set(faltando), {"macro", "onchain"})
-        self.assertEqual(modelo.nivel_maximo("longo", faltando), 3)
+        self.assertEqual(modelo.nivel_maximo("longo", faltando, "A2"), 3)
 
     def test_familias_novas(self):
         from src import modelo
