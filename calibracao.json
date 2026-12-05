@@ -1,0 +1,210 @@
+{
+  "gerado_em": "2026-12-05T04:12:53Z",
+  "versao_modelo": "A1",
+  "descricao": "Placar por família (técnico + funding), walk-forward anual desde 2021",
+  "tabela": {
+    "curto|COMPRA|0": {
+      "amostras": 3070,
+      "independentes": 511.7,
+      "acerto": 0.48
+    },
+    "curto|COMPRA|1": {
+      "amostras": 1144,
+      "independentes": 190.7,
+      "acerto": 0.468
+    },
+    "curto|COMPRA|2": {
+      "amostras": 167,
+      "independentes": 27.8,
+      "acerto": 0.461
+    },
+    "curto|VENDE|0": {
+      "amostras": 812,
+      "independentes": 135.3,
+      "acerto": 0.28
+    },
+    "curto|VENDE|1": {
+      "amostras": 387,
+      "independentes": 64.5,
+      "acerto": 0.432
+    },
+    "curto|VENDE|2": {
+      "amostras": 150,
+      "independentes": 25.0,
+      "acerto": 0.56
+    },
+    "longo|COMPRA|0": {
+      "amostras": 2093,
+      "independentes": 11.6,
+      "acerto": 0.456
+    },
+    "longo|COMPRA|1": {
+      "amostras": 2127,
+      "independentes": 11.8,
+      "acerto": 0.43
+    },
+    "longo|COMPRA|2": {
+      "amostras": 1423,
+      "independentes": 7.9,
+      "acerto": 0.557
+    },
+    "longo|VENDE|0": {
+      "amostras": 470,
+      "independentes": 2.6,
+      "acerto": 0.377
+    },
+    "longo|VENDE|1": {
+      "amostras": 112,
+      "independentes": 0.6,
+      "acerto": 0.518
+    },
+    "longo|VENDE|2": {
+      "amostras": 70,
+      "independentes": 0.4,
+      "acerto": 0.714
+    },
+    "medio|COMPRA|0": {
+      "amostras": 2782,
+      "independentes": 66.2,
+      "acerto": 0.546
+    },
+    "medio|COMPRA|1": {
+      "amostras": 1427,
+      "independentes": 34.0,
+      "acerto": 0.54
+    },
+    "medio|COMPRA|2": {
+      "amostras": 301,
+      "independentes": 7.2,
+      "acerto": 0.598
+    },
+    "medio|VENDE|0": {
+      "amostras": 692,
+      "independentes": 16.5,
+      "acerto": 0.441
+    },
+    "medio|VENDE|1": {
+      "amostras": 196,
+      "independentes": 4.7,
+      "acerto": 0.602
+    },
+    "medio|VENDE|2": {
+      "amostras": 23,
+      "independentes": 0.5,
+      "acerto": 0.565
+    }
+  },
+  "placar_fora_da_amostra": {
+    "curto|COMPRA|2": {
+      "horizonte": "curto",
+      "acao": "COMPRA",
+      "nivel": 2,
+      "amostras": 804,
+      "independentes": 134.0,
+      "acerto": 0.41
+    },
+    "curto|VENDE|2": {
+      "horizonte": "curto",
+      "acao": "VENDE",
+      "nivel": 2,
+      "amostras": 36,
+      "independentes": 6.0,
+      "acerto": 0.111
+    },
+    "medio|COMPRA|2": {
+      "horizonte": "medio",
+      "acao": "COMPRA",
+      "nivel": 2,
+      "amostras": 1175,
+      "independentes": 28.0,
+      "acerto": 0.533
+    }
+  },
+  "teto": {
+    "curto": {
+      "COMPRA": 1,
+      "VENDE": 1
+    },
+    "medio": {
+      "COMPRA": 2,
+      "VENDE": 1
+    },
+    "longo": {
+      "COMPRA": 1,
+      "VENDE": 1
+    }
+  },
+  "base": {
+    "curto": {
+      "queda_X_pct": 3,
+      "chance_de_queda": 0.24,
+      "chance_sem_queda_e_sobe": 0.48
+    },
+    "medio": {
+      "queda_X_pct": 7,
+      "chance_de_queda": 0.286,
+      "chance_sem_queda_e_sobe": 0.473
+    },
+    "longo": {
+      "queda_X_pct": 15,
+      "chance_de_queda": 0.292,
+      "chance_sem_queda_e_sobe": 0.491
+    }
+  },
+  "risco": {
+    "curto": {
+      "COMPRA": {
+        "chance_de_queda": 0.216,
+        "independentes": 578.5
+      },
+      "SEGURA": {
+        "chance_de_queda": 0.236,
+        "independentes": 1423.7
+      },
+      "VENDE": {
+        "chance_de_queda": 0.353,
+        "independentes": 161.0
+      }
+    },
+    "medio": {
+      "COMPRA": {
+        "chance_de_queda": 0.217,
+        "independentes": 85.6
+      },
+      "SEGURA": {
+        "chance_de_queda": 0.299,
+        "independentes": 203.5
+      },
+      "VENDE": {
+        "chance_de_queda": 0.454,
+        "independentes": 19.0
+      }
+    },
+    "longo": {
+      "COMPRA": {
+        "chance_de_queda": 0.242,
+        "independentes": 24.2
+      },
+      "SEGURA": {
+        "chance_de_queda": 0.306,
+        "independentes": 43.7
+      },
+      "VENDE": {
+        "chance_de_queda": 0.476,
+        "independentes": 3.2
+      }
+    }
+  },
+  "estrategia": {
+    "periodo_inicio": "2021-01-01T00:00:00Z",
+    "periodo_fim": "2026-11-28T00:00:00Z",
+    "comprar_e_segurar": {
+      "multiplicador": 2.062,
+      "pior_queda": -0.771
+    },
+    "seguindo_vende_medio": {
+      "multiplicador": 2.062,
+      "pior_queda": -0.771
+    }
+  }
+}

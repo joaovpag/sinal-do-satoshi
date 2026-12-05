@@ -1,11 +1,11 @@
 {
-  "versao": "0.1-fundacao",
-  "status": "em_teste",
-  "atualizado_em": "2026-12-05T04:00:30Z",
+  "versao": "0.2-placar",
+  "status": "calibrado",
+  "atualizado_em": "2026-12-05T04:12:50Z",
   "preco_usd": 44048.32,
   "preco_fonte": "coinbase",
   "ultima_vela_15m": "2026-12-05T03:45:00Z",
-  "atraso_dados_min": 16,
+  "atraso_dados_min": 28,
   "variacao_24h_pct": -15.2,
   "regime": null,
   "sinais": {
@@ -13,52 +13,106 @@
       "acao": "SEGURA",
       "nivel": 1,
       "motivos": [
-        "Sistema em fase de testes: sinal ainda não calibrado"
-      ]
+        "O modelo inclina para VENDE, mas esse sinal ainda não tem acerto validado",
+        "Preço em tendência de queda"
+      ],
+      "nota": -100.0,
+      "inclinacao": "VENDE",
+      "risco_queda": {
+        "queda_pct": 3,
+        "janela": "24h",
+        "chance": 0.353,
+        "normal": 0.24
+      }
     },
     "medio": {
       "acao": "SEGURA",
       "nivel": 1,
       "motivos": [
-        "Sistema em fase de testes: sinal ainda não calibrado"
-      ]
+        "O modelo inclina para VENDE, mas esse sinal ainda não tem acerto validado",
+        "Preço em tendência de queda"
+      ],
+      "nota": -100.0,
+      "inclinacao": "VENDE",
+      "risco_queda": {
+        "queda_pct": 7,
+        "janela": "7 dias",
+        "chance": 0.454,
+        "normal": 0.286
+      }
     },
     "longo": {
       "acao": "SEGURA",
       "nivel": 1,
       "motivos": [
-        "Sistema em fase de testes: sinal ainda não calibrado"
-      ]
+        "O modelo inclina para VENDE, mas esse sinal ainda não tem acerto validado",
+        "Preço em tendência de queda"
+      ],
+      "nota": -99.2,
+      "inclinacao": "VENDE"
     }
+  },
+  "widget": {
+    "titulo": "SEGURA 7 dias",
+    "acao": "SEGURA",
+    "risco": "Queda 7%/7 dias: 45%"
   },
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 5.21008e-05,
-        "oi_btc": 33262.2339000001,
-        "oi_usd": 1465607202.5485845
+        "funding_8h": 4.84792e-05,
+        "oi_btc": 33208.79490000009,
+        "oi_usd": 1481547287.753194
       },
       "deribit": {
-        "funding_8h": -0.0009212,
-        "oi_btc": 21348.524604188737,
-        "oi_usd": 938272780.0
+        "funding_8h": -0.00093329,
+        "oi_btc": 21192.920755866224,
+        "oi_usd": 943610770.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 49137.54474,
-        "oi_usd": 2165245908.9681
+        "oi_btc": 49093.6381,
+        "oi_usd": 2192620064.8222
       }
     },
-    "funding_8h_medio": -0.00025637,
-    "oi_btc_total": 103748.3
+    "funding_8h_medio": -0.0002616,
+    "oi_btc_total": 103495.35
   },
-  "placar": null,
+  "placar": {
+    "modelo": "A1",
+    "calibrado_em": "2026-12-05T04:12:53Z",
+    "metodo": "walk-forward anual, 2021 até hoje, fora da amostra",
+    "validados": [
+      {
+        "horizonte": "medio",
+        "acao": "COMPRA",
+        "nivel": 2,
+        "amostras": 1175,
+        "independentes": 28.0,
+        "acerto": 0.533
+      }
+    ],
+    "teto": {
+      "curto": {
+        "COMPRA": 1,
+        "VENDE": 1
+      },
+      "medio": {
+        "COMPRA": 2,
+        "VENDE": 1
+      },
+      "longo": {
+        "COMPRA": 1,
+        "VENDE": 1
+      }
+    }
+  },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.7,
+    "duracao_s": 2.9,
     "velas_novas": {
-      "15m": 1,
-      "1h": 1,
+      "15m": 0,
+      "1h": 0,
       "1d": 0
     }
   },
