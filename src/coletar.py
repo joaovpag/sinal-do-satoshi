@@ -4,7 +4,7 @@ Uso: DATA_DIR=dados python -m src.coletar
 """
 import time
 
-from src import alertas, backtest, historico, sinal
+from src import alertas, backtest, carteira, historico, sinal
 from src.coletores import derivativos, diarios, preco
 
 
@@ -36,6 +36,14 @@ def main():
     anterior = sinal.ler()
     dados = sinal.montar(agora, status_preco, linhas, erros, time.time() - inicio)
     dados["variacao_1h_pct"] = alertas.variacao_1h(agora)
+    try:
+        dados["carteira"] = carteira.estado(carteira.ler(), dados.get("preco_usd"))
+        if dados["carteira"] and dados["carteira"].get("preco_medio"):
+            dados["widget"] = {**dados.get("widget", {}), "titulo": carteira.resumo(dados["carteira"]),
+                               "acao": "COMPRA" if dados["carteira"]["posicao_resultado_pct"] >= 0 else "VENDE"}
+    except Exception as e:
+        historico.registrar_falha("carteira", "estado", e, agora)
+        dados["carteira"] = None
     try:
         dados["alertas"] = alertas.processar(dados, agora, anterior)
     except Exception as e:  # alerta nunca derruba a coleta

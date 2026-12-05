@@ -1,0 +1,6 @@
+{
+  "explicacao": "Só porcentagens, sem valores. A carteira começa em 100% USDT (valor 1,0). compra: fracao do USDT usado. venda: fracao do BTC vendido. O Claude edita este arquivo quando o João avisa uma operação no chat.",
+  "alvo_realizacao_pct": 15,
+  "alerta_queda_pct": null,
+  "operacoes": []
+}

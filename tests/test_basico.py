@@ -202,3 +202,23 @@ class TestLogistica(unittest.TestCase):
         self.assertLess(m.prob({"a": -2}), 0.1)
         m2 = Logistica.de_json(m.para_json())
         self.assertAlmostEqual(m.prob({"a": 0.3}), m2.prob({"a": 0.3}))
+
+
+class TestCarteira(unittest.TestCase):
+    def test_compra_e_venda(self):
+        from src import carteira
+        cfg = {"alvo_realizacao_pct": 15, "alerta_queda_pct": 10, "operacoes": []}
+        e = carteira.estado(cfg, 44000)
+        self.assertEqual((e["btc_pct"], e["usdt_pct"]), (0.0, 100.0))
+        cfg["operacoes"].append({"tipo": "compra", "fracao": 1.0, "preco": 40000})
+        e = carteira.estado(cfg, 46000)
+        self.assertEqual(e["btc_pct"], 100.0)
+        self.assertAlmostEqual(e["posicao_resultado_pct"], 15.0)
+        self.assertEqual(e["preco_alvo"], 46000.0)
+        self.assertEqual(carteira.alertas(e)[0][0], "carteira_alvo")
+        self.assertEqual(carteira.alertas(carteira.estado(cfg, 35000))[0][0], "carteira_queda")
+        cfg["operacoes"].append({"tipo": "venda", "fracao": 0.5, "preco": 46000})
+        e = carteira.estado(cfg, 46000)
+        self.assertEqual(e["usdt_pct"], 50.0)
+        self.assertAlmostEqual(e["carteira_resultado_pct"], 15.0)
+        self.assertEqual(e["preco_medio"], 40000.0)

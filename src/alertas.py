@@ -195,6 +195,18 @@ def processar(dados, agora, anterior=None):
     """Avalia, envia o que for novo e devolve a lista de alertas ativos (para o signal.json)."""
     cands = candidatos(dados, agora)
     enviar, novo_estado = filtrar(cands, ler_estado(), agora)
+    try:
+        from src import carteira
+        for c in carteira.alertas(dados.get("carteira")):
+            if c[0] not in {x[0] for x in enviar}:
+                ant = ler_estado().get(c[0])
+                if not ant or c[1] > ant["faixa"] or agora - ant["ts"] >= REPETIR_APOS_S:
+                    enviar.append(c)
+                    novo_estado[c[0]] = {"faixa": c[1], "ts": agora}
+                else:
+                    novo_estado[c[0]] = ant
+    except Exception as e:
+        historico.registrar_falha("carteira", "alerta", e, agora)
     for chave, titulo, texto, prio in mudancas(anterior, dados):
         enviar.append((chave, 0, titulo, texto, prio))
     topico = os.environ.get("NTFY_TOPICO", "").strip()

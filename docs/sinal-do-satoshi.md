@@ -404,6 +404,14 @@ Por quê:
 - O app mostra as zonas **só como contexto** (MVRV e Mayer, com o percentil dos últimos 4 anos), com o aviso de que essas regras não ganharam do DCA.
 - O objetivo do João ("sempre ter caixa, realizar na alta, recomprar na queda") é, na prática, um **rebalanceamento**: manter uma proporção alvo entre BTC e USDT e ajustar quando ela sair da faixa. Ele vende na alta e compra na queda **sem precisar prever nada**. É uma hipótese nova, e só será testada se for registrada aqui antes.
 
+## 19. Minha posição (05/12/2026)
+
+- O João opera em **porcentagens, sem valores**. Começa em **100% USDT**.
+- Quando ele avisar uma compra ou venda no chat, o Claude registra em `config/carteira.json` (data, tipo, fração e preço) e marca a primeira compra como **"zona de compra 1"**.
+- Plano dele para a primeira entrada: comprar com 100% do caixa e realizar no **alvo de +15%** (scalp). Alerta de queda: **a definir por ele**.
+- O app mostra a divisão BTC/USDT, o preço médio, o resultado da posição e da carteira, e a distância até o alvo. Manda push ao atingir o alvo e ao passar do alerta de queda.
+- Isso só registra e avisa. Não é sinal validado nem recomendação. O repositório é público, então as porcentagens e os preços das operações ficam visíveis.
+
 ---
 
 *Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026.*

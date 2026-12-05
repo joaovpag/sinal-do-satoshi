@@ -59,6 +59,11 @@
     </div>
   </section>
 
+  <section class="card" id="caixa-carteira" hidden>
+    <h1>Minha posição (só %)</h1>
+    <dl id="carteira"></dl>
+  </section>
+
   <section class="card" id="caixa-alertas" hidden>
     <h1>Alertas agora</h1>
     <div id="alertas"></div>
@@ -160,6 +165,19 @@ async function carregar() {
       document.getElementById("contexto").replaceChildren(...lc.flatMap(([a, b]) =>
         [el("dt", {className: "rot", textContent: a}), el("dd", {textContent: b})]));
       document.getElementById("caixa-contexto").hidden = false;
+    }
+    const ct = d.carteira;
+    if (ct) {
+      const pp = v => v == null ? "–" : (v > 0 ? "+" : "") + String(v).replace(".", ",") + "%";
+      const lc = [["Divisão", ct.btc_pct + "% BTC · " + ct.usdt_pct + "% USDT"], ["Carteira desde o início", pp(ct.carteira_resultado_pct)]];
+      if (ct.preco_medio) {
+        lc.push(["Preço médio", usd(ct.preco_medio)], ["Posição", pp(ct.posicao_resultado_pct)]);
+        if (ct.preco_alvo) lc.push(["Alvo +" + ct.alvo_pct + "%", usd(ct.preco_alvo) + " (falta " + pp(ct.falta_para_alvo_pct) + ")"]);
+        if (ct.preco_alerta_queda) lc.push(["Alerta -" + ct.alerta_queda_pct + "%", usd(ct.preco_alerta_queda)]);
+      } else lc.push(["Status", "Aguardando a primeira compra"]);
+      document.getElementById("carteira").replaceChildren(...lc.flatMap(([a, b]) =>
+        [el("dt", {className: "rot", textContent: a}), el("dd", {textContent: b})]));
+      document.getElementById("caixa-carteira").hidden = false;
     }
     const ac = d.acumulacao;
     if (ac) {
