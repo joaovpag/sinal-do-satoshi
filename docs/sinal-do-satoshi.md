@@ -348,4 +348,38 @@ Ações do B1 no holdout: a P(queda) nunca chegou a 50%, então o B1 nunca disse
 
 ---
 
-*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026.*
+## 18. Modo Acumulação (pré-registrado em 05/12/2026, antes de rodar)
+
+### Por que existe
+Objetivo real do João: **recomprar BTC para segurar por anos**, juntando em USDT e comprando **só em zonas boas**, e **realizar parte em USDT só em euforia extrema**. Os sinais de 24h/7d/30d (seções 15–17) respondem outra pergunta ("vai cair agora?") e por isso quase sempre dizem SEGURA. Eles continuam no app como **alerta de risco**; a decisão de compra passa a ser o Modo Acumulação.
+
+### Zonas (avaliadas 1x por semana, com dados de até ontem)
+| Zona | O que a regra faz com o caixa em USDT e com o BTC |
+|---|---|
+| **Acumular forte** | compra com 25% do caixa em USDT por semana |
+| **Acumular** | compra com 10% do caixa por semana |
+| **Esperar** | não compra nem vende; o caixa cresce com os aportes |
+| **Realizar** | vende 10% do BTC por semana para USDT (que volta para o caixa) |
+
+### Variantes (no máximo 3, limites "de livro", escolhidos antes de ver o resultado)
+| | Acumular forte | Acumular | Realizar |
+|---|---|---|---|
+| **Z1 — MVRV** | MVRV < 1,0 | 1,0 a 1,5 | > 3,5 |
+| **Z2 — Múltiplo de Mayer** (preço ÷ média de 200 dias) | < 0,8 | 0,8 a 1,0 | > 2,4 |
+| **Z3 — os dois concordam** | Z1 e Z2 em "forte" | os dois em zona de compra | os dois em "realizar" |
+
+Aviso: esses limites são populares porque funcionaram no passado. Por isso, parte do resultado pode ser otimista.
+
+### Como será julgado
+- **Simulação:** aporte mensal fixo em USDT, por 4 anos, começando em cada trimestre desde 2012 (dados de preço e MVRV da CoinMetrics desde 2010). Comparação com o **DCA simples** (comprar todo mês com o aporte).
+- **Métricas:**
+  1. **BTC equivalente no fim**: patrimônio (BTC + USDT) dividido pelo preço do último dia. Mede quanto BTC a regra conseguiu, sem depender de onde o preço terminou.
+  2. **Preço médio pago.**
+  3. **Pior queda do patrimônio.**
+  4. **Meses com caixa parado.**
+- **Escolha:** a variante com a maior **mediana** da razão (BTC equivalente ÷ BTC do DCA) entre todos os inícios, desde que o **pior caso** não seja abaixo de 0,8 (perder mais de 20% contra o DCA).
+- **Vai para o app** se a escolhida ganhar do DCA em pelo menos 60% dos inícios. Se nenhuma passar, o app mostra as zonas só como contexto e registra aqui que o DCA simples ganhou.
+
+---
+
+*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado em 05/12/2026.*

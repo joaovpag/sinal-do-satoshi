@@ -19,10 +19,11 @@ from src.rede import UA, ErroFonte, pedir_json
 
 INTERVALO_S = 6 * 3600  # baixa de novo no máximo a cada 6h
 
-CAMPOS_ONCHAIN = ["ts", "ts_unix", "mvrv", "enderecos_ativos", "hashrate", "fluxo_entrada", "fluxo_saida",
+CAMPOS_ONCHAIN = ["ts", "ts_unix", "preco", "mvrv", "enderecos_ativos", "hashrate", "fluxo_entrada", "fluxo_saida",
                   "saldo_corretoras"]
-METRICAS_CM = {"CapMVRVCur": "mvrv", "AdrActCnt": "enderecos_ativos", "HashRate": "hashrate",
+METRICAS_CM = {"PriceUSD": "preco", "CapMVRVCur": "mvrv", "AdrActCnt": "enderecos_ativos", "HashRate": "hashrate",
                "FlowInExNtv": "fluxo_entrada", "FlowOutExNtv": "fluxo_saida", "SplyExNtv": "saldo_corretoras"}
+INICIO_CM = "2010-07-18"  # preço e MVRV diários desde o começo do mercado (mais ciclos para o Modo Acumulação)
 
 CAMPOS_MACRO = ["ts", "ts_unix", "dolar", "juros_10a", "nasdaq", "vix"]
 SERIES_FRED = {"DTWEXBGS": "dolar", "DGS10": "juros_10a", "NASDAQCOM": "nasdaq", "VIXCLS": "vix"}
@@ -38,7 +39,7 @@ def _dia_unix(texto):
 
 def onchain():
     url = "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
-    params = {"assets": "btc", "metrics": ",".join(METRICAS_CM), "start_time": INICIO,
+    params = {"assets": "btc", "metrics": ",".join(METRICAS_CM), "start_time": INICIO_CM,
               "page_size": 10000, "frequency": "1d"}
     linhas, proxima = [], None
     for _ in range(10):
@@ -102,7 +103,7 @@ def sentimento():
     return linhas
 
 
-FONTES = [("onchain", onchain, CAMPOS_ONCHAIN), ("macro", macro, CAMPOS_MACRO),
+FONTES = [("onchain_v2", onchain, CAMPOS_ONCHAIN), ("macro", macro, CAMPOS_MACRO),
           ("sentimento", sentimento, CAMPOS_SENT)]
 
 
@@ -122,7 +123,7 @@ def atualizar(agora, forcar=False):
             continue
         try:
             linhas = func()
-            historico.gravar(nome, linhas, campos, ("ts_unix",), "ano")
+            historico.gravar(nome.split("_v")[0], linhas, campos, ("ts_unix",), "ano")
             estado[nome] = agora
             print(f"{nome}: {len(linhas)} dias")
         except Exception as e:
