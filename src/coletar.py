@@ -39,8 +39,10 @@ def main():
     try:
         dados["carteira"] = carteira.estado(carteira.ler(), dados.get("preco_usd"))
         if dados["carteira"] and dados["carteira"].get("preco_medio"):
-            dados["widget"] = {**dados.get("widget", {}), "titulo": carteira.resumo(dados["carteira"]),
-                               "acao": "COMPRA" if dados["carteira"]["posicao_resultado_pct"] >= 0 else "VENDE"}
+            r = dados["carteira"]["posicao_resultado_pct"]
+            w = dados.get("widget", {})
+            w["posicao"] = {"texto": carteira.resumo(dados["carteira"]), "cor": "verde" if r >= 0 else "vermelho"}
+            dados["widget"] = w
     except Exception as e:
         historico.registrar_falha("carteira", "estado", e, agora)
         dados["carteira"] = None

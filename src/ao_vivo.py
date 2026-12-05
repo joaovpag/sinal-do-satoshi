@@ -147,12 +147,20 @@ def _placar(calib):
 def resumo_widget(sinais, prev=None):
     """Linha curta para o widget. Com previsão: as chances de queda; sem: o sinal."""
     q24, q4 = previsao.chance(prev, "24h"), previsao.chance(prev, "4h")
+    linhas = []
+    for h, rot in (("4h", "4h"), ("24h", "24h"), ("7d", "7d")):
+        q = previsao.chance(prev, h)
+        if q:
+            x = q["vezes_o_normal"] or 1
+            linhas.append({"texto": f'{rot} · cair {q["queda_pct"]}%: {round(q["chance"] * 100)}% ({round(q["normal"] * 100)}%)',
+                           "cor": "vermelho" if x >= 1.5 else "amarelo" if x >= 1.2 else "cinza"})
     if q24:
         alto = q24["vezes_o_normal"] and q24["vezes_o_normal"] >= 1.5
         return {"titulo": f'Queda {q24["queda_pct"]}% em 24h: {round(q24["chance"] * 100)}%',
                 "acao": "VENDE" if alto else "SEGURA",
                 "risco": (f'4h: cair {q4["queda_pct"]}% = {round(q4["chance"] * 100)}% (normal {round(q4["normal"] * 100)}%)'
-                          if q4 else f'normal: {round(q24["normal"] * 100)}%')}
+                          if q4 else f'normal: {round(q24["normal"] * 100)}%'),
+                "linhas": linhas, "legenda": "chance de cair (normal)"}
     return _resumo_sinal(sinais)
 
 

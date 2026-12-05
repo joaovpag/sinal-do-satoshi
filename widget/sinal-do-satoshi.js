@@ -1,12 +1,15 @@
 // Sinal do Satoshi — widget para o app Scriptable (iPhone).
-// Como instalar: veja README.md, seção "Widget no iPhone".
-// Mostra preço, variação em 24h, o sinal calibrado e o risco de queda medido (campo `widget` do signal.json).
+// As linhas vêm prontas do servidor (campo `widget` do signal.json): mudanças futuras
+// aparecem sozinhas, sem precisar colar este código de novo.
+// Tamanhos: pequeno (preço + 3 chances) e médio (tudo, mais a faixa provável de 24h).
 
 const URL_SINAL = "https://raw.githubusercontent.com/joaovpag/sinal-do-satoshi/dados/signal.json";
 const PAGINA = "https://joaovpag.github.io/sinal-do-satoshi/";
 
-const VERDE = new Color("#3fb950"), VERMELHO = new Color("#f85149"),
-      AMARELO = new Color("#d29922"), CINZA = new Color("#8b949e");
+const COR = {
+  verde: new Color("#3fb950"), vermelho: new Color("#f85149"), amarelo: new Color("#d29922"),
+  cinza: new Color("#8b949e"), branco: Color.white(),
+};
 
 async function ler() {
   const req = new Request(URL_SINAL + "?t=" + Date.now());
@@ -14,73 +17,69 @@ async function ler() {
   return await req.loadJSON();
 }
 
-function fmtUsd(n) {
-  return n == null ? "–" : "$" + Math.round(n).toLocaleString("en-US");
-}
+const usd = n => n == null ? "–" : "$" + Math.round(n).toLocaleString("en-US");
+const pct = v => v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(1).replace(".", ",") + "%";
 
-function fmtPct(v) {
-  return v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(1).replace(".", ",") + "%";
+function texto(pilha, t, tamanho, cor, peso) {
+  const x = pilha.addText(t);
+  x.font = peso === "bold" ? Font.boldSystemFont(tamanho) : peso === "semi" ? Font.semiboldSystemFont(tamanho) : Font.mediumSystemFont(tamanho);
+  x.textColor = cor || COR.branco;
+  x.minimumScaleFactor = 0.6;
+  x.lineLimit = 1;
+  return x;
 }
 
 async function montar() {
+  const familia = config.widgetFamily || "medium";
   const w = new ListWidget();
   const fundo = new LinearGradient();
   fundo.colors = [new Color("#1b2230"), new Color("#0d1117")];
   fundo.locations = [0, 1];
   w.backgroundGradient = fundo;
   w.url = PAGINA;
-  w.setPadding(14, 14, 14, 14);
+  w.setPadding(12, 14, 12, 14);
 
   let d;
   try {
     d = await ler();
   } catch (e) {
-    const t = w.addText("Sem conexão com o signal.json");
-    t.font = Font.mediumSystemFont(12);
-    t.textColor = CINZA;
+    texto(w, "Sem conexão com o signal.json", 12, COR.cinza);
     w.refreshAfterDate = new Date(Date.now() + 5 * 60000);
     return w;
   }
+  const wd = d.widget || {};
 
-  const titulo = w.addText("₿ BITCOIN");
-  titulo.font = Font.semiboldSystemFont(10);
-  titulo.textColor = CINZA;
+  // topo: preço e variação de 24h
+  const topo = w.addStack();
+  topo.centerAlignContent();
+  texto(topo, usd(d.preco_usd), familia === "small" ? 22 : 24, COR.branco, "bold");
+  topo.addSpacer(6);
+  texto(topo, pct(d.variacao_24h_pct), 12, d.variacao_24h_pct < 0 ? COR.vermelho : COR.verde, "semi");
 
-  const preco = w.addText(fmtUsd(d.preco_usd));
-  preco.font = Font.boldRoundedSystemFont(24);
-  preco.textColor = Color.white();
-  preco.minimumScaleFactor = 0.6;
+  if (wd.posicao) {
+    w.addSpacer(2);
+    texto(w, wd.posicao.texto, 12, COR[wd.posicao.cor], "semi");
+  }
 
-  const v = w.addText("24h " + fmtPct(d.variacao_24h_pct));
-  v.font = Font.mediumSystemFont(12);
-  v.textColor = d.variacao_24h_pct == null ? CINZA : d.variacao_24h_pct < 0 ? VERMELHO : VERDE;
+  w.addSpacer(familia === "small" ? 4 : 6);
+  if (wd.legenda) texto(w, wd.legenda, 9, COR.cinza);
+  const linhas = wd.linhas || [{texto: wd.titulo || "–", cor: "cinza"}];
+  for (const l of linhas) {
+    w.addSpacer(1);
+    texto(w, l.texto, familia === "small" ? 11 : 13, COR[l.cor] || COR.cinza, "semi");
+  }
+
+  if (familia !== "small") {
+    const f = d.previsao && d.previsao.horizontes && d.previsao.horizontes["24h"];
+    if (f) {
+      w.addSpacer(3);
+      texto(w, "24h provável: " + usd(f.faixa_80[0]) + " – " + usd(f.faixa_80[1]), 11, COR.cinza);
+    }
+  }
 
   w.addSpacer();
-
-  const cores = { COMPRA: VERDE, VENDE: VERMELHO, SEGURA: CINZA };
-  const wd = d.widget || { titulo: (d.sinais && d.sinais.curto ? d.sinais.curto.acao : "–"), acao: "SEGURA" };
-  const sinal = w.addText(wd.titulo);
-  sinal.font = Font.boldSystemFont(12);
-  sinal.textColor = cores[wd.acao] || CINZA;
-  sinal.minimumScaleFactor = 0.7;
-  if (wd.risco) {
-    const r = w.addText(wd.risco);
-    r.font = Font.mediumSystemFont(10);
-    r.textColor = AMARELO;
-    r.minimumScaleFactor = 0.7;
-  }
-
-  if (!wd.risco && d.alertas && d.alertas.length) {
-    const a = w.addText("⚠︎ " + d.alertas[0].titulo);
-    a.font = Font.mediumSystemFont(10);
-    a.textColor = AMARELO;
-    a.lineLimit = 2;
-  }
-
   const min = Math.round((Date.now() - new Date(d.atualizado_em)) / 60000);
-  const rod = w.addText(min > 45 ? "dados de " + min + " min atrás" : "há " + min + " min");
-  rod.font = Font.systemFont(9);
-  rod.textColor = min > 45 ? AMARELO : CINZA;
+  texto(w, min > 45 ? "dados de " + min + " min atrás" : "há " + min + " min · probabilidade, não certeza", 9, min > 45 ? COR.amarelo : COR.cinza);
 
   w.refreshAfterDate = new Date(Date.now() + 15 * 60000);
   return w;
@@ -90,6 +89,6 @@ const widget = await montar();
 if (config.runsInWidget) {
   Script.setWidget(widget);
 } else {
-  await widget.presentSmall();
+  await widget.presentMedium();
 }
 Script.complete();
