@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-05T18:34:12Z",
-  "preco_usd": 43969.22,
+  "atualizado_em": "2026-12-05T18:45:21Z",
+  "preco_usd": 43379.94,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-05T18:15:00Z",
-  "atraso_dados_min": 19,
-  "variacao_24h_pct": -11.45,
+  "ultima_vela_15m": "2026-12-05T18:30:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": -12.41,
   "regime": null,
   "sinais": {
     "curto": {
@@ -180,23 +180,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.02128e-05,
-        "oi_btc": 31740.30260000008,
-        "oi_usd": 1387711421.9140835
+        "funding_8h": 2.90476e-05,
+        "oi_btc": 31620.388100000077,
+        "oi_usd": 1372726422.4688733
       },
       "deribit": {
-        "funding_8h": -0.00113178,
-        "oi_btc": 22349.187023269067,
-        "oi_usd": 975076480.0
+        "funding_8h": -0.00119044,
+        "oi_btc": 22189.149277866436,
+        "oi_usd": 961362200.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 50939.0747400001,
-        "oi_usd": 2227973250.978124
+        "oi_btc": 50744.75408,
+        "oi_usd": 2204113616.891024
       }
     },
-    "funding_8h_medio": -0.00033386,
-    "oi_btc_total": 105028.56
+    "funding_8h_medio": -0.0003538,
+    "oi_btc_total": 104554.29
   },
   "placar": {
     "modelo": "A1",
@@ -257,14 +257,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 11.5,
+    "duracao_s": 1.4,
     "velas_novas": {
-      "15m": 0,
+      "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.81,
+  "variacao_1h_pct": -2.93,
   "carteira": {
     "btc_pct": 0.0,
     "usdt_pct": 100.0,
@@ -275,13 +275,13 @@
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -11,4% em 24h",
-      "texto": "Agora: US$ 43.969."
+      "titulo": "BTC caiu -12,4% em 24h",
+      "texto": "Agora: US$ 43.380."
     },
     {
       "tipo": "funding_negativo",
       "titulo": "Funding muito negativo",
-      "texto": "Média -0.033% por 8h: muita gente alavancada vendendo."
+      "texto": "Média -0.035% por 8h: muita gente alavancada vendendo."
     }
   ]
 }
