@@ -412,6 +412,47 @@ Por quê:
 - O app mostra a divisão BTC/USDT, o preço médio, o resultado da posição e da carteira, e a distância até o alvo. Manda push ao atingir o alvo e ao passar do alerta de queda.
 - Isso só registra e avisa. Não é sinal validado nem recomendação. O repositório é público, então as porcentagens e os preços das operações ficam visíveis.
 
+## 20. Previsão C1 — "vislumbre do futuro" em probabilidades (pré-registrado em 05/12/2026, antes de rodar)
+
+### Pedido do João
+Um app que diga, com números, "pode cair nas próximas horas, amanhã, na próxima semana", com push mais agressivo. Ele sabe que o futuro não tem precisão absoluta e quer trabalhar com probabilidades.
+
+### Tese (pesquisa com o scout)
+- A **direção** do BTC num dia é quase imprevisível; os melhores modelos ficam perto do "chute".
+- O **tamanho do movimento** (volatilidade) é bem previsível. Para o Bitcoin, modelos lineares sobre o log da volatilidade realizada, mais a simulação dos erros, tiveram as melhores previsões em probabilidade.
+- A volatilidade tem **horário e dia da semana** (mais alta perto de 00h e 16h UTC; menor no fim de semana).
+- **Notícias** mexem mais na volatilidade do que na direção. Ficam para depois, quando houver histórico para testar.
+
+**Então:** o app prevê **quanto o preço pode se mover**, e daí calcula a **chance de cada tamanho de queda** e uma **faixa provável de preço**.
+
+### Modelo
+1. **Volatilidade das próximas H horas:** regressão no log da volatilidade de 4h, 1, 7 e 30 dias (HAR). Para 4h, entra também o fator de horário e dia da semana.
+2. **Distribuição:** a pior queda e o fechamento das próximas H horas, divididos pela volatilidade prevista, viram uma distribuição medida no histórico de treino. Com ela, sai qualquer probabilidade, por exemplo P(queda ≥ 2% em 4h), e a faixa de 80% do preço.
+3. **Horizontes e quedas:** 4h (1%, 2%, 3%); 24h (2%, 3%, 5%); 7 dias (5%, 7%, 10%, 15%).
+
+### Variantes (no máximo 2)
+| | |
+|---|---|
+| **C1** | só volatilidade (HAR + horário) |
+| **C2** | C1 + funding e tendência (retorno de 7 dias) na volatilidade, e distribuição separada para tendência de alta e de baixa |
+
+### Como será julgado
+- **Desenvolvimento:** walk-forward anual, 2021 a jun/2025. **Brier skill** médio em todas as quedas e horizontes, contra a chance normal. A melhor variante é escolhida.
+- **Holdout (jul/2025 em diante):** rodado uma vez. Atenção: esse período **já foi visto** no teste do B1 (24h e 7 dias), então não é uma prova totalmente limpa.
+- **A prova de verdade passa a ser ao vivo:** toda previsão é gravada a cada 15 minutos e conferida sozinha quando o prazo vence. O placar ao vivo (Brier skill e "previu X%, aconteceu Y%") fica na tela.
+- **Vai para o app** cada horizonte com Brier skill > 0 no holdout. Onde houver o B1 (24h/3% e 7d/7%), fica o que tiver maior skill.
+
+### Push mais agressivo
+| Aviso | Quando |
+|---|---|
+| Risco nas próximas 4h | P(queda ≥ 2% em 4h) ≥ 2× o normal, e de novo a cada +10 pontos |
+| Risco amanhã | P(queda ≥ 3% em 24h) passa de 40%, 50%, 60%... |
+| Risco na semana | P(queda ≥ 7% em 7 dias) passa de 40%, 50%... |
+| Alívio | depois de risco alto, a chance volta perto do normal (≤ 1,2× o normal) |
+| Resumo diário | 8h de Brasília: chances do dia e da semana e faixa provável de preço |
+
+Toda mensagem diz que é probabilidade, não certeza.
+
 ---
 
 *Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026.*
