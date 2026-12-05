@@ -326,6 +326,26 @@ Em vez de notas com pesos escolhidos à mão, o B1 estima **probabilidades** com
 3. **Prova final (holdout):** jul/2025 a nov/2026, intocado até aqui para o B1, rodado **uma única vez**.
 4. **Vai para o ar** só se, no holdout, o Brier skill for > 0 nos horizontes usados, e cada nível passar no teto da seção 15. Se não passar, o A1 continua e o resultado fica registrado aqui, bom ou ruim.
 
+### Resultado do B1 (05/12/2026)
+
+**Desenvolvimento (2021 a jun/2025), Brier skill médio:** V1 +1,9%, **V2 +2,6% (escolhida)**, V3 -1,4%. Colocar on-chain, sentimento e macro **piorou** a previsão, de novo.
+
+**Holdout (jul/2025 a dez/2026, rodado uma vez, V2):**
+
+| Horizonte | P(queda): Brier skill | P(sobe): Brier skill | Calibração da P(queda) |
+|---|---|---|---|
+| 24h (queda de 3%) | **+10,4%** ✅ | -0,2% ❌ | boa: previsto 14% → real 15%; 24% → 28%; 34% → 41% |
+| 7 dias (queda de 7%) | **+9,8%** ✅ | -2,4% ❌ | razoável: 15% → 10%; 24% → 35%; 34% → 33% |
+| 30 dias (queda de 15%) | -4,8% ❌ | -4,9% ❌ | ruim |
+
+Ações do B1 no holdout: a P(queda) nunca chegou a 50%, então o B1 nunca disse VENDE. COMPRA 7 dias acertou 45% (abaixo de 50%). COMPRA 24h acertou 51%, mas a P(sobe) não tem skill. **Nenhuma ação do B1 passou.**
+
+### Decisão
+- **O sinal COMPRA/SEGURA/VENDE continua no A1** (seção 15).
+- **O risco de queda de 24h e 7 dias passa a vir do B1 V2.** É uma probabilidade calibrada que passou no holdout com skill de ~10% sobre a chance normal, e muda a cada 15 minutos com a volatilidade, a tendência e o funding. O risco de 30 dias continua vindo da tabela do A1.
+- O modelo B1 é retreinado a cada 7 dias, junto com o backtest, sempre só com o passado.
+- Variantes já testadas nestes dados: A1, A2, V1, V2, V3 (5). Cada teste novo aumenta a chance de achar um "vencedor" por sorte, então novas variantes só depois de pelo menos 6 meses de dados novos, que vão servir de prova.
+
 ---
 
-*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. Plano B1 pré-registrado em 05/12/2026.*
+*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026.*

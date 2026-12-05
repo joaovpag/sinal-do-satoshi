@@ -188,3 +188,17 @@ class TestModelo(unittest.TestCase):
         for h in modelo.HORIZONTES:
             self.assertGreater(modelo.nota_tecnica(alta, 24 * 220 - 1, h), 20)
             self.assertLess(modelo.nota_tecnica(baixa, 24 * 220 - 1, h), -20)
+
+
+class TestLogistica(unittest.TestCase):
+    def test_aprende_e_salva(self):
+        import random
+        from src.probabilidade import Logistica
+        random.seed(1)
+        xs = [{"a": random.gauss(0, 1)} for _ in range(2000)]
+        ys = [1 if random.random() < 1 / (1 + 2.718 ** (-2 * x["a"])) else 0 for x in xs]
+        m = Logistica(["a"]).treinar(xs, ys)
+        self.assertGreater(m.prob({"a": 2}), 0.9)
+        self.assertLess(m.prob({"a": -2}), 0.1)
+        m2 = Logistica.de_json(m.para_json())
+        self.assertAlmostEqual(m.prob({"a": 0.3}), m2.prob({"a": 0.3}))

@@ -1,0 +1,198 @@
+{
+ "gerado_em": "2026-12-05T04:43:36Z",
+ "variante": "V2",
+ "periodo": [
+  "2025-07-01T00:00:00Z",
+  "2026-12-04T00:00:00Z"
+ ],
+ "avaliacao": {
+  "curto": {
+   "amostras": 3127,
+   "independentes": 521.2,
+   "skill_caiu": 0.1041,
+   "skill_sobe": -0.0015,
+   "confiabilidade_caiu": [
+    {
+     "faixa": "0-10%",
+     "n": 436,
+     "previsto": 0.084,
+     "real": 0.067
+    },
+    {
+     "faixa": "10-20%",
+     "n": 1866,
+     "previsto": 0.14,
+     "real": 0.149
+    },
+    {
+     "faixa": "20-30%",
+     "n": 635,
+     "previsto": 0.244,
+     "real": 0.279
+    },
+    {
+     "faixa": "30-40%",
+     "n": 169,
+     "previsto": 0.343,
+     "real": 0.414
+    }
+   ]
+  },
+  "medio": {
+   "amostras": 3091,
+   "independentes": 73.6,
+   "skill_caiu": 0.0979,
+   "skill_sobe": -0.024,
+   "confiabilidade_caiu": [
+    {
+     "faixa": "0-10%",
+     "n": 47,
+     "previsto": 0.092,
+     "real": 0.702
+    },
+    {
+     "faixa": "10-20%",
+     "n": 1624,
+     "previsto": 0.154,
+     "real": 0.104
+    },
+    {
+     "faixa": "20-30%",
+     "n": 872,
+     "previsto": 0.243,
+     "real": 0.346
+    },
+    {
+     "faixa": "30-40%",
+     "n": 533,
+     "previsto": 0.339,
+     "real": 0.328
+    }
+   ]
+  },
+  "longo": {
+   "amostras": 2953,
+   "independentes": 16.4,
+   "skill_caiu": -0.0481,
+   "skill_sobe": -0.0485,
+   "confiabilidade_caiu": [
+    {
+     "faixa": "0-10%",
+     "n": 94,
+     "previsto": 0.08,
+     "real": 0.394
+    },
+    {
+     "faixa": "10-20%",
+     "n": 1059,
+     "previsto": 0.156,
+     "real": 0.206
+    },
+    {
+     "faixa": "20-30%",
+     "n": 1123,
+     "previsto": 0.246,
+     "real": 0.336
+    },
+    {
+     "faixa": "30-40%",
+     "n": 611,
+     "previsto": 0.344,
+     "real": 0.16
+    },
+    {
+     "faixa": "40-50%",
+     "n": 60,
+     "previsto": 0.439,
+     "real": 0.15
+    }
+   ]
+  }
+ },
+ "chance_normal": {
+  "caiu": {
+   "curto": 0.266,
+   "medio": 0.31,
+   "longo": 0.297
+  },
+  "sobe": {
+   "curto": 0.484,
+   "medio": 0.486,
+   "longo": 0.517
+  }
+ },
+ "acertos_por_nivel": {
+  "curto|COMPRA|2": {
+   "horizonte": "curto",
+   "acao": "COMPRA",
+   "nivel": 2,
+   "amostras": 2147,
+   "independentes": 357.8,
+   "acerto": 0.513
+  },
+  "curto|VENDE|2": {
+   "horizonte": "curto",
+   "acao": "VENDE",
+   "nivel": 2,
+   "amostras": 1,
+   "independentes": 0.2,
+   "acerto": 1.0
+  },
+  "longo|COMPRA|2": {
+   "horizonte": "longo",
+   "acao": "COMPRA",
+   "nivel": 2,
+   "amostras": 1272,
+   "independentes": 7.1,
+   "acerto": 0.398
+  },
+  "longo|COMPRA|3": {
+   "horizonte": "longo",
+   "acao": "COMPRA",
+   "nivel": 3,
+   "amostras": 738,
+   "independentes": 4.1,
+   "acerto": 0.455
+  },
+  "longo|COMPRA|4": {
+   "horizonte": "longo",
+   "acao": "COMPRA",
+   "nivel": 4,
+   "amostras": 101,
+   "independentes": 0.6,
+   "acerto": 0.277
+  },
+  "longo|COMPRA|5": {
+   "horizonte": "longo",
+   "acao": "COMPRA",
+   "nivel": 5,
+   "amostras": 36,
+   "independentes": 0.2,
+   "acerto": 0.944
+  },
+  "longo|VENDE|2": {
+   "horizonte": "longo",
+   "acao": "VENDE",
+   "nivel": 2,
+   "amostras": 6,
+   "independentes": 0.0,
+   "acerto": 0.167
+  },
+  "medio|COMPRA|2": {
+   "horizonte": "medio",
+   "acao": "COMPRA",
+   "nivel": 2,
+   "amostras": 1345,
+   "independentes": 32.0,
+   "acerto": 0.45
+  },
+  "medio|COMPRA|3": {
+   "horizonte": "medio",
+   "acao": "COMPRA",
+   "nivel": 3,
+   "amostras": 526,
+   "independentes": 12.5,
+   "acerto": 0.473
+  }
+ }
+}

@@ -7,7 +7,7 @@ Regras (docs/sinal-do-satoshi.md, seções 4 e 15):
 """
 import json
 
-from src import backtest, diarios, historico, modelo
+from src import backtest, diarios, historico, modelo, probabilidade
 
 HORAS_PRECO = 24 * 215  # 200 dias de média longa + folga
 
@@ -56,6 +56,12 @@ def calcular(agora):
     dia = diarios.Diarios() if versao != "A1" else None
     tab = {tuple(k.split("|")[:2]) + (int(k.split("|")[2]),): (v["amostras"], round(v["acerto"] * v["amostras"]))
            for k, v in calib["tabela"].items()}
+    p_b1 = {}
+    if calib.get("b1") and f24 is not None:
+        try:
+            p_b1 = probabilidade.prob_queda_ao_vivo(calib["b1"], fech, agora, f24)
+        except Exception as e:
+            historico.registrar_falha("b1", "ao_vivo", e, agora)
     sinais = {}
     for h, cfg in modelo.HORIZONTES.items():
         notas = {"tecnico": modelo.nota_tecnica(serie, len(fech) - 1, h), "derivativos": modelo.nota_derivativos(f24)}
@@ -82,7 +88,13 @@ def calcular(agora):
         if acao != "SEGURA" and acerto is not None:
             sinal["acerto_historico"] = acerto
         r = calib["risco"][h].get(acao_modelo)
-        if r and r["independentes"] >= 10:
+        if h in p_b1:
+            sinal["risco_queda"] = {"queda_pct": round(cfg["queda"] * 100), "janela": _janela(h),
+                                    "chance": p_b1[h], "normal": calib["b1"]["normal"][h],
+                                    "fonte": "B1 (probabilidade calibrada, validada fora da amostra)"}
+            if p_b1[h] > probabilidade.FAIXA_VALIDADA:
+                sinal["risco_queda"]["acima_da_faixa_validada"] = True
+        elif r and r["independentes"] >= 10:
             sinal["risco_queda"] = {"queda_pct": round(cfg["queda"] * 100), "janela": _janela(h),
                                     "chance": r["chance_de_queda"],
                                     "normal": calib["base"][h]["chance_de_queda"]}
@@ -133,5 +145,7 @@ def resumo_widget(sinais):
     h, s = melhor
     texto = f'{s["acao"]} {_janela(h)}' + (f' · nível {s["nivel"]}' if s["acao"] != "SEGURA" else "")
     r = s.get("risco_queda")
-    risco = f'Queda {r["queda_pct"]}%/{r["janela"]}: {round(r["chance"] * 100)}%' if r else None
+    risco = None
+    if r:
+        risco = f'Queda {r["queda_pct"]}%/{r["janela"]}: {round(r["chance"] * 100)}%' + ("+" if r.get("acima_da_faixa_validada") else "")
     return {"titulo": texto, "acao": s["acao"], "risco": risco}

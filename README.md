@@ -18,7 +18,7 @@ Na primeira execução, ele também baixa o histórico longo de preço (desde 20
 
 **signal.json:** https://raw.githubusercontent.com/joaovpag/sinal-do-satoshi/dados/signal.json
 
-O sinal vem do placar por família (técnico + funding), com a confiança limitada ao que passou no backtest fora da amostra. Resultado em [`docs/sinal-do-satoshi.md`](docs/sinal-do-satoshi.md), seção 15. Hoje só **COMPRA 7 dias nível 2** está liberado; o resto aparece como SEGURA com o risco de queda medido.
+O sinal vem do placar por família (técnico + funding), com a confiança limitada ao que passou no backtest fora da amostra. Resultado em [`docs/sinal-do-satoshi.md`](docs/sinal-do-satoshi.md), seção 15. Hoje só **COMPRA 7 dias nível 2** está liberado; o resto aparece como SEGURA com o risco de queda medido. O risco de queda de 24h e 7 dias vem do modelo B1 (probabilidade calibrada, seção 17).
 
 ## Configurar (uma vez só)
 
@@ -50,7 +50,8 @@ O sinal vem do placar por família (técnico + funding), com a confiança limita
 ```bash
 DATA_DIR=dados python -m src.testar_fontes     # testa as fontes
 DATA_DIR=dados python -m src.coletar           # uma coleta
-DATA_DIR=dados python -m src.backtest          # backtest + calibracao.json
+DATA_DIR=dados python -m src.backtest          # backtest + calibracao.json (inclui o modelo B1)
+DATA_DIR=dados python -m src.probabilidade dev # compara variantes do B1 (o holdout já foi usado)
 python -m unittest discover -s tests -t .      # testes sem internet
 ```
 

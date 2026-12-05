@@ -120,7 +120,8 @@ async function carregar() {
       const bloco = el("div", {className: "det"}, el("b", {textContent: (nomes[k] || k) + ": " + s.acao +
         (s.acerto_historico ? " (acertou " + porc(s.acerto_historico) + " no histórico)" : "")}));
       if (r) bloco.append(el("div", {className: "risco", textContent:
-        "Chance de cair " + r.queda_pct + "% em " + r.janela + ": " + porc(r.chance) + " (normal: " + porc(r.normal) + ")"}));
+        "Chance de cair " + r.queda_pct + "% em " + r.janela + ": " + porc(r.chance) + " (normal: " + porc(r.normal) + ")" +
+        (r.acima_da_faixa_validada ? ". Valor acima do que já foi testado (até 40%): leia como \"bem acima do normal\"." : "")}));
       bloco.append(el("ul", {}, ...(s.motivos || []).map(m => el("li", {textContent: m}))));
       return bloco;
     }));
