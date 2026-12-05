@@ -298,4 +298,34 @@ O A2 separa um pouco melhor o risco, mas emite menos sinais e **não liberou nen
 
 ---
 
-*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026.*
+## 17. Plano B1 — probabilidade calibrada (pré-registrado em 05/12/2026, antes de rodar)
+
+### O que a pesquisa indicou
+- **Momento/tendência** é o efeito com evidência mais forte no BTC, e regras de tendência reduzem a exposição a grandes quedas.
+- **Volatilidade é bem previsível** (modelos HAR: vol de 1, 7 e 30 dias), e dados de blockchain não melhoraram essa previsão. A chance de uma queda de X% depende muito do regime de volatilidade.
+- **Alavancagem** (funding, open interest) mostra estresse no mercado como um todo, mas um estudo de 2026 concluiu que não serve de alarme confiável para um crash específico.
+- **Excesso de testes** é o maior risco: quanto mais variações testadas nos mesmos dados, maior a chance de achar um "vencedor" por sorte.
+
+### O que muda
+Em vez de notas com pesos escolhidos à mão, o B1 estima **probabilidades** com regressão logística (poucos parâmetros, aprendidos só com o passado):
+- **P(queda)**: chance de cair X% dentro do horizonte (X = 3%, 7%, 15%).
+- **P(sobe)**: chance de terminar acima sem cair X% no caminho.
+
+**Ação:** VENDE se P(queda) ≥ 50%; COMPRA se P(sobe) ≥ 50% e P(queda) abaixo do normal; senão SEGURA. O nível vem da própria probabilidade (seção 4) e continua limitado pelo teto validado.
+
+### Variantes (no máximo 3, decididas agora)
+| | Indicadores |
+|---|---|
+| V1 | Só preço: vol de 1, 7 e 30 dias, retorno de 7 e 30 dias (em unidades de vol), distância da média de 200 dias, queda desde o topo de 30 dias |
+| V2 | V1 + funding de 24h |
+| V3 | V2 + MVRV, fluxo para corretoras, Fear & Greed, nota macro |
+
+### Como será julgado
+1. **Desenvolvimento:** walk-forward anual, de 2021 a jun/2025. Métrica: **Brier skill score** (quanto a probabilidade acerta melhor que a chance normal; > 0 = útil), mais um gráfico de confiabilidade.
+2. **Escolha:** a variante com maior Brier skill médio no desenvolvimento. É a única escolha permitida.
+3. **Prova final (holdout):** jul/2025 a nov/2026, intocado até aqui para o B1, rodado **uma única vez**.
+4. **Vai para o ar** só se, no holdout, o Brier skill for > 0 nos horizontes usados, e cada nível passar no teto da seção 15. Se não passar, o A1 continua e o resultado fica registrado aqui, bom ou ruim.
+
+---
+
+*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. Plano B1 pré-registrado em 05/12/2026.*
