@@ -2,9 +2,5 @@
   "queda_24h": {
     "faixa": 2,
     "ts": 1796498121
-  },
-  "funding_negativo": {
-    "faixa": 1,
-    "ts": 1796503521
   }
 }
