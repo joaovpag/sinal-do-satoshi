@@ -354,7 +354,9 @@ Ações do B1 no holdout: a P(queda) nunca chegou a 50%, então o B1 nunca disse
 Objetivo real do João: **acumular cada vez mais BTC em ciclos**. Em vez de segurar até o topo e ver o preço voltar (o que aconteceu com o BTC comprado a 60 mil no casamento, que subiu até o topo histórico e voltou sem nenhuma realização), ele quer:
 - **realizar parte em USDT na euforia**, para ter caixa;
 - **recomprar mais BTC nas quedas** com esse caixa;
-- **ter sempre caixa** (USDT ou real), sem ficar 100% exposto nem 100% fora, e nunca "sair" do Bitcoin de vez. Os sinais de 24h/7d/30d (seções 15–17) respondem outra pergunta ("vai cair agora?") e por isso quase sempre dizem SEGURA. Eles continuam no app como **alerta de risco**; a decisão de compra passa a ser o Modo Acumulação.
+- **ter sempre caixa** (USDT ou real), sem ficar 100% exposto nem 100% fora, e nunca "sair" do Bitcoin de vez.
+
+Os sinais de 24h/7d/30d (seções 15–17) respondem outra pergunta ("vai cair agora?") e por isso quase sempre dizem SEGURA. Eles continuam no app como **alerta de risco**; a decisão de compra passa a ser o Modo Acumulação.
 
 ### Zonas (avaliadas 1x por semana, com dados de até ontem)
 | Zona | O que a regra faz com o caixa em USDT e com o BTC |
