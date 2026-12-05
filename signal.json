@@ -1,11 +1,11 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-05T04:15:28Z",
+  "atualizado_em": "2026-12-05T04:20:53Z",
   "preco_usd": 44627.05,
   "preco_fonte": "coinbase",
   "ultima_vela_15m": "2026-12-05T04:00:00Z",
-  "atraso_dados_min": 15,
+  "atraso_dados_min": 21,
   "variacao_24h_pct": -13.77,
   "regime": null,
   "sinais": {
@@ -14,10 +14,14 @@
       "nivel": 1,
       "motivos": [
         "O modelo inclina para VENDE, mas esse sinal ainda não tem acerto validado",
-        "Preço em tendência de queda"
+        "Preço em tendência de queda",
+        "Sem dados de Derivativos"
       ],
       "nota": -100.0,
       "inclinacao": "VENDE",
+      "familias": {
+        "tecnico": -100.0
+      },
       "risco_queda": {
         "queda_pct": 3,
         "janela": "24h",
@@ -30,10 +34,14 @@
       "nivel": 1,
       "motivos": [
         "O modelo inclina para VENDE, mas esse sinal ainda não tem acerto validado",
-        "Preço em tendência de queda"
+        "Preço em tendência de queda",
+        "Sem dados de Derivativos"
       ],
       "nota": -100.0,
       "inclinacao": "VENDE",
+      "familias": {
+        "tecnico": -100.0
+      },
       "risco_queda": {
         "queda_pct": 7,
         "janela": "7 dias",
@@ -46,10 +54,14 @@
       "nivel": 1,
       "motivos": [
         "O modelo inclina para VENDE, mas esse sinal ainda não tem acerto validado",
-        "Preço em tendência de queda"
+        "Preço em tendência de queda",
+        "Sem dados de Derivativos"
       ],
       "nota": -99.2,
-      "inclinacao": "VENDE"
+      "inclinacao": "VENDE",
+      "familias": {
+        "tecnico": -99.2
+      }
     }
   },
   "widget": {
@@ -60,23 +72,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 4.63592e-05,
-        "oi_btc": 33241.32520000009,
-        "oi_usd": 1485996932.813164
+        "funding_8h": 4.36571e-05,
+        "oi_btc": 33248.78400000008,
+        "oi_usd": 1474101463.0320034
       },
       "deribit": {
-        "funding_8h": -0.00093209,
-        "oi_btc": 21182.219542899697,
-        "oi_usd": 943778240.0
+        "funding_8h": -0.0009415,
+        "oi_btc": 21361.171084121623,
+        "oi_usd": 944865690.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 49102.1494,
-        "oi_usd": 2194325954.5366
+        "oi_btc": 49201.63536,
+        "oi_usd": 2182879754.38176
       }
     },
-    "funding_8h_medio": -0.00026191,
-    "oi_btc_total": 103525.69
+    "funding_8h_medio": -0.00026595,
+    "oi_btc_total": 103811.59
   },
   "placar": {
     "modelo": "A1",
@@ -109,9 +121,9 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.1,
+    "duracao_s": 3.5,
     "velas_novas": {
-      "15m": 1,
+      "15m": 0,
       "1h": 0,
       "1d": 0
     }
