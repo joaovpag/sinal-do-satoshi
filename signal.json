@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-05T09:45:20Z",
-  "preco_usd": 44467.24,
+  "atualizado_em": "2026-12-05T10:00:28Z",
+  "preco_usd": 44279.29,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-05T09:30:00Z",
+  "ultima_vela_15m": "2026-12-05T09:45:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -12.29,
+  "variacao_24h_pct": -12.16,
   "regime": null,
   "sinais": {
     "curto": {
@@ -25,7 +25,7 @@
       "risco_queda": {
         "queda_pct": 3,
         "janela": "24h",
-        "chance": 0.518,
+        "chance": 0.526,
         "normal": 0.25,
         "fonte": "B1 (probabilidade calibrada, validada fora da amostra)",
         "acima_da_faixa_validada": true
@@ -48,7 +48,7 @@
       "risco_queda": {
         "queda_pct": 7,
         "janela": "7 dias",
-        "chance": 0.443,
+        "chance": 0.449,
         "normal": 0.293,
         "fonte": "B1 (probabilidade calibrada, validada fora da amostra)",
         "acima_da_faixa_validada": true
@@ -79,28 +79,28 @@
   "widget": {
     "titulo": "SEGURA 7 dias",
     "acao": "SEGURA",
-    "risco": "Queda 7%/7 dias: 44%+"
+    "risco": "Queda 7%/7 dias: 45%+"
   },
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -2.00455e-05,
-        "oi_btc": 33282.63110000011,
-        "oi_usd": 1481316718.8939247
+        "funding_8h": -1.57488e-05,
+        "oi_btc": 33266.01830000009,
+        "oi_usd": 1475554160.9184642
       },
       "deribit": {
-        "funding_8h": -0.00072273,
-        "oi_btc": 22838.7611639725,
-        "oi_usd": 1014669290.0
+        "funding_8h": -0.00067503,
+        "oi_btc": 23004.663371148497,
+        "oi_usd": 1019119700.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 50173.58198,
-        "oi_usd": 2233828216.91356
+        "oi_btc": 50073.52196,
+        "oi_usd": 2225267315.9024
       }
     },
-    "funding_8h_medio": -0.00021426,
-    "oi_btc_total": 106294.97
+    "funding_8h_medio": -0.00019693,
+    "oi_btc_total": 106344.2
   },
   "placar": {
     "modelo": "A1",
@@ -154,16 +154,16 @@
     "duracao_s": 1.4,
     "velas_novas": {
       "15m": 1,
-      "1h": 0,
+      "1h": 1,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -1.52,
+  "variacao_1h_pct": -1.86,
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -12,3% em 24h",
-      "texto": "Agora: US$ 44.467."
+      "titulo": "BTC caiu -12,2% em 24h",
+      "texto": "Agora: US$ 44.279."
     }
   ]
 }
