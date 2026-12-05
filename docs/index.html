@@ -71,6 +71,12 @@
     <p class="teste" id="placar"></p>
   </section>
 
+  <section class="card" id="caixa-acum" hidden>
+    <h1>Modo Acumulação (contexto)</h1>
+    <dl id="acum"></dl>
+    <p class="teste" id="acum-aviso"></p>
+  </section>
+
   <section class="card" id="caixa-contexto" hidden>
     <h1>Contexto (não entra no sinal)</h1>
     <dl id="contexto"></dl>
@@ -154,6 +160,17 @@ async function carregar() {
       document.getElementById("contexto").replaceChildren(...lc.flatMap(([a, b]) =>
         [el("dt", {className: "rot", textContent: a}), el("dd", {textContent: b})]));
       document.getElementById("caixa-contexto").hidden = false;
+    }
+    const ac = d.acumulacao;
+    if (ac) {
+      const nz = {acumular_forte: "Acumular forte", acumular: "Acumular", esperar: "Esperar", realizar: "Realizar"};
+      const pc = x => x == null ? "–" : Math.round(x * 100) + "% dos últimos 4 anos";
+      const la = [["Zona pelo MVRV", nz[ac.zona_mvrv_adaptativo] || "–"], ["MVRV", num(ac.mvrv) + " (" + pc(ac.mvrv_percentil_4a) + ")"],
+                  ["Zona pelo Mayer", nz[ac.zona_mayer_adaptativo] || "–"], ["Mayer", num(ac.mayer) + " (" + pc(ac.mayer_percentil_4a) + ")"]];
+      document.getElementById("acum").replaceChildren(...la.flatMap(([a, b]) =>
+        [el("dt", {className: "rot", textContent: a}), el("dd", {textContent: b})]));
+      document.getElementById("acum-aviso").textContent = ac.aviso + " Percentil = quantos dias dos últimos 4 anos tiveram valor menor.";
+      document.getElementById("caixa-acum").hidden = false;
     }
     const quando = new Date(d.atualizado_em), min = Math.round((Date.now() - quando) / 60000);
     const rod = document.getElementById("rodape");

@@ -383,6 +383,25 @@ Objetivo real do João: **acumular cada vez mais BTC em ciclos**. Em vez de segu
 - **Escolha:** a variante com a maior **mediana** da razão (BTC equivalente ÷ BTC do DCA) entre todos os inícios, desde que o **pior caso** não seja abaixo de 0,8 (perder mais de 20% contra o DCA).
 - **Vai para o app** se a escolhida ganhar do DCA em pelo menos 60% dos inícios. Se nenhuma passar, o app mostra as zonas só como contexto e registra aqui que o DCA simples ganhou.
 
+### Resultado (05/12/2026), 44 janelas de 4 anos, inícios de 2012 a 2022
+
+| | Mediana vs DCA | Ganha do DCA | Pior caso | Com caixa ≥ 3 aportes |
+|---|---|---|---|---|
+| Z1 — MVRV fixo | 0,96 | 34% | 0,18 | 62% do tempo |
+| Z2 — MVRV adaptativo | 0,80 | 34% | 0,15 | 76% |
+| Z3 — Mayer adaptativo | 0,62 | 11% | 0,10 | 75% |
+
+**Nenhuma variante passou. O DCA simples (comprar todo mês) ganhou na maioria das janelas.**
+
+Por quê:
+- **Esperar a zona boa custa caro em alta forte.** Começando em 2012–2017, o caixa ficou parado enquanto o BTC subia 10x a 100x. O preço médio das regras ficou 3 a 7 vezes acima do DCA.
+- **As regras só ganharam com início entre 2017 e 2021** (até +60%), porque pegaram as quedas de 2018 e 2022 com caixa na mão.
+- **Nem a regra adaptativa teria realizado no topo de 2024–25:** o MVRV daquele topo foi baixo perto dos 4 anos anteriores.
+
+### Decisão
+- O app mostra as zonas **só como contexto** (MVRV e Mayer, com o percentil dos últimos 4 anos), com o aviso de que essas regras não ganharam do DCA.
+- O objetivo do João ("sempre ter caixa, realizar na alta, recomprar na queda") é, na prática, um **rebalanceamento**: manter uma proporção alvo entre BTC e USDT e ajustar quando ela sair da faixa. Ele vende na alta e compra na queda **sem precisar prever nada**. É uma hipótese nova, e só será testada se for registrada aqui antes.
+
 ---
 
-*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado em 05/12/2026.*
+*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026.*

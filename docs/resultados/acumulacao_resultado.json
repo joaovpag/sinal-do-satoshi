@@ -1,0 +1,964 @@
+{
+ "gerado_em": "2026-12-05T18:20:03Z",
+ "variantes": {
+  "Z1": {
+   "janelas": 44,
+   "mediana_razao_vs_dca": 0.956,
+   "pior_razao": 0.178,
+   "melhor_razao": 1.273,
+   "ganha_do_dca_pct": 0.341,
+   "pior_queda_mediana": -0.614,
+   "tempo_com_caixa_mediano": 0.62,
+   "por_inicio": [
+    {
+     "inicio": "2012-01-01",
+     "razao": 0.482,
+     "preco_medio": 143.0,
+     "preco_medio_dca": 23,
+     "pior_queda": -0.853
+    },
+    {
+     "inicio": "2012-04-01",
+     "razao": 0.325,
+     "preco_medio": 166.0,
+     "preco_medio_dca": 32,
+     "pior_queda": -0.849
+    },
+    {
+     "inicio": "2012-07-01",
+     "razao": 0.178,
+     "preco_medio": 297.0,
+     "preco_medio_dca": 52,
+     "pior_queda": -0.747
+    },
+    {
+     "inicio": "2012-10-01",
+     "razao": 0.254,
+     "preco_medio": 326.0,
+     "preco_medio_dca": 85,
+     "pior_queda": -0.704
+    },
+    {
+     "inicio": "2013-01-01",
+     "razao": 0.386,
+     "preco_medio": 348.0,
+     "preco_medio_dca": 152,
+     "pior_queda": -0.614
+    },
+    {
+     "inicio": "2013-04-01",
+     "razao": 0.739,
+     "preco_medio": 331.0,
+     "preco_medio_dca": 290,
+     "pior_queda": -0.676
+    },
+    {
+     "inicio": "2013-07-01",
+     "razao": 0.756,
+     "preco_medio": 334.0,
+     "preco_medio_dca": 339,
+     "pior_queda": -0.616
+    },
+    {
+     "inicio": "2013-10-01",
+     "razao": 0.851,
+     "preco_medio": 330.0,
+     "preco_medio_dca": 427,
+     "pior_queda": -0.584
+    },
+    {
+     "inicio": "2014-01-01",
+     "razao": 0.84,
+     "preco_medio": 321.0,
+     "preco_medio_dca": 484,
+     "pior_queda": -0.547
+    },
+    {
+     "inicio": "2014-04-01",
+     "razao": 1.116,
+     "preco_medio": 718.0,
+     "preco_medio_dca": 505,
+     "pior_queda": -0.534
+    },
+    {
+     "inicio": "2014-07-01",
+     "razao": 1.096,
+     "preco_medio": 2119.0,
+     "preco_medio_dca": 535,
+     "pior_queda": -0.613
+    },
+    {
+     "inicio": "2014-10-01",
+     "razao": 0.982,
+     "preco_medio": 2736.0,
+     "preco_medio_dca": 567,
+     "pior_queda": -0.623
+    },
+    {
+     "inicio": "2015-01-01",
+     "razao": 0.945,
+     "preco_medio": 2607.0,
+     "preco_medio_dca": 624,
+     "pior_queda": -0.83
+    },
+    {
+     "inicio": "2015-04-01",
+     "razao": 0.879,
+     "preco_medio": 2980.0,
+     "preco_medio_dca": 723,
+     "pior_queda": -0.816
+    },
+    {
+     "inicio": "2015-07-01",
+     "razao": 0.788,
+     "preco_medio": 3106.0,
+     "preco_medio_dca": 888,
+     "pior_queda": -0.815
+    },
+    {
+     "inicio": "2015-10-01",
+     "razao": 0.639,
+     "preco_medio": 3172.0,
+     "preco_medio_dca": 1128,
+     "pior_queda": -0.825
+    },
+    {
+     "inicio": "2016-01-01",
+     "razao": 0.524,
+     "preco_medio": 3704.0,
+     "preco_medio_dca": 1458,
+     "pior_queda": -0.799
+    },
+    {
+     "inicio": "2016-04-01",
+     "razao": 0.397,
+     "preco_medio": 4947.0,
+     "preco_medio_dca": 1847,
+     "pior_queda": -0.713
+    },
+    {
+     "inicio": "2016-07-01",
+     "razao": 0.389,
+     "preco_medio": 5996.0,
+     "preco_medio_dca": 2413,
+     "pior_queda": -0.606
+    },
+    {
+     "inicio": "2016-10-01",
+     "razao": 0.483,
+     "preco_medio": 6008.0,
+     "preco_medio_dca": 3137,
+     "pior_queda": -0.606
+    },
+    {
+     "inicio": "2017-01-01",
+     "razao": 0.589,
+     "preco_medio": 6015.0,
+     "preco_medio_dca": 4286,
+     "pior_queda": -0.608
+    },
+    {
+     "inicio": "2017-04-01",
+     "razao": 0.671,
+     "preco_medio": 5930.0,
+     "preco_medio_dca": 5678,
+     "pior_queda": -0.607
+    },
+    {
+     "inicio": "2017-07-01",
+     "razao": 1.042,
+     "preco_medio": 5881.0,
+     "preco_medio_dca": 7402,
+     "pior_queda": -0.608
+    },
+    {
+     "inicio": "2017-10-01",
+     "razao": 0.998,
+     "preco_medio": 5851.0,
+     "preco_medio_dca": 8609,
+     "pior_queda": -0.611
+    },
+    {
+     "inicio": "2018-01-01",
+     "razao": 0.991,
+     "preco_medio": 5727.0,
+     "preco_medio_dca": 9301,
+     "pior_queda": -0.617
+    },
+    {
+     "inicio": "2018-04-01",
+     "razao": 0.952,
+     "preco_medio": 7515.0,
+     "preco_medio_dca": 9690,
+     "pior_queda": -0.617
+    },
+    {
+     "inicio": "2018-07-01",
+     "razao": 1.273,
+     "preco_medio": 14352.0,
+     "preco_medio_dca": 10334,
+     "pior_queda": -0.634
+    },
+    {
+     "inicio": "2018-10-01",
+     "razao": 1.22,
+     "preco_medio": 14727.0,
+     "preco_medio_dca": 11006,
+     "pior_queda": -0.679
+    },
+    {
+     "inicio": "2019-01-01",
+     "razao": 1.098,
+     "preco_medio": 15530.0,
+     "preco_medio_dca": 12092,
+     "pior_queda": -0.727
+    },
+    {
+     "inicio": "2019-04-01",
+     "razao": 1.093,
+     "preco_medio": 17134.0,
+     "preco_medio_dca": 14550,
+     "pior_queda": -0.711
+    },
+    {
+     "inicio": "2019-07-01",
+     "razao": 1.11,
+     "preco_medio": 18098.0,
+     "preco_medio_dca": 16781,
+     "pior_queda": -0.702
+    },
+    {
+     "inicio": "2019-10-01",
+     "razao": 1.022,
+     "preco_medio": 19410.0,
+     "preco_medio_dca": 17961,
+     "pior_queda": -0.681
+    },
+    {
+     "inicio": "2020-01-01",
+     "razao": 0.961,
+     "preco_medio": 20741.0,
+     "preco_medio_dca": 20007,
+     "pior_queda": -0.629
+    },
+    {
+     "inicio": "2020-04-01",
+     "razao": 0.903,
+     "preco_medio": 22916.0,
+     "preco_medio_dca": 22879,
+     "pior_queda": -0.411
+    },
+    {
+     "inicio": "2020-07-01",
+     "razao": 1.003,
+     "preco_medio": 23296.0,
+     "preco_medio_dca": 26924,
+     "pior_queda": -0.325
+    },
+    {
+     "inicio": "2020-10-01",
+     "razao": 1.102,
+     "preco_medio": 23219.0,
+     "preco_medio_dca": 30869,
+     "pior_queda": -0.317
+    },
+    {
+     "inicio": "2021-01-01",
+     "razao": 1.113,
+     "preco_medio": 23542.0,
+     "preco_medio_dca": 34888,
+     "pior_queda": -0.321
+    },
+    {
+     "inicio": "2021-04-01",
+     "razao": 1.121,
+     "preco_medio": 23135.0,
+     "preco_medio_dca": 36253,
+     "pior_queda": -0.308
+    },
+    {
+     "inicio": "2021-07-01",
+     "razao": 1.03,
+     "preco_medio": 23078.0,
+     "preco_medio_dca": 37093,
+     "pior_queda": -0.303
+    },
+    {
+     "inicio": "2021-10-01",
+     "razao": 0.971,
+     "preco_medio": 23229.0,
+     "preco_medio_dca": 38520,
+     "pior_queda": -0.304
+    },
+    {
+     "inicio": "2022-01-01",
+     "razao": 0.976,
+     "preco_medio": 23006.0,
+     "preco_medio_dca": 39327,
+     "pior_queda": -0.307
+    },
+    {
+     "inicio": "2022-04-01",
+     "razao": 1.006,
+     "preco_medio": 34488.0,
+     "preco_medio_dca": 40313,
+     "pior_queda": -0.43
+    },
+    {
+     "inicio": "2022-07-01",
+     "razao": 0.969,
+     "preco_medio": 41808.0,
+     "preco_medio_dca": 41702,
+     "pior_queda": -0.499
+    },
+    {
+     "inicio": "2022-10-01",
+     "razao": 0.946,
+     "preco_medio": 46847.0,
+     "preco_medio_dca": 45618,
+     "pior_queda": -0.484
+    }
+   ]
+  },
+  "Z2": {
+   "janelas": 44,
+   "mediana_razao_vs_dca": 0.801,
+   "pior_razao": 0.154,
+   "melhor_razao": 1.603,
+   "ganha_do_dca_pct": 0.341,
+   "pior_queda_mediana": -0.593,
+   "tempo_com_caixa_mediano": 0.764,
+   "por_inicio": [
+    {
+     "inicio": "2012-01-01",
+     "razao": 0.408,
+     "preco_medio": 153.0,
+     "preco_medio_dca": 23,
+     "pior_queda": -0.87
+    },
+    {
+     "inicio": "2012-04-01",
+     "razao": 0.197,
+     "preco_medio": 211.0,
+     "preco_medio_dca": 32,
+     "pior_queda": -0.849
+    },
+    {
+     "inicio": "2012-07-01",
+     "razao": 0.154,
+     "preco_medio": 317.0,
+     "preco_medio_dca": 52,
+     "pior_queda": -0.729
+    },
+    {
+     "inicio": "2012-10-01",
+     "razao": 0.213,
+     "preco_medio": 354.0,
+     "preco_medio_dca": 85,
+     "pior_queda": -0.634
+    },
+    {
+     "inicio": "2013-01-01",
+     "razao": 0.345,
+     "preco_medio": 349.0,
+     "preco_medio_dca": 152,
+     "pior_queda": -0.631
+    },
+    {
+     "inicio": "2013-04-01",
+     "razao": 0.623,
+     "preco_medio": 340.0,
+     "preco_medio_dca": 290,
+     "pior_queda": -0.621
+    },
+    {
+     "inicio": "2013-07-01",
+     "razao": 0.566,
+     "preco_medio": 331.0,
+     "preco_medio_dca": 339,
+     "pior_queda": -0.611
+    },
+    {
+     "inicio": "2013-10-01",
+     "razao": 0.469,
+     "preco_medio": 322.0,
+     "preco_medio_dca": 427,
+     "pior_queda": -0.6
+    },
+    {
+     "inicio": "2014-01-01",
+     "razao": 0.238,
+     "preco_medio": 309.0,
+     "preco_medio_dca": 484,
+     "pior_queda": -0.58
+    },
+    {
+     "inicio": "2014-04-01",
+     "razao": 0.375,
+     "preco_medio": 294.0,
+     "preco_medio_dca": 505,
+     "pior_queda": -0.533
+    },
+    {
+     "inicio": "2014-07-01",
+     "razao": 0.39,
+     "preco_medio": 619.0,
+     "preco_medio_dca": 535,
+     "pior_queda": -0.441
+    },
+    {
+     "inicio": "2014-10-01",
+     "razao": 0.39,
+     "preco_medio": 1178.0,
+     "preco_medio_dca": 567,
+     "pior_queda": -0.363
+    },
+    {
+     "inicio": "2015-01-01",
+     "razao": 0.541,
+     "preco_medio": 2097.0,
+     "preco_medio_dca": 624,
+     "pior_queda": -0.477
+    },
+    {
+     "inicio": "2015-04-01",
+     "razao": 0.453,
+     "preco_medio": 2449.0,
+     "preco_medio_dca": 723,
+     "pior_queda": -0.505
+    },
+    {
+     "inicio": "2015-07-01",
+     "razao": 0.356,
+     "preco_medio": 2801.0,
+     "preco_medio_dca": 888,
+     "pior_queda": -0.453
+    },
+    {
+     "inicio": "2015-10-01",
+     "razao": 0.279,
+     "preco_medio": 3742.0,
+     "preco_medio_dca": 1128,
+     "pior_queda": -0.384
+    },
+    {
+     "inicio": "2016-01-01",
+     "razao": 0.322,
+     "preco_medio": 4351.0,
+     "preco_medio_dca": 1458,
+     "pior_queda": -0.5
+    },
+    {
+     "inicio": "2016-04-01",
+     "razao": 0.403,
+     "preco_medio": 4477.0,
+     "preco_medio_dca": 1847,
+     "pior_queda": -0.621
+    },
+    {
+     "inicio": "2016-07-01",
+     "razao": 0.502,
+     "preco_medio": 4557.0,
+     "preco_medio_dca": 2413,
+     "pior_queda": -0.621
+    },
+    {
+     "inicio": "2016-10-01",
+     "razao": 0.591,
+     "preco_medio": 4805.0,
+     "preco_medio_dca": 3137,
+     "pior_queda": -0.613
+    },
+    {
+     "inicio": "2017-01-01",
+     "razao": 0.712,
+     "preco_medio": 4720.0,
+     "preco_medio_dca": 4286,
+     "pior_queda": -0.615
+    },
+    {
+     "inicio": "2017-04-01",
+     "razao": 0.688,
+     "preco_medio": 4836.0,
+     "preco_medio_dca": 5678,
+     "pior_queda": -0.613
+    },
+    {
+     "inicio": "2017-07-01",
+     "razao": 1.248,
+     "preco_medio": 4856.0,
+     "preco_medio_dca": 7402,
+     "pior_queda": -0.613
+    },
+    {
+     "inicio": "2017-10-01",
+     "razao": 1.071,
+     "preco_medio": 4822.0,
+     "preco_medio_dca": 8609,
+     "pior_queda": -0.614
+    },
+    {
+     "inicio": "2018-01-01",
+     "razao": 1.066,
+     "preco_medio": 4840.0,
+     "preco_medio_dca": 9301,
+     "pior_queda": -0.619
+    },
+    {
+     "inicio": "2018-04-01",
+     "razao": 0.941,
+     "preco_medio": 4942.0,
+     "preco_medio_dca": 9690,
+     "pior_queda": -0.611
+    },
+    {
+     "inicio": "2018-07-01",
+     "razao": 1.603,
+     "preco_medio": 15647.0,
+     "preco_medio_dca": 10334,
+     "pior_queda": -0.608
+    },
+    {
+     "inicio": "2018-10-01",
+     "razao": 1.447,
+     "preco_medio": 17114.0,
+     "preco_medio_dca": 11006,
+     "pior_queda": -0.599
+    },
+    {
+     "inicio": "2019-01-01",
+     "razao": 1.254,
+     "preco_medio": 17913.0,
+     "preco_medio_dca": 12092,
+     "pior_queda": -0.62
+    },
+    {
+     "inicio": "2019-04-01",
+     "razao": 1.279,
+     "preco_medio": 18338.0,
+     "preco_medio_dca": 14550,
+     "pior_queda": -0.623
+    },
+    {
+     "inicio": "2019-07-01",
+     "razao": 1.275,
+     "preco_medio": 18857.0,
+     "preco_medio_dca": 16781,
+     "pior_queda": -0.623
+    },
+    {
+     "inicio": "2019-10-01",
+     "razao": 1.107,
+     "preco_medio": 20049.0,
+     "preco_medio_dca": 17961,
+     "pior_queda": -0.593
+    },
+    {
+     "inicio": "2020-01-01",
+     "razao": 1.013,
+     "preco_medio": 20817.0,
+     "preco_medio_dca": 20007,
+     "pior_queda": -0.541
+    },
+    {
+     "inicio": "2020-04-01",
+     "razao": 0.89,
+     "preco_medio": 22468.0,
+     "preco_medio_dca": 22879,
+     "pior_queda": -0.365
+    },
+    {
+     "inicio": "2020-07-01",
+     "razao": 0.983,
+     "preco_medio": 22721.0,
+     "preco_medio_dca": 26924,
+     "pior_queda": -0.317
+    },
+    {
+     "inicio": "2020-10-01",
+     "razao": 1.075,
+     "preco_medio": 22672.0,
+     "preco_medio_dca": 30869,
+     "pior_queda": -0.31
+    },
+    {
+     "inicio": "2021-01-01",
+     "razao": 1.111,
+     "preco_medio": 22614.0,
+     "preco_medio_dca": 34888,
+     "pior_queda": -0.305
+    },
+    {
+     "inicio": "2021-04-01",
+     "razao": 1.081,
+     "preco_medio": 22479.0,
+     "preco_medio_dca": 36253,
+     "pior_queda": -0.3
+    },
+    {
+     "inicio": "2021-07-01",
+     "razao": 0.982,
+     "preco_medio": 22347.0,
+     "preco_medio_dca": 37093,
+     "pior_queda": -0.294
+    },
+    {
+     "inicio": "2021-10-01",
+     "razao": 0.95,
+     "preco_medio": 22283.0,
+     "preco_medio_dca": 38520,
+     "pior_queda": -0.298
+    },
+    {
+     "inicio": "2022-01-01",
+     "razao": 0.953,
+     "preco_medio": 21874.0,
+     "preco_medio_dca": 39327,
+     "pior_queda": -0.298
+    },
+    {
+     "inicio": "2022-04-01",
+     "razao": 1.022,
+     "preco_medio": 36874.0,
+     "preco_medio_dca": 40313,
+     "pior_queda": -0.398
+    },
+    {
+     "inicio": "2022-07-01",
+     "razao": 1.004,
+     "preco_medio": 42128.0,
+     "preco_medio_dca": 41702,
+     "pior_queda": -0.458
+    },
+    {
+     "inicio": "2022-10-01",
+     "razao": 0.923,
+     "preco_medio": 46116.0,
+     "preco_medio_dca": 45618,
+     "pior_queda": -0.444
+    }
+   ]
+  },
+  "Z3": {
+   "janelas": 44,
+   "mediana_razao_vs_dca": 0.624,
+   "pior_razao": 0.098,
+   "melhor_razao": 1.052,
+   "ganha_do_dca_pct": 0.114,
+   "pior_queda_mediana": -0.59,
+   "tempo_com_caixa_mediano": 0.75,
+   "por_inicio": [
+    {
+     "inicio": "2012-01-01",
+     "razao": 0.098,
+     "preco_medio": 274.0,
+     "preco_medio_dca": 23,
+     "pior_queda": -0.835
+    },
+    {
+     "inicio": "2012-04-01",
+     "razao": 0.126,
+     "preco_medio": 279.0,
+     "preco_medio_dca": 32,
+     "pior_queda": -0.838
+    },
+    {
+     "inicio": "2012-07-01",
+     "razao": 0.18,
+     "preco_medio": 285.0,
+     "preco_medio_dca": 52,
+     "pior_queda": -0.841
+    },
+    {
+     "inicio": "2012-10-01",
+     "razao": 0.268,
+     "preco_medio": 297.0,
+     "preco_medio_dca": 85,
+     "pior_queda": -0.843
+    },
+    {
+     "inicio": "2013-01-01",
+     "razao": 0.384,
+     "preco_medio": 320.0,
+     "preco_medio_dca": 152,
+     "pior_queda": -0.826
+    },
+    {
+     "inicio": "2013-04-01",
+     "razao": 0.642,
+     "preco_medio": 322.0,
+     "preco_medio_dca": 290,
+     "pior_queda": -0.842
+    },
+    {
+     "inicio": "2013-07-01",
+     "razao": 0.523,
+     "preco_medio": 348.0,
+     "preco_medio_dca": 339,
+     "pior_queda": -0.813
+    },
+    {
+     "inicio": "2013-10-01",
+     "razao": 0.392,
+     "preco_medio": 360.0,
+     "preco_medio_dca": 427,
+     "pior_queda": -0.666
+    },
+    {
+     "inicio": "2014-01-01",
+     "razao": 0.181,
+     "preco_medio": 351.0,
+     "preco_medio_dca": 484,
+     "pior_queda": -0.621
+    },
+    {
+     "inicio": "2014-04-01",
+     "razao": 0.303,
+     "preco_medio": 1355.0,
+     "preco_medio_dca": 505,
+     "pior_queda": -0.601
+    },
+    {
+     "inicio": "2014-07-01",
+     "razao": 0.274,
+     "preco_medio": 3022.0,
+     "preco_medio_dca": 535,
+     "pior_queda": -0.444
+    },
+    {
+     "inicio": "2014-10-01",
+     "razao": 0.247,
+     "preco_medio": 3201.0,
+     "preco_medio_dca": 567,
+     "pior_queda": -0.395
+    },
+    {
+     "inicio": "2015-01-01",
+     "razao": 0.202,
+     "preco_medio": 3583.0,
+     "preco_medio_dca": 624,
+     "pior_queda": -0.684
+    },
+    {
+     "inicio": "2015-04-01",
+     "razao": 0.153,
+     "preco_medio": 4550.0,
+     "preco_medio_dca": 723,
+     "pior_queda": -0.626
+    },
+    {
+     "inicio": "2015-07-01",
+     "razao": 0.133,
+     "preco_medio": 6539.0,
+     "preco_medio_dca": 888,
+     "pior_queda": -0.59
+    },
+    {
+     "inicio": "2015-10-01",
+     "razao": 0.18,
+     "preco_medio": 6669.0,
+     "preco_medio_dca": 1128,
+     "pior_queda": -0.604
+    },
+    {
+     "inicio": "2016-01-01",
+     "razao": 0.239,
+     "preco_medio": 6934.0,
+     "preco_medio_dca": 1458,
+     "pior_queda": -0.589
+    },
+    {
+     "inicio": "2016-04-01",
+     "razao": 0.306,
+     "preco_medio": 6865.0,
+     "preco_medio_dca": 1847,
+     "pior_queda": -0.585
+    },
+    {
+     "inicio": "2016-07-01",
+     "razao": 0.386,
+     "preco_medio": 6824.0,
+     "preco_medio_dca": 2413,
+     "pior_queda": -0.581
+    },
+    {
+     "inicio": "2016-10-01",
+     "razao": 0.495,
+     "preco_medio": 6821.0,
+     "preco_medio_dca": 3137,
+     "pior_queda": -0.587
+    },
+    {
+     "inicio": "2017-01-01",
+     "razao": 0.574,
+     "preco_medio": 6692.0,
+     "preco_medio_dca": 4286,
+     "pior_queda": -0.579
+    },
+    {
+     "inicio": "2017-04-01",
+     "razao": 0.618,
+     "preco_medio": 6706.0,
+     "preco_medio_dca": 5678,
+     "pior_queda": -0.571
+    },
+    {
+     "inicio": "2017-07-01",
+     "razao": 1.026,
+     "preco_medio": 12678.0,
+     "preco_medio_dca": 7402,
+     "pior_queda": -0.56
+    },
+    {
+     "inicio": "2017-10-01",
+     "razao": 1.003,
+     "preco_medio": 15713.0,
+     "preco_medio_dca": 8609,
+     "pior_queda": -0.553
+    },
+    {
+     "inicio": "2018-01-01",
+     "razao": 1.052,
+     "preco_medio": 15717.0,
+     "preco_medio_dca": 9301,
+     "pior_queda": -0.543
+    },
+    {
+     "inicio": "2018-04-01",
+     "razao": 0.978,
+     "preco_medio": 18034.0,
+     "preco_medio_dca": 9690,
+     "pior_queda": -0.562
+    },
+    {
+     "inicio": "2018-07-01",
+     "razao": 1.006,
+     "preco_medio": 19207.0,
+     "preco_medio_dca": 10334,
+     "pior_queda": -0.712
+    },
+    {
+     "inicio": "2018-10-01",
+     "razao": 1.014,
+     "preco_medio": 19602.0,
+     "preco_medio_dca": 11006,
+     "pior_queda": -0.731
+    },
+    {
+     "inicio": "2019-01-01",
+     "razao": 0.904,
+     "preco_medio": 20684.0,
+     "preco_medio_dca": 12092,
+     "pior_queda": -0.766
+    },
+    {
+     "inicio": "2019-04-01",
+     "razao": 0.881,
+     "preco_medio": 22424.0,
+     "preco_medio_dca": 14550,
+     "pior_queda": -0.762
+    },
+    {
+     "inicio": "2019-07-01",
+     "razao": 0.901,
+     "preco_medio": 23037.0,
+     "preco_medio_dca": 16781,
+     "pior_queda": -0.758
+    },
+    {
+     "inicio": "2019-10-01",
+     "razao": 0.836,
+     "preco_medio": 24251.0,
+     "preco_medio_dca": 17961,
+     "pior_queda": -0.742
+    },
+    {
+     "inicio": "2020-01-01",
+     "razao": 0.73,
+     "preco_medio": 26361.0,
+     "preco_medio_dca": 20007,
+     "pior_queda": -0.721
+    },
+    {
+     "inicio": "2020-04-01",
+     "razao": 0.611,
+     "preco_medio": 29766.0,
+     "preco_medio_dca": 22879,
+     "pior_queda": -0.661
+    },
+    {
+     "inicio": "2020-07-01",
+     "razao": 0.709,
+     "preco_medio": 30101.0,
+     "preco_medio_dca": 26924,
+     "pior_queda": -0.638
+    },
+    {
+     "inicio": "2020-10-01",
+     "razao": 0.803,
+     "preco_medio": 35184.0,
+     "preco_medio_dca": 30869,
+     "pior_queda": -0.583
+    },
+    {
+     "inicio": "2021-01-01",
+     "razao": 0.755,
+     "preco_medio": 34274.0,
+     "preco_medio_dca": 34888,
+     "pior_queda": -0.589
+    },
+    {
+     "inicio": "2021-04-01",
+     "razao": 0.797,
+     "preco_medio": 34951.0,
+     "preco_medio_dca": 36253,
+     "pior_queda": -0.525
+    },
+    {
+     "inicio": "2021-07-01",
+     "razao": 0.709,
+     "preco_medio": 34789.0,
+     "preco_medio_dca": 37093,
+     "pior_queda": -0.441
+    },
+    {
+     "inicio": "2021-10-01",
+     "razao": 0.653,
+     "preco_medio": 33580.0,
+     "preco_medio_dca": 38520,
+     "pior_queda": -0.412
+    },
+    {
+     "inicio": "2022-01-01",
+     "razao": 0.69,
+     "preco_medio": 50172.0,
+     "preco_medio_dca": 39327,
+     "pior_queda": -0.366
+    },
+    {
+     "inicio": "2022-04-01",
+     "razao": 0.695,
+     "preco_medio": 58288.0,
+     "preco_medio_dca": 40313,
+     "pior_queda": -0.406
+    },
+    {
+     "inicio": "2022-07-01",
+     "razao": 0.664,
+     "preco_medio": 63343.0,
+     "preco_medio_dca": 41702,
+     "pior_queda": -0.443
+    },
+    {
+     "inicio": "2022-10-01",
+     "razao": 0.631,
+     "preco_medio": 71349.0,
+     "preco_medio_dca": 45618,
+     "pior_queda": -0.385
+    }
+   ]
+  }
+ },
+ "escolhida": null,
+ "aprovada": false
+}

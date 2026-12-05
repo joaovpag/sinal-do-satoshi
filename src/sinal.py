@@ -45,6 +45,7 @@ def montar(agora, status_preco, linhas_deriv, erros_deriv, duracao_s):
         },
         "placar": placar,
         "contexto": ao_vivo.contexto(agora),
+        "acumulacao": _acumulacao(agora),
         "fontes_fora_do_ar": fora,
         "execucao": {"duracao_s": round(duracao_s, 1),
                      "velas_novas": {k: s["novas"] for k, s in status_preco.items()}},
@@ -61,4 +62,13 @@ def ler():
     try:
         return json.loads((historico.raiz() / "signal.json").read_text())
     except (FileNotFoundError, json.JSONDecodeError):
+        return None
+
+
+def _acumulacao(agora):
+    try:
+        from src import acumulacao
+        return acumulacao.contexto_ao_vivo(agora)
+    except Exception as e:
+        historico.registrar_falha("acumulacao", "contexto", e, agora)
         return None
