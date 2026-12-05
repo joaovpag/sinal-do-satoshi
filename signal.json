@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-05T11:49:31Z",
-  "preco_usd": 43740.85,
+  "atualizado_em": "2026-12-05T12:00:28Z",
+  "preco_usd": 43397.46,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-05T11:30:00Z",
-  "atraso_dados_min": 20,
-  "variacao_24h_pct": -14.53,
+  "ultima_vela_15m": "2026-12-05T11:45:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": -14.96,
   "regime": null,
   "sinais": {
     "curto": {
@@ -14,7 +14,7 @@
       "nivel": 1,
       "motivos": [
         "Preço em tendência de queda",
-        "Funding baixo ou negativo (-0,068%/8h)"
+        "Funding baixo ou negativo (-0,067%/8h)"
       ],
       "nota": 0.0,
       "inclinacao": "SEGURA",
@@ -25,7 +25,7 @@
       "risco_queda": {
         "queda_pct": 3,
         "janela": "24h",
-        "chance": 0.528,
+        "chance": 0.533,
         "normal": 0.25,
         "fonte": "B1 (probabilidade calibrada, validada fora da amostra)",
         "acima_da_faixa_validada": true
@@ -37,7 +37,7 @@
       "motivos": [
         "Famílias de dados discordam",
         "Preço em tendência de queda",
-        "Funding baixo ou negativo (-0,068%/8h)"
+        "Funding baixo ou negativo (-0,067%/8h)"
       ],
       "nota": -20.0,
       "inclinacao": "SEGURA",
@@ -48,7 +48,7 @@
       "risco_queda": {
         "queda_pct": 7,
         "janela": "7 dias",
-        "chance": 0.452,
+        "chance": 0.458,
         "normal": 0.293,
         "fonte": "B1 (probabilidade calibrada, validada fora da amostra)",
         "acima_da_faixa_validada": true
@@ -60,7 +60,7 @@
       "motivos": [
         "Famílias de dados discordam",
         "Preço em tendência de queda",
-        "Funding baixo ou negativo (-0,068%/8h)"
+        "Funding baixo ou negativo (-0,067%/8h)"
       ],
       "nota": -60.0,
       "inclinacao": "SEGURA",
@@ -79,28 +79,28 @@
   "widget": {
     "titulo": "SEGURA 7 dias",
     "acao": "SEGURA",
-    "risco": "Queda 7%/7 dias: 45%+"
+    "risco": "Queda 7%/7 dias: 46%+"
   },
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 9.7289e-06,
-        "oi_btc": 32270.85470000009,
-        "oi_usd": 1393916979.168214
+        "funding_8h": 6.0768e-06,
+        "oi_btc": 32422.129000000095,
+        "oi_usd": 1406462229.381304
       },
       "deribit": {
-        "funding_8h": -0.00061054,
-        "oi_btc": 23453.438102748773,
-        "oi_usd": 1012045640.0
+        "funding_8h": -0.00060393,
+        "oi_btc": 23416.43394189859,
+        "oi_usd": 1013564420.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 49875.22798,
-        "oi_usd": 2158549991.74642
+        "oi_btc": 49809.54708,
+        "oi_usd": 2160638533.23624
       }
     },
-    "funding_8h_medio": -0.00016694,
-    "oi_btc_total": 105599.52
+    "funding_8h_medio": -0.00016595,
+    "oi_btc_total": 105648.11
   },
   "placar": {
     "modelo": "A1",
@@ -151,19 +151,19 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 0.9,
+    "duracao_s": 2.0,
     "velas_novas": {
-      "15m": 0,
-      "1h": 0,
+      "15m": 1,
+      "1h": 1,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -1.34,
+  "variacao_1h_pct": -1.48,
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -14,5% em 24h",
-      "texto": "Agora: US$ 43.741."
+      "titulo": "BTC caiu -15,0% em 24h",
+      "texto": "Agora: US$ 43.397."
     }
   ]
 }
