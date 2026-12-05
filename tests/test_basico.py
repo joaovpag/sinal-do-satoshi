@@ -154,11 +154,24 @@ class TestAlertas(Base):
 class TestModelo(unittest.TestCase):
     def test_freio_e_consenso(self):
         from src import modelo
-        self.assertEqual(modelo.decidir("medio", 60, 50, 0.0001)[0], "COMPRA")
-        self.assertEqual(modelo.decidir("medio", 60, 50, 0.0006)[0], "SEGURA")  # freio de funding
-        self.assertEqual(modelo.decidir("medio", 80, -60, 0.0004)[0], "SEGURA")  # famílias discordam
-        self.assertEqual(modelo.decidir("medio", -60, -10, 0.0002)[0], "VENDE")
-        self.assertEqual(modelo.decidir("medio", 5, 5, 0.0001)[0], "SEGURA")
+        n = lambda t, d, **k: {"tecnico": t, "derivativos": d, **k}
+        self.assertEqual(modelo.decidir("medio", n(60, 50), 0.0001)[0], "COMPRA")
+        self.assertEqual(modelo.decidir("medio", n(60, 50), 0.0006)[0], "SEGURA")  # freio de funding
+        self.assertEqual(modelo.decidir("medio", n(80, -60), 0.0004, "A1")[0], "SEGURA")  # discordam
+        self.assertEqual(modelo.decidir("medio", n(-60, -10), 0.0002)[0], "VENDE")
+        self.assertEqual(modelo.decidir("medio", n(5, 5), 0.0001)[0], "SEGURA")
+        # freio macro (só A2) e família faltando limita o nível
+        self.assertEqual(modelo.decidir("medio", n(80, 60, macro=-70, onchain=50, sentimento=50))[0], "SEGURA")
+        acao, _, _, faltando = modelo.decidir("longo", n(60, 0, sentimento=40))
+        self.assertEqual(set(faltando), {"macro", "onchain"})
+        self.assertEqual(modelo.nivel_maximo("longo", faltando), 3)
+
+    def test_familias_novas(self):
+        from src import modelo
+        self.assertGreater(modelo.nota_onchain({"mvrv": 0.9, "fluxo_7d_pct": -0.01}), 80)
+        self.assertLess(modelo.nota_onchain({"mvrv": 3.5, "fluxo_7d_pct": 0.01}), -80)
+        self.assertLess(modelo.nota_macro({"dolar_28d": 0.03, "juros_28d": 0.4, "nasdaq_28d": -0.08, "vix": 40}), -90)
+        self.assertEqual(modelo.nota_sentimento({"fear_greed": 10}), 100)
 
     def test_nivel(self):
         from src import modelo

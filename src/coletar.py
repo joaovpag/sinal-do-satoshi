@@ -5,7 +5,7 @@ Uso: DATA_DIR=dados python -m src.coletar
 import time
 
 from src import alertas, backtest, historico, sinal
-from src.coletores import derivativos, preco
+from src.coletores import derivativos, diarios, preco
 
 
 def main():
@@ -22,6 +22,10 @@ def main():
 
     linhas, erros = derivativos.coletar(agora)
     print(f"derivativos: {[l['fonte'] for l in linhas]} ok; erros: {erros}")
+
+    erros_diarios = diarios.atualizar(agora)
+    print(f"diários: erros {erros_diarios}")
+    erros = {**erros, **erros_diarios}
 
     if backtest.desatualizada():
         try:

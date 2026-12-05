@@ -16,7 +16,9 @@ import json
 import time
 from collections import deque
 
-from src import historico, modelo
+import os
+
+from src import diarios, historico, modelo
 
 PASSO_H = 4                 # avalia a cada 4 horas
 INICIO_UNIX = 1559347200    # 01/06/2019: funding da Deribit já tem 1 mês de histórico
@@ -90,25 +92,36 @@ def _ano(t):
     return time.gmtime(t).tm_year
 
 
-def amostras():
+def notas_em(serie, i, h, t, fund, dia):
+    f24 = funding_24h(fund, t)
+    notas = {"tecnico": modelo.nota_tecnica(serie, i, h), "derivativos": modelo.nota_derivativos(f24)}
+    if dia is not None:
+        notas["onchain"] = modelo.nota_onchain(dia.em("onchain", t))
+        notas["macro"] = modelo.nota_macro(dia.em("macro", t))
+        notas["sentimento"] = modelo.nota_sentimento(dia.em("sentimento", t))
+    return notas, f24
+
+
+def amostras(versao=None):
+    versao = versao or modelo.VERSAO
     ts, fech, minimas = carregar_precos()
     serie = modelo.Serie(fech)
     fund = carregar_funding()
+    dia = diarios.Diarios() if versao != "A1" else None
     idx0 = next(i for i, t in enumerate(ts) if t >= INICIO_UNIX)
     saida = []
     for nome, cfg in modelo.HORIZONTES.items():
         h = cfg["h"]
         minfut = _min_a_frente(minimas, h)
         for i in range(idx0, len(ts) - h, PASSO_H):
-            f24 = funding_24h(fund, ts[i])
-            tec = modelo.nota_tecnica(serie, i, nome)
-            der = modelo.nota_derivativos(f24)
-            acao, nota, _ = modelo.decidir(nome, tec, der, f24)
+            notas, f24 = notas_em(serie, i, nome, ts[i], fund, dia)
+            acao, nota, _, faltando = modelo.decidir(nome, notas, f24, versao)
             caiu = minfut[i] <= fech[i] * (1 - cfg["queda"])
             subiu = fech[i + h] > fech[i]
             saida.append({
                 "h": nome, "t": ts[i], "fim": ts[i + h], "acao": acao, "nota": nota,
                 "faixa": modelo.faixa(nota) if nota is not None else None,
+                "nivel_max": modelo.nivel_maximo(nome, faltando, versao),
                 "caiu": caiu, "sobe_sem_queda": (not caiu) and subiu,
                 "acerto": caiu if acao == "VENDE" else (not caiu and subiu),
                 "ret": fech[i + PASSO_H] / fech[i] - 1 if i + PASSO_H < len(fech) else 0.0,
@@ -132,11 +145,11 @@ def tabela(amostras_):
     return tab
 
 
-def nivel_calibrado(tab, h, acao, fx):
+def nivel_calibrado(tab, h, acao, fx, nivel_max=5):
     n, ok = tab.get((h, acao, fx), (0, 0))
     if _independentes(n, h) < MIN_INDEPENDENTES:
         return 1
-    return min(modelo.nivel_de(ok / n), modelo.NIVEL_MAX[h])
+    return min(modelo.nivel_de(ok / n), nivel_max)
 
 
 def walk_forward(amostras_):
@@ -152,7 +165,7 @@ def walk_forward(amostras_):
                 continue
             nivel = 1
             if a["acao"] != "SEGURA" and a["faixa"] is not None:
-                nivel = nivel_calibrado(tab, a["h"], a["acao"], a["faixa"])
+                nivel = nivel_calibrado(tab, a["h"], a["acao"], a["faixa"], a["nivel_max"])
             teste.append({**a, "nivel": nivel})
     return teste
 
@@ -238,23 +251,28 @@ def estrategia(teste):
 def desatualizada(dias=7):
     arq = historico.raiz() / "calibracao.json"
     try:
-        gerado = json.loads(arq.read_text())["gerado_em"]
+        calib = json.loads(arq.read_text())
+        gerado = calib["gerado_em"]
     except (FileNotFoundError, KeyError, json.JSONDecodeError):
         return True
+    if calib.get("versao_modelo") != modelo.VERSAO:
+        # só troca de modelo quando todas as famílias diárias já tiverem histórico
+        return all(historico.arquivos(p) for p in ("onchain", "macro", "sentimento"))
     return time.time() - calendar.timegm(time.strptime(gerado, "%Y-%m-%dT%H:%M:%SZ")) > dias * 86400
 
 
-def main():
+def main(versao=None, gravar=True):
+    versao = versao or os.environ.get("MODELO") or modelo.VERSAO
     inicio = time.time()
-    todas = amostras()
+    todas = amostras(versao)
     teste = walk_forward(todas)
     plac = placar(teste)
     base_ = base(todas)
     tab_final = tabela(todas)
     calib = {
         "gerado_em": historico.iso(time.time()),
-        "versao_modelo": "A1",
-        "descricao": "Placar por família (técnico + funding), walk-forward anual desde 2021",
+        "versao_modelo": versao,
+        "descricao": "Placar por família, walk-forward anual desde 2021",
         "tabela": {f"{h}|{a}|{fx}": {"amostras": n, "independentes": round(_independentes(n, h), 1),
                                       "acerto": round(ok / n, 3)}
                    for (h, a, fx), (n, ok) in sorted(tab_final.items())},
@@ -264,11 +282,13 @@ def main():
         "risco": risco(teste),
         "estrategia": estrategia(teste),
     }
-    arq = historico.raiz() / "calibracao.json"
-    arq.write_text(json.dumps(calib, ensure_ascii=False, indent=2) + "\n")
+    if gravar:
+        arq = historico.raiz() / "calibracao.json"
+        arq.write_text(json.dumps(calib, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({k: calib[k] for k in ("placar_fora_da_amostra", "teto", "base", "risco", "estrategia")},
                      ensure_ascii=False, indent=1))
-    print(f"{len(todas)} amostras em {time.time() - inicio:.0f}s")
+    print(f"modelo {versao}: {len(todas)} amostras em {time.time() - inicio:.0f}s")
+    return calib
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ Regras (docs/sinal-do-satoshi.md, seções 4 e 15):
 """
 import json
 
-from src import backtest, historico, modelo
+from src import backtest, diarios, historico, modelo
 
 HORAS_PRECO = 24 * 215  # 200 dias de média longa + folga
 
@@ -50,27 +50,35 @@ def calcular(agora):
         sinal = {"acao": "SEGURA", "nivel": 1, "motivos": [motivo]}
         return {h: dict(sinal) for h in modelo.HORIZONTES}, None, None
 
+    versao = calib.get("versao_modelo", "A1")
     serie = modelo.Serie(fech)
     f24 = _funding_24h(agora)
-    der = modelo.nota_derivativos(f24)
+    dia = diarios.Diarios() if versao != "A1" else None
     tab = {tuple(k.split("|")[:2]) + (int(k.split("|")[2]),): (v["amostras"], round(v["acerto"] * v["amostras"]))
            for k, v in calib["tabela"].items()}
     sinais = {}
     for h, cfg in modelo.HORIZONTES.items():
-        tec = modelo.nota_tecnica(serie, len(fech) - 1, h)
-        acao_modelo, nota, motivos = modelo.decidir(h, tec, der, f24)
+        notas = {"tecnico": modelo.nota_tecnica(serie, len(fech) - 1, h), "derivativos": modelo.nota_derivativos(f24)}
+        if dia is not None:
+            notas["onchain"] = modelo.nota_onchain(dia.em("onchain", agora))
+            notas["macro"] = modelo.nota_macro(dia.em("macro", agora))
+            notas["sentimento"] = modelo.nota_sentimento(dia.em("sentimento", agora))
+        acao_modelo, nota, motivos, faltando = modelo.decidir(h, notas, f24, versao)
         nivel, acerto = 1, None
         fx = modelo.faixa(nota) if nota is not None else None
         if acao_modelo != "SEGURA" and fx is not None:
-            nivel = backtest.nivel_calibrado(tab, h, acao_modelo, fx)
+            nivel = backtest.nivel_calibrado(tab, h, acao_modelo, fx, modelo.nivel_maximo(h, faltando, versao))
             nivel = min(nivel, calib["teto"][h][acao_modelo])
             dado = calib["tabela"].get(f"{h}|{acao_modelo}|{fx}")
             acerto = dado["acerto"] if dado else None
         acao = acao_modelo if nivel >= 2 else "SEGURA"
         if acao == "SEGURA" and acao_modelo != "SEGURA":
             motivos = [f"O modelo inclina para {acao_modelo}, mas esse sinal ainda não tem acerto validado"] + motivos
+        if faltando:
+            motivos = motivos[:2] + ["Sem dados de " + ", ".join(modelo.NOMES_FAMILIA[f] for f in faltando)]
         sinal = {"acao": acao, "nivel": nivel if acao != "SEGURA" else 1, "motivos": motivos[:3],
-                 "nota": nota, "inclinacao": acao_modelo}
+                 "nota": nota, "inclinacao": acao_modelo,
+                 "familias": {f: n for f, n in notas.items() if n is not None}}
         if acao != "SEGURA" and acerto is not None:
             sinal["acerto_historico"] = acerto
         r = calib["risco"][h].get(acao_modelo)

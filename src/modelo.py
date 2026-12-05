@@ -4,15 +4,36 @@ O MESMO código é usado no backtest e ao vivo, para o que foi testado ser o que
 Poucos parâmetros, todos fixos de antemão (nada é ajustado olhando o resultado),
 para reduzir o risco de "decorar" o passado.
 
-Famílias disponíveis hoje: técnico (preço) e derivativos (funding).
+Modelo A2 (etapa 2): técnico, derivativos (funding), on-chain, macro e sentimento.
+O modelo A1 (só técnico + funding) continua disponível para comparação: VERSAO = "A1".
 """
+import math
+
+VERSAO = "A1"  # troca para A2 só depois de revisar o backtest com os dados novos
 
 HORIZONTES = {
-    # janela em horas, queda X que conta (seção 5), pesos técnico/derivativos (seção 3)
-    "curto": {"h": 24, "queda": 0.03, "peso_tec": 0.5, "peso_der": 0.5},
-    "medio": {"h": 24 * 7, "queda": 0.07, "peso_tec": 0.6, "peso_der": 0.4},
-    "longo": {"h": 24 * 30, "queda": 0.15, "peso_tec": 0.8, "peso_der": 0.2},
+    # janela em horas e queda X que conta (seção 5)
+    "curto": {"h": 24, "queda": 0.03},
+    "medio": {"h": 24 * 7, "queda": 0.07},
+    "longo": {"h": 24 * 30, "queda": 0.15},
 }
+
+# Pesos por horizonte (seção 3), fixados ANTES de rodar o backtest
+PESOS = {
+    "A1": {
+        "curto": {"tecnico": 0.5, "derivativos": 0.5},
+        "medio": {"tecnico": 0.6, "derivativos": 0.4},
+        "longo": {"tecnico": 0.8, "derivativos": 0.2},
+    },
+    "A2": {
+        "curto": {"tecnico": 0.4, "derivativos": 0.4, "sentimento": 0.2},
+        "medio": {"tecnico": 0.35, "derivativos": 0.25, "sentimento": 0.15, "macro": 0.15, "onchain": 0.10},
+        "longo": {"tecnico": 0.30, "derivativos": 0.05, "sentimento": 0.10, "macro": 0.20, "onchain": 0.35},
+    },
+}
+
+NOMES_FAMILIA = {"tecnico": "Preço", "derivativos": "Derivativos", "onchain": "On-chain",
+                 "macro": "Macro", "sentimento": "Sentimento"}
 
 # Freio de quedas: funding médio de 24h acima disso rebaixa COMPRA para SEGURA
 FREIO_FUNDING = 0.0005
@@ -22,8 +43,15 @@ FAIXAS = [(20, 40), (40, 60), (60, 101)]  # força do sinal, para calibrar
 
 # Confiança calibrada (seção 4): acerto histórico -> nível
 NIVEIS = [(0.80, 5), (0.70, 4), (0.60, 3), (0.50, 2)]
-# Sem on-chain e macro, o longo prazo fica limitado (seção 4)
-NIVEL_MAX = {"curto": 5, "medio": 5, "longo": 3}
+# Família importante fora do ar limita a confiança (seção 4)
+
+
+def nivel_maximo(horizonte, faltando, versao=None):
+    versao = versao or VERSAO
+    if versao == "A1" and horizonte == "longo":
+        return 3  # sem on-chain e macro
+    pesos = PESOS[versao][horizonte]
+    return 3 if any(pesos.get(f, 0) >= 0.15 for f in faltando) else 5
 
 
 def _clip(x, lim=1.0):
@@ -79,53 +107,103 @@ def nota_derivativos(funding_24h):
     return round(100 * _clip(-(funding_24h - FUNDING_NEUTRO) / 0.0004), 1)
 
 
-def decidir(horizonte, tec, der, funding_24h):
-    """Combina as famílias com consenso e freio. Devolve (acao, nota, motivos)."""
-    cfg = HORIZONTES[horizonte]
-    if tec is None:
-        return "SEGURA", None, ["Sem dados de preço suficientes"]
-    if der is None:
-        nota = tec
-        familias = [tec]
-    else:
-        nota = cfg["peso_tec"] * tec + cfg["peso_der"] * der
-        familias = [tec, der]
-    nota = round(nota, 1)
-    motivos = _motivos(horizonte, tec, der, funding_24h)
-    # Consenso: com duas famílias, nenhuma pode apontar forte para o lado contrário
-    if nota >= LIMIAR_ACAO:
-        if any(f <= -LIMIAR_ACAO for f in familias):
-            return "SEGURA", nota, ["Famílias de dados discordam"] + motivos
-        if funding_24h is not None and funding_24h >= FREIO_FUNDING:
-            return "SEGURA", nota, ["Freio de quedas: funding muito alto"] + motivos
-        return "COMPRA", nota, motivos
-    if nota <= -LIMIAR_ACAO:
-        if any(f >= LIMIAR_ACAO for f in familias):
-            return "SEGURA", nota, ["Famílias de dados discordam"] + motivos
-        return "VENDE", nota, motivos
-    return "SEGURA", nota, motivos
+def nota_onchain(oc):
+    """MVRV baixo (preço perto do custo médio dos donos) = barato; alto = caro.
+    BTC entrando nas corretoras em 7 dias (em % do saldo delas) = pressão de venda."""
+    if not oc or oc.get("mvrv") is None:
+        return None
+    partes = [_clip(-math.log(oc["mvrv"] / 1.8) / math.log(1.8))]
+    if oc.get("fluxo_7d_pct") is not None:
+        partes.append(_clip(-oc["fluxo_7d_pct"] / 0.01))
+    return round(100 * sum(partes) / len(partes), 1)
 
 
-def _motivos(horizonte, tec, der, funding_24h):
+def nota_macro(mc):
+    """Dólar e juros subindo = ruim para risco; Nasdaq subindo = bom; VIX alto = medo no mercado."""
+    if not mc:
+        return None
+    partes = []
+    if mc.get("dolar_28d") is not None:
+        partes.append(_clip(-mc["dolar_28d"] / 0.02))
+    if mc.get("juros_28d") is not None:
+        partes.append(_clip(-mc["juros_28d"] / 0.30))
+    if mc.get("nasdaq_28d") is not None:
+        partes.append(_clip(mc["nasdaq_28d"] / 0.06))
+    if mc.get("vix") is not None:
+        partes.append(_clip(-(mc["vix"] - 20) / 15))
+    return round(100 * sum(partes) / len(partes), 1) if len(partes) >= 3 else None
+
+
+def nota_sentimento(st):
+    """Contrário: ganância extrema costuma vir antes de quedas; medo extremo, antes de repiques."""
+    if not st or st.get("fear_greed") is None:
+        return None
+    return round(100 * _clip(-(st["fear_greed"] - 50) / 40), 1)
+
+
+def decidir(horizonte, notas, funding_24h=None, versao=None):
+    """Combina as famílias com consenso e freio. `notas`: {familia: nota ou None}.
+
+    Devolve (acao, nota, motivos, familias_faltando).
+    """
+    pesos = PESOS[versao or VERSAO][horizonte]
+    if notas.get("tecnico") is None:
+        return "SEGURA", None, ["Sem dados de preço suficientes"], list(pesos)
+    usadas = {f: notas[f] for f in pesos if notas.get(f) is not None}
+    faltando = [f for f in pesos if notas.get(f) is None]
+    peso_total = sum(pesos[f] for f in usadas)
+    nota = round(sum(pesos[f] * n for f, n in usadas.items()) / peso_total, 1)
+    motivos = _motivos(notas, funding_24h, pesos)
+    direcao = 1 if nota >= LIMIAR_ACAO else -1 if nota <= -LIMIAR_ACAO else 0
+    if direcao == 0:
+        return "SEGURA", nota, motivos, faltando
+    # Consenso: entre as famílias com opinião forte, a maioria tem de concordar
+    a_favor = sum(1 for n in usadas.values() if n * direcao >= LIMIAR_ACAO)
+    contra = sum(1 for n in usadas.values() if n * direcao <= -LIMIAR_ACAO)
+    if contra >= a_favor:
+        return "SEGURA", nota, ["Famílias de dados discordam"] + motivos, faltando
+    if direcao > 0:
+        freio = _freio(notas, funding_24h, versao or VERSAO)
+        if freio:
+            return "SEGURA", nota, [f"Freio de quedas: {freio}"] + motivos, faltando
+        return "COMPRA", nota, motivos, faltando
+    return "VENDE", nota, motivos, faltando
+
+
+def _freio(notas, funding_24h, versao):
+    if funding_24h is not None and funding_24h >= FREIO_FUNDING:
+        return "funding muito alto"
+    if versao != "A1":
+        if notas.get("macro") is not None and notas["macro"] <= -60:
+            return "cenário macro muito ruim"
+        if notas.get("onchain") is not None and notas["onchain"] <= -60:
+            return "on-chain muito negativo"
+    return None
+
+
+def _motivos(notas, funding_24h, pesos):
+    """As famílias que mais pesaram na nota, em português."""
+    textos = {
+        "tecnico": ("Preço em tendência de alta", "Preço em tendência de queda"),
+        "derivativos": ("Funding baixo ou negativo", "Funding acima do normal"),
+        "onchain": ("On-chain favorável (MVRV baixo ou BTC saindo das corretoras)",
+                    "On-chain desfavorável (MVRV alto ou BTC entrando nas corretoras)"),
+        "macro": ("Macro favorável (dólar/juros caindo, bolsa subindo)",
+                  "Macro desfavorável (dólar/juros subindo, bolsa caindo)"),
+        "sentimento": ("Medo extremo no mercado (costuma vir antes de repiques)",
+                       "Ganância extrema no mercado (costuma vir antes de quedas)"),
+    }
+    peso_nota = sorted(((abs(notas[f]) * p, f) for f, p in pesos.items() if notas.get(f) is not None), reverse=True)
     m = []
-    if tec is not None:
-        if tec >= 20:
-            m.append("Preço em tendência de alta")
-        elif tec <= -20:
-            m.append("Preço em tendência de queda")
-        else:
-            m.append("Preço sem tendência clara")
-    if funding_24h is not None:
-        f = f"{funding_24h * 100:.3f}%".replace(".", ",")
-        if funding_24h >= FREIO_FUNDING:
-            m.append(f"Funding muito alto ({f}/8h): alavancagem comprada")
-        elif der is not None and der <= -20:
-            m.append(f"Funding acima do normal ({f}/8h)")
-        elif der is not None and der >= 20:
-            m.append(f"Funding baixo ou negativo ({f}/8h)")
-        else:
-            m.append(f"Funding normal ({f}/8h)")
-    return m[:3]
+    for _, f in peso_nota:
+        n = notas[f]
+        if abs(n) < 20:
+            continue
+        t = textos[f][0 if n > 0 else 1]
+        if f == "derivativos" and funding_24h is not None:
+            t += f" ({funding_24h * 100:.3f}%/8h)".replace(".", ",")
+        m.append(t)
+    return m[:3] or ["Nenhuma família com sinal forte"]
 
 
 def faixa(nota):
