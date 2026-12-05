@@ -1,10 +1,10 @@
 {
-  "alta_1h": {
-    "faixa": 1,
-    "ts": 1796480120
-  },
   "queda_24h": {
     "faixa": 4,
     "ts": 1796475632
+  },
+  "funding_negativo": {
+    "faixa": 1,
+    "ts": 1796481921
   }
 }
