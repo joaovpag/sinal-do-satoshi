@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-05T04:45:27Z",
-  "preco_usd": 44555.69,
+  "atualizado_em": "2026-12-05T05:00:29Z",
+  "preco_usd": 44493.48,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-05T04:30:00Z",
+  "ultima_vela_15m": "2026-12-05T04:45:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -13.95,
+  "variacao_24h_pct": -13.7,
   "regime": null,
   "sinais": {
     "curto": {
@@ -57,10 +57,10 @@
         "Preço em tendência de queda",
         "Sem dados de Derivativos"
       ],
-      "nota": -99.2,
+      "nota": -99.8,
       "inclinacao": "VENDE",
       "familias": {
-        "tecnico": -99.2
+        "tecnico": -99.8
       }
     }
   },
@@ -72,23 +72,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.26238e-05,
-        "oi_btc": 33291.97700000008,
-        "oi_usd": 1485015267.6666036
+        "funding_8h": 2.46218e-05,
+        "oi_btc": 33292.97120000008,
+        "oi_usd": 1482612581.3697636
       },
       "deribit": {
-        "funding_8h": -0.0009752,
-        "oi_btc": 21168.994266101727,
-        "oi_usd": 941324420.0
+        "funding_8h": -0.00102257,
+        "oi_btc": 21163.900754593506,
+        "oi_usd": 939818780.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 50044.01108,
-        "oi_usd": 2231312322.0239596
+        "oi_btc": 49774.85816,
+        "oi_usd": 2216275334.4321604
       }
     },
-    "funding_8h_medio": -0.00028086,
-    "oi_btc_total": 104504.98
+    "funding_8h_medio": -0.00029932,
+    "oi_btc_total": 104231.73
   },
   "placar": {
     "modelo": "A1",
@@ -139,19 +139,19 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 0.9,
+    "duracao_s": 1.6,
     "velas_novas": {
-      "15m": 0,
-      "1h": 0,
+      "15m": 1,
+      "1h": 1,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 1.09,
+  "variacao_1h_pct": 1.01,
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -13,9% em 24h",
-      "texto": "Agora: US$ 44.556."
+      "titulo": "BTC caiu -13,7% em 24h",
+      "texto": "Agora: US$ 44.493."
     }
   ]
 }
