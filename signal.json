@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-05T20:15:21Z",
-  "preco_usd": 43381.13,
+  "atualizado_em": "2026-12-05T20:30:24Z",
+  "preco_usd": 43226.76,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-05T20:00:00Z",
+  "ultima_vela_15m": "2026-12-05T20:15:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -10.33,
+  "variacao_24h_pct": -9.27,
   "regime": null,
   "sinais": {
     "curto": {
@@ -195,23 +195,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.53947e-05,
-        "oi_btc": 31684.977700000076,
-        "oi_usd": 1371481091.2467332
+        "funding_8h": 3.63086e-05,
+        "oi_btc": 31665.034500000078,
+        "oi_usd": 1369781894.9182534
       },
       "deribit": {
-        "funding_8h": -0.00114465,
-        "oi_btc": 22399.635145531865,
-        "oi_usd": 967190710.0
+        "funding_8h": -0.00109236,
+        "oi_btc": 22536.14071450097,
+        "oi_usd": 972922830.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 50597.56096,
-        "oi_usd": 2189255267.61728
+        "oi_btc": 50667.04132,
+        "oi_usd": 2192565546.08168
       }
     },
-    "funding_8h_medio": -0.00033642,
-    "oi_btc_total": 104682.17
+    "funding_8h_medio": -0.00031868,
+    "oi_btc_total": 104868.22
   },
   "placar": {
     "modelo": "A1",
@@ -272,14 +272,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.5,
+    "duracao_s": 1.4,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.08,
+  "variacao_1h_pct": 0.12,
   "carteira": {
     "btc_pct": 0.0,
     "usdt_pct": 100.0,
@@ -290,13 +290,13 @@
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -10,3% em 24h",
-      "texto": "Agora: US$ 43.381."
+      "titulo": "BTC caiu -9,3% em 24h",
+      "texto": "Agora: US$ 43.227."
     },
     {
       "tipo": "funding_negativo",
       "titulo": "Funding muito negativo",
-      "texto": "Média -0.034% por 8h: muita gente alavancada vendendo."
+      "texto": "Média -0.032% por 8h: muita gente alavancada vendendo."
     }
   ]
 }
