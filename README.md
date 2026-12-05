@@ -18,7 +18,7 @@ Na primeira execução, ele também baixa o histórico longo de preço (desde 20
 
 **signal.json:** https://raw.githubusercontent.com/joaovpag/sinal-do-satoshi/dados/signal.json
 
-Na fundação, o sinal é sempre `SEGURA` nível 1 ("em teste"), porque nada foi calibrado ainda.
+O sinal vem do placar por família (técnico + funding), com a confiança limitada ao que passou no backtest fora da amostra. Resultado em [`docs/sinal-do-satoshi.md`](docs/sinal-do-satoshi.md), seção 15. Hoje só **COMPRA 7 dias nível 2** está liberado; o resto aparece como SEGURA com o risco de queda medido.
 
 ## Configurar (uma vez só)
 
@@ -50,6 +50,7 @@ Na fundação, o sinal é sempre `SEGURA` nível 1 ("em teste"), porque nada foi
 ```bash
 DATA_DIR=dados python -m src.testar_fontes     # testa as fontes
 DATA_DIR=dados python -m src.coletar           # uma coleta
+DATA_DIR=dados python -m src.backtest          # backtest + calibracao.json
 python -m unittest discover -s tests -t .      # testes sem internet
 ```
 

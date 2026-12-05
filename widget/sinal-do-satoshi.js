@@ -1,6 +1,6 @@
 // Sinal do Satoshi — widget para o app Scriptable (iPhone).
 // Como instalar: veja README.md, seção "Widget no iPhone".
-// Mostra preço, variação em 24h, o sinal (por enquanto SEGURA, em teste) e o alerta mais recente.
+// Mostra preço, variação em 24h, o sinal calibrado e o risco de queda medido (campo `widget` do signal.json).
 
 const URL_SINAL = "https://raw.githubusercontent.com/joaovpag/sinal-do-satoshi/dados/signal.json";
 const PAGINA = "https://joaovpag.github.io/sinal-do-satoshi/";
@@ -57,13 +57,20 @@ async function montar() {
 
   w.addSpacer();
 
-  const s = d.sinais && d.sinais.curto;
   const cores = { COMPRA: VERDE, VENDE: VERMELHO, SEGURA: CINZA };
-  const sinal = w.addText((s ? s.acao : "–") + (d.status === "em_teste" ? " · em teste" : " · nível " + (s && s.nivel)));
-  sinal.font = Font.boldSystemFont(13);
-  sinal.textColor = (s && cores[s.acao]) || CINZA;
+  const wd = d.widget || { titulo: (d.sinais && d.sinais.curto ? d.sinais.curto.acao : "–"), acao: "SEGURA" };
+  const sinal = w.addText(wd.titulo);
+  sinal.font = Font.boldSystemFont(12);
+  sinal.textColor = cores[wd.acao] || CINZA;
+  sinal.minimumScaleFactor = 0.7;
+  if (wd.risco) {
+    const r = w.addText(wd.risco);
+    r.font = Font.mediumSystemFont(10);
+    r.textColor = AMARELO;
+    r.minimumScaleFactor = 0.7;
+  }
 
-  if (d.alertas && d.alertas.length) {
+  if (!wd.risco && d.alertas && d.alertas.length) {
     const a = w.addText("⚠︎ " + d.alertas[0].titulo);
     a.font = Font.mediumSystemFont(10);
     a.textColor = AMARELO;

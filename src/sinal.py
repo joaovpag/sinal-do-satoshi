@@ -1,9 +1,7 @@
-"""Monta o signal.json. Na fundação o sinal é sempre SEGURA nível 1: ainda não há nada calibrado."""
+"""Monta o signal.json com o sinal calibrado (src/ao_vivo.py)."""
 import json
 
-from src import historico
-
-MOTIVO_TESTE = "Sistema em fase de testes: sinal ainda não calibrado"
+from src import ao_vivo, historico
 
 
 def _num(x):
@@ -27,10 +25,10 @@ def montar(agora, status_preco, linhas_deriv, erros_deriv, duracao_s):
     atraso_min = round((agora - historico.ultimo_ts("preco_15m")) / 60) if velas else None
 
     fora = sorted(set(erros_deriv) | {e.split(":")[0] for s in status_preco.values() for e in s["erros"]})
-    sinal_teste = {"acao": "SEGURA", "nivel": 1, "motivos": [MOTIVO_TESTE]}
+    sinais, placar, _ = ao_vivo.calcular(agora)
     return {
-        "versao": "0.1-fundacao",
-        "status": "em_teste",
+        "versao": "0.2-placar",
+        "status": "calibrado" if placar else "sem_calibracao",
         "atualizado_em": historico.iso(agora),
         "preco_usd": preco,
         "preco_fonte": fonte_preco,
@@ -38,13 +36,14 @@ def montar(agora, status_preco, linhas_deriv, erros_deriv, duracao_s):
         "atraso_dados_min": atraso_min,
         "variacao_24h_pct": variacao,
         "regime": None,
-        "sinais": {"curto": sinal_teste, "medio": sinal_teste, "longo": sinal_teste},
+        "sinais": sinais,
+        "widget": ao_vivo.resumo_widget(sinais),
         "derivativos": {
             "por_fonte": deriv,
             "funding_8h_medio": round(sum(fundings) / len(fundings), 8) if fundings else None,
             "oi_btc_total": round(sum(l["oi_btc"] or 0 for l in linhas_deriv), 2) if linhas_deriv else None,
         },
-        "placar": None,
+        "placar": placar,
         "fontes_fora_do_ar": fora,
         "execucao": {"duracao_s": round(duracao_s, 1),
                      "velas_novas": {k: s["novas"] for k, s in status_preco.items()}},
@@ -55,3 +54,10 @@ def salvar(dados):
     arquivo = historico.raiz() / "signal.json"
     arquivo.parent.mkdir(parents=True, exist_ok=True)
     arquivo.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n")
+
+
+def ler():
+    try:
+        return json.loads((historico.raiz() / "signal.json").read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None

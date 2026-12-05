@@ -29,7 +29,7 @@ Nenhum cruzamento de dados torna o mercado previsível com certeza. O sistema n�
 | Widget iPhone | Preço + sinal (mínimo e limpo) |
 | Moeda | Dólar (USD) |
 | Dados em conflito | SEGURA por padrão (conservador) |
-| Alertas | Push gratuito no iPhone quando o sinal mudar (regra na seção 13) |
+| Alertas | Push gratuito no iPhone quando o sinal mudar (regra na seção 13) e em movimentos fortes (seção 14) |
 | Placar | Taxa de acerto sempre visível na tela |
 | Notícias | Lidas e classificadas por IA com plano gratuito |
 
@@ -232,4 +232,41 @@ Motivo: em 04/12/2026 o BTC caiu ~10,6% em 24h e o sistema não tinha como avisa
 
 ---
 
-*Versão base v0.1 fechada em 25/10/2026. Próxima etapa: Fundação (seção 12, item 1).*
+## 15. Primeiro backtest — modelo A1 (05/12/2026)
+
+**O que foi testado:** placar por família com só duas famílias (técnico + funding da Deribit), regras fixas de antemão (`src/modelo.py`): tendência + momento do preço, funding contra o normal (0,01%/8h), consenso entre famílias e freio de funding ≥ 0,05%/8h. Avaliado a cada 4h, de jun/2019 a nov/2026.
+
+**Como:** walk-forward anual. Para cada ano de 2021 a 2026, a taxa de acerto de cada tipo de sinal foi medida só com o que já tinha acontecido antes, e conferida no ano seguinte (`src/backtest.py`).
+
+**Regra para liberar um nível ao vivo (o "teto"):** fora da amostra, o nível precisa (1) acertar dentro da faixa da seção 4, (2) ter pelo menos 20 janelas sem sobreposição e (3) acertar mais do que o chute "sempre a mesma coisa". O que não passa vira SEGURA.
+
+### Resultado
+
+| Sinal | Fora da amostra | Chute | Liberado? |
+|---|---|---|---|
+| COMPRA 7 dias, nível 2 | acertou 53% (28 janelas) | 47% | ✅ nível 2 |
+| COMPRA 24h, nível 2 | acertou 41% | 48% | ❌ |
+| VENDE 24h, nível 2 | acertou 11% (6 janelas) | 24% | ❌ |
+| VENDE e longo prazo | poucas janelas ou abaixo de 50% | — | ❌ |
+
+O que o modelo **sabe** medir bem é **risco de queda** (fora da amostra, 2021–2026):
+
+| Horizonte | Queda | Chance normal | Quando o modelo inclina para VENDE | Quando inclina para COMPRA |
+|---|---|---|---|---|
+| 24h | 3% | 24% | 35% | 22% |
+| 7 dias | 7% | 29% | 45% | 22% |
+| 30 dias | 15% | 29% | 48% (poucas janelas) | 24% |
+
+Conclusão honesta: VENDE não chega a acertar mais da metade das vezes, então não vira sinal. Mas o risco de queda sobe muito quando o modelo inclina para VENDE, e isso é mostrado na tela como **probabilidade medida**, sem nível de confiança.
+
+**Estratégia simples** (sair para dólar no VENDE 7 dias liberado): idêntica a comprar e segurar, porque nenhum VENDE foi liberado. Pior queda do período: -77%.
+
+### Decisões
+- Ao vivo, cada horizonte mostra: ação (com teto), inclinação do modelo, risco de queda medido vs normal, e os 3 motivos.
+- O backtest roda de novo sozinho a cada 7 dias com os dados novos (`calibracao.json` no ramo `dados`).
+- Push de mudança de sinal segue a seção 13. Com o teto atual, só COMPRA 7 dias nível 2 pode aparecer, e ele não gera push (só 4–5).
+- Próximo passo para melhorar: famílias novas da etapa 2 (on-chain, macro, ETFs, sentimento) e open interest histórico, que só existe desde 25/10/2026.
+
+---
+
+*Versão base v0.1 fechada em 25/10/2026. Backtest A1 em 05/12/2026.*

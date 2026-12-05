@@ -25,7 +25,11 @@
   .sinais { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
   .sinal { text-align:center; border-radius:10px; padding:12px 6px; background:#21262d; }
   .sinal b { display:block; font-size:18px; margin:4px 0; color:var(--cinza); }
-  .teste { font-size:13px; color:var(--amar); margin-top:10px; line-height:1.4; }
+  .teste { font-size:13px; color:var(--mut); margin-top:10px; line-height:1.4; }
+  .det { margin-top:12px; font-size:14px; line-height:1.45; }
+  .det b { color:var(--txt); } .det ul { margin:4px 0 0 18px; padding:0; color:var(--mut); }
+  .risco { color:var(--amar); }
+  .sinal.COMPRA b { color:var(--verde); } .sinal.VENDE b { color:var(--verm); }
   .alerta { border-left:3px solid var(--verm); padding:6px 10px; margin-top:8px; }
   .alerta p { color:var(--mut); font-size:14px; }
   dl { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; font-size:14px; }
@@ -63,7 +67,8 @@
   <section class="card">
     <h1>Sinal</h1>
     <div class="sinais" id="sinais"></div>
-    <p class="teste">Em teste: o sinal só sai do SEGURA depois do backtest (etapa 3). Até lá, nenhum COMPRA ou VENDE aqui tem confiança medida.</p>
+    <div id="detalhes"></div>
+    <p class="teste" id="placar"></p>
   </section>
 
   <section class="card">
@@ -102,8 +107,24 @@ async function carregar() {
 
     const nomes = {curto: "24h", medio: "7 dias", longo: "30–90d"};
     document.getElementById("sinais").replaceChildren(...Object.entries(d.sinais).map(([k, s]) =>
-      el("div", {className: "sinal"}, el("span", {className: "rot", textContent: nomes[k] || k}),
+      el("div", {className: "sinal " + s.acao}, el("span", {className: "rot", textContent: nomes[k] || k}),
          el("b", {textContent: s.acao}), el("span", {className: "rot", textContent: "nível " + s.nivel}))));
+    const porc = x => Math.round(x * 100) + "%";
+    document.getElementById("detalhes").replaceChildren(...Object.entries(d.sinais).map(([k, s]) => {
+      const r = s.risco_queda;
+      const bloco = el("div", {className: "det"}, el("b", {textContent: (nomes[k] || k) + ": " + s.acao +
+        (s.acerto_historico ? " (acertou " + porc(s.acerto_historico) + " no histórico)" : "")}));
+      if (r) bloco.append(el("div", {className: "risco", textContent:
+        "Chance de cair " + r.queda_pct + "% em " + r.janela + ": " + porc(r.chance) + " (normal: " + porc(r.normal) + ")"}));
+      bloco.append(el("ul", {}, ...(s.motivos || []).map(m => el("li", {textContent: m}))));
+      return bloco;
+    }));
+    const pl = d.placar;
+    document.getElementById("placar").textContent = !pl ? "Sem calibração: sinal travado em SEGURA." :
+      "Placar fora da amostra (" + pl.metodo + "): " + (pl.validados.length ? pl.validados.map(v =>
+        v.acao + " " + (nomes[v.horizonte] || v.horizonte) + " nível " + v.nivel + " acertou " + porc(v.acerto) +
+        " (" + Math.round(v.independentes) + " janelas)").join("; ") : "nenhum sinal validado ainda") +
+      ". O resto fica em SEGURA até se provar. Estimativas, não certeza.";
 
     const dv = d.derivativos || {};
     const linhas = [["Funding médio (8h)", dv.funding_8h_medio == null ? "–" : (dv.funding_8h_medio * 100).toFixed(4).replace(".", ",") + "%"],
@@ -120,6 +141,7 @@ async function carregar() {
     rod.className = "rodape" + (min > 45 ? " velho" : "");
     if (min > 45) rod.textContent += " · dados atrasados";
   } catch (e) {
+    console.error(e);
     document.getElementById("rodape").textContent = "Não consegui ler o signal.json agora. Tentando de novo em 1 min.";
   }
 }

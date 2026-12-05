@@ -23,7 +23,7 @@ FUNDING_BAIXO = -0.0003
 OI_PASSO = 8.0
 REPETIR_APOS_S = 6 * 3600
 DADO_VELHO_S = 45 * 60
-RODAPE = "Fato medido, não é sinal de compra ou venda. O Sinal do Satoshi ainda está em teste."
+RODAPE = "Estimativa medida no histórico, não é certeza nem recomendação de investimento."
 
 
 def _f(x):
@@ -166,10 +166,37 @@ def enviar_ntfy(topico, titulo, texto, prioridade, servidor="https://ntfy.sh"):
         r.read()
 
 
-def processar(dados, agora):
+NOMES_H = {"curto": "24h", "medio": "7 dias", "longo": "30–90 dias"}
+
+
+def mudancas(anterior, dados):
+    """Regra do push (seção 13): VENDE sempre; COMPRA só nível 4-5; SEGURA se vier de COMPRA/VENDE 4-5."""
+    saida = []
+    if not anterior or anterior.get("status") != "calibrado":
+        return saida
+    for h, novo in (dados.get("sinais") or {}).items():
+        velho = (anterior.get("sinais") or {}).get(h) or {}
+        if novo["acao"] == velho.get("acao"):
+            continue
+        avisa = (novo["acao"] == "VENDE"
+                 or (novo["acao"] == "COMPRA" and novo["nivel"] >= 4)
+                 or (novo["acao"] == "SEGURA" and velho.get("acao") in ("COMPRA", "VENDE")
+                     and velho.get("nivel", 1) >= 4))
+        if avisa:
+            titulo = f'Sinal {NOMES_H[h]}: {velho.get("acao", "?")} → {novo["acao"]}'
+            if novo["acao"] != "SEGURA":
+                titulo += f' (nível {novo["nivel"]})'
+            texto = "; ".join(novo.get("motivos", [])[:2])
+            saida.append(("sinal_" + h, titulo, texto, 5 if novo["acao"] == "VENDE" else 4))
+    return saida
+
+
+def processar(dados, agora, anterior=None):
     """Avalia, envia o que for novo e devolve a lista de alertas ativos (para o signal.json)."""
     cands = candidatos(dados, agora)
     enviar, novo_estado = filtrar(cands, ler_estado(), agora)
+    for chave, titulo, texto, prio in mudancas(anterior, dados):
+        enviar.append((chave, 0, titulo, texto, prio))
     topico = os.environ.get("NTFY_TOPICO", "").strip()
     for chave, faixa, titulo, texto, prio in enviar:
         if not topico:
@@ -181,7 +208,8 @@ def processar(dados, agora):
             print(f"[alerta enviado] {titulo}")
         except Exception as e:
             historico.registrar_falha("ntfy", "alerta", e, agora)
-            novo_estado.pop(chave, None)  # tenta de novo na próxima execução
+            if not chave.startswith("sinal_"):
+                novo_estado.pop(chave, None)  # tenta de novo na próxima execução
     arq = _estado_arquivo()
     arq.parent.mkdir(parents=True, exist_ok=True)
     arq.write_text(json.dumps(novo_estado, indent=2) + "\n")

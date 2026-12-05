@@ -1,0 +1,109 @@
+"""Sinal ao vivo: o mesmo placar do backtest, com a confiança limitada ao que foi validado.
+
+Regras (docs/sinal-do-satoshi.md, seções 4 e 15):
+- O nível vem da taxa de acerto histórica daquele tipo de sinal (calibracao.json).
+- Nenhum nível passa do "teto": o maior nível que se confirmou fora da amostra.
+- Nível 1 nunca gera COMPRA ou VENDE: vira SEGURA.
+"""
+import json
+
+from src import backtest, historico, modelo
+
+HORAS_PRECO = 24 * 215  # 200 dias de média longa + folga
+
+
+def _calibracao():
+    try:
+        return json.loads((historico.raiz() / "calibracao.json").read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+
+
+def _precos_recentes(agora):
+    velas = historico.ler_desde("preco_1h", agora - HORAS_PRECO * 3600)
+    if not velas:
+        return None, None
+    por_ts = {int(v["ts_unix"]): float(v["close"]) for v in velas}
+    t0, t1 = min(por_ts), max(por_ts)
+    fech, ultimo = [], None
+    for t in range(t0, t1 + 3600, 3600):
+        ultimo = por_ts.get(t, ultimo)
+        fech.append(ultimo)
+    return fech, t1
+
+
+def _funding_24h(agora):
+    por_hora = {}
+    for r in historico.ler_desde("derivativos", agora - 26 * 3600):
+        if r["fonte"] == "deribit" and r["funding_8h"] not in ("", None):
+            por_hora.setdefault(int(r["ts_unix"]) // 3600 * 3600, float(r["funding_8h"]))
+    if not por_hora:
+        return None
+    return backtest.funding_24h(por_hora, max(por_hora))
+
+
+def calcular(agora):
+    calib = _calibracao()
+    fech, ultimo_ts = _precos_recentes(agora)
+    if calib is None or fech is None or agora - ultimo_ts > 3 * 3600:
+        motivo = "Calibração indisponível" if calib is None else "Preço horário atrasado"
+        sinal = {"acao": "SEGURA", "nivel": 1, "motivos": [motivo]}
+        return {h: dict(sinal) for h in modelo.HORIZONTES}, None, None
+
+    serie = modelo.Serie(fech)
+    f24 = _funding_24h(agora)
+    der = modelo.nota_derivativos(f24)
+    tab = {tuple(k.split("|")[:2]) + (int(k.split("|")[2]),): (v["amostras"], round(v["acerto"] * v["amostras"]))
+           for k, v in calib["tabela"].items()}
+    sinais = {}
+    for h, cfg in modelo.HORIZONTES.items():
+        tec = modelo.nota_tecnica(serie, len(fech) - 1, h)
+        acao_modelo, nota, motivos = modelo.decidir(h, tec, der, f24)
+        nivel, acerto = 1, None
+        fx = modelo.faixa(nota) if nota is not None else None
+        if acao_modelo != "SEGURA" and fx is not None:
+            nivel = backtest.nivel_calibrado(tab, h, acao_modelo, fx)
+            nivel = min(nivel, calib["teto"][h][acao_modelo])
+            dado = calib["tabela"].get(f"{h}|{acao_modelo}|{fx}")
+            acerto = dado["acerto"] if dado else None
+        acao = acao_modelo if nivel >= 2 else "SEGURA"
+        if acao == "SEGURA" and acao_modelo != "SEGURA":
+            motivos = [f"O modelo inclina para {acao_modelo}, mas esse sinal ainda não tem acerto validado"] + motivos
+        sinal = {"acao": acao, "nivel": nivel if acao != "SEGURA" else 1, "motivos": motivos[:3],
+                 "nota": nota, "inclinacao": acao_modelo}
+        if acao != "SEGURA" and acerto is not None:
+            sinal["acerto_historico"] = acerto
+        r = calib["risco"][h].get(acao_modelo)
+        if r and r["independentes"] >= 10:
+            sinal["risco_queda"] = {"queda_pct": round(cfg["queda"] * 100), "janela": _janela(h),
+                                    "chance": r["chance_de_queda"],
+                                    "normal": calib["base"][h]["chance_de_queda"]}
+        sinais[h] = sinal
+    return sinais, _placar(calib), f24
+
+
+def _janela(h):
+    return {"curto": "24h", "medio": "7 dias", "longo": "30 dias"}[h]
+
+
+def _placar(calib):
+    """Resumo para a tela: o que foi validado e quanto acertou fora da amostra."""
+    validados = [p for p in calib["placar_fora_da_amostra"].values()
+                 if p["nivel"] <= calib["teto"][p["horizonte"]][p["acao"]] and p["nivel"] >= 2]
+    return {
+        "modelo": calib["versao_modelo"],
+        "calibrado_em": calib["gerado_em"],
+        "metodo": "walk-forward anual, 2021 até hoje, fora da amostra",
+        "validados": validados,
+        "teto": calib["teto"],
+    }
+
+
+def resumo_widget(sinais):
+    """Linha curta para o widget: o horizonte com sinal mais forte, ou o médio prazo."""
+    melhor = max(sinais.items(), key=lambda kv: (kv[1]["acao"] != "SEGURA", kv[1]["nivel"], kv[0] == "medio"))
+    h, s = melhor
+    texto = f'{s["acao"]} {_janela(h)}' + (f' · nível {s["nivel"]}' if s["acao"] != "SEGURA" else "")
+    r = s.get("risco_queda")
+    risco = f'Queda {r["queda_pct"]}%/{r["janela"]}: {round(r["chance"] * 100)}%' if r else None
+    return {"titulo": texto, "acao": s["acao"], "risco": risco}

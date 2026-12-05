@@ -4,7 +4,7 @@ Uso: DATA_DIR=dados python -m src.coletar
 """
 import time
 
-from src import alertas, historico, sinal
+from src import alertas, backtest, historico, sinal
 from src.coletores import derivativos, preco
 
 
@@ -23,10 +23,17 @@ def main():
     linhas, erros = derivativos.coletar(agora)
     print(f"derivativos: {[l['fonte'] for l in linhas]} ok; erros: {erros}")
 
+    if backtest.desatualizada():
+        try:
+            backtest.main()
+        except Exception as e:  # sem calibração nova, segue com a antiga (ou SEGURA)
+            historico.registrar_falha("backtest", "calibracao", e, agora)
+
+    anterior = sinal.ler()
     dados = sinal.montar(agora, status_preco, linhas, erros, time.time() - inicio)
     dados["variacao_1h_pct"] = alertas.variacao_1h(agora)
     try:
-        dados["alertas"] = alertas.processar(dados, agora)
+        dados["alertas"] = alertas.processar(dados, agora, anterior)
     except Exception as e:  # alerta nunca derruba a coleta
         historico.registrar_falha("alertas", "alertas", e, agora)
         dados["alertas"] = []

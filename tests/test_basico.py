@@ -149,3 +149,29 @@ class TestAlertas(Base):
         dados = {"preco_usd": 47000, "atraso_dados_min": 300, "variacao_24h_pct": -12,
                  "derivativos": {"funding_8h_medio": 0.001}}
         self.assertEqual(alertas.candidatos(dados, 1800000000), [])
+
+
+class TestModelo(unittest.TestCase):
+    def test_freio_e_consenso(self):
+        from src import modelo
+        self.assertEqual(modelo.decidir("medio", 60, 50, 0.0001)[0], "COMPRA")
+        self.assertEqual(modelo.decidir("medio", 60, 50, 0.0006)[0], "SEGURA")  # freio de funding
+        self.assertEqual(modelo.decidir("medio", 80, -60, 0.0004)[0], "SEGURA")  # famílias discordam
+        self.assertEqual(modelo.decidir("medio", -60, -10, 0.0002)[0], "VENDE")
+        self.assertEqual(modelo.decidir("medio", 5, 5, 0.0001)[0], "SEGURA")
+
+    def test_nivel(self):
+        from src import modelo
+        self.assertEqual([modelo.nivel_de(x) for x in (0.85, 0.75, 0.65, 0.55, 0.45)], [5, 4, 3, 2, 1])
+
+    def test_min_a_frente(self):
+        from src import backtest
+        self.assertEqual(backtest._min_a_frente([5, 3, 4, 1, 6, 7], 2), [3, 1, 1, 6, None, None])
+
+    def test_nota_tecnica_tendencia(self):
+        from src import modelo
+        alta = modelo.Serie([100 * 1.0005 ** i for i in range(24 * 220)])
+        baixa = modelo.Serie([100 * 0.9995 ** i for i in range(24 * 220)])
+        for h in modelo.HORIZONTES:
+            self.assertGreater(modelo.nota_tecnica(alta, 24 * 220 - 1, h), 20)
+            self.assertLess(modelo.nota_tecnica(baixa, 24 * 220 - 1, h), -20)
