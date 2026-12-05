@@ -207,6 +207,12 @@ def processar(dados, agora, anterior=None):
                     novo_estado[c[0]] = ant
     except Exception as e:
         historico.registrar_falha("carteira", "alerta", e, agora)
+    try:
+        from src import previsao
+        for k, (titulo, texto, prio) in enumerate(previsao.alertas_push(dados.get("previsao"), agora)):
+            enviar.append((f"previsao_{k}", 0, titulo, texto, prio))
+    except Exception as e:
+        historico.registrar_falha("previsao", "alerta", e, agora)
     for chave, titulo, texto, prio in mudancas(anterior, dados):
         enviar.append((chave, 0, titulo, texto, prio))
     topico = os.environ.get("NTFY_TOPICO", "").strip()
@@ -220,8 +226,9 @@ def processar(dados, agora, anterior=None):
             print(f"[alerta enviado] {titulo}")
         except Exception as e:
             historico.registrar_falha("ntfy", "alerta", e, agora)
-            if not chave.startswith("sinal_"):
+            if not chave.startswith(("sinal_", "previsao_")):
                 novo_estado.pop(chave, None)  # tenta de novo na próxima execução
+    novo_estado = {k: v for k, v in novo_estado.items() if not k.startswith("previsao_")}
     arq = _estado_arquivo()
     arq.parent.mkdir(parents=True, exist_ok=True)
     arq.write_text(json.dumps(novo_estado, indent=2) + "\n")

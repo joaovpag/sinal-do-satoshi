@@ -1,0 +1,36 @@
+{
+ "gerado_em": "2026-12-05T18:31:44Z",
+ "variantes": {
+  "C1": {
+   "skill_medio": 0.1236,
+   "por_alvo": {
+    "4h queda 1%": 0.1499,
+    "4h queda 2%": 0.1379,
+    "4h queda 3%": 0.1191,
+    "24h queda 2%": 0.1057,
+    "24h queda 3%": 0.1175,
+    "24h queda 5%": 0.128,
+    "7d queda 5%": 0.0672,
+    "7d queda 7%": 0.0881,
+    "7d queda 10%": 0.1096,
+    "7d queda 15%": 0.2126
+   }
+  },
+  "C2": {
+   "skill_medio": 0.1252,
+   "por_alvo": {
+    "4h queda 1%": 0.1508,
+    "4h queda 2%": 0.1402,
+    "4h queda 3%": 0.1214,
+    "24h queda 2%": 0.1071,
+    "24h queda 3%": 0.1197,
+    "24h queda 5%": 0.1326,
+    "7d queda 5%": 0.0662,
+    "7d queda 7%": 0.0881,
+    "7d queda 10%": 0.1127,
+    "7d queda 15%": 0.2128
+   }
+  }
+ },
+ "escolhida": "C2"
+}

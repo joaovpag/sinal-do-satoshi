@@ -7,7 +7,7 @@ Regras (docs/sinal-do-satoshi.md, seções 4 e 15):
 """
 import json
 
-from src import backtest, diarios, historico, modelo, probabilidade
+from src import backtest, diarios, historico, modelo, previsao, probabilidade
 
 HORAS_PRECO = 24 * 215  # 200 dias de média longa + folga
 
@@ -42,7 +42,7 @@ def _funding_24h(agora):
     return backtest.funding_24h(por_hora, max(por_hora))
 
 
-def calcular(agora):
+def calcular(agora, prev=None):
     calib = _calibracao()
     fech, ultimo_ts = _precos_recentes(agora)
     if calib is None or fech is None or agora - ultimo_ts > 3 * 3600:
@@ -88,7 +88,12 @@ def calcular(agora):
         if acao != "SEGURA" and acerto is not None:
             sinal["acerto_historico"] = acerto
         r = calib["risco"][h].get(acao_modelo)
-        if h in p_b1:
+        hc = {"curto": "24h", "medio": "7d"}.get(h)
+        qc = previsao.chance(prev, hc) if (prev and hc) else None
+        if qc:
+            sinal["risco_queda"] = {"queda_pct": qc["queda_pct"], "janela": _janela(h), "chance": qc["chance"],
+                                    "normal": qc["normal"], "fonte": "C2 (probabilidade validada fora da amostra)"}
+        elif h in p_b1:
             sinal["risco_queda"] = {"queda_pct": round(cfg["queda"] * 100), "janela": _janela(h),
                                     "chance": p_b1[h], "normal": calib["b1"]["normal"][h],
                                     "fonte": "B1 (probabilidade calibrada, validada fora da amostra)"}
@@ -139,8 +144,19 @@ def _placar(calib):
     }
 
 
-def resumo_widget(sinais):
-    """Linha curta para o widget: o horizonte com sinal mais forte, ou o médio prazo."""
+def resumo_widget(sinais, prev=None):
+    """Linha curta para o widget. Com previsão: as chances de queda; sem: o sinal."""
+    q24, q4 = previsao.chance(prev, "24h"), previsao.chance(prev, "4h")
+    if q24:
+        alto = q24["vezes_o_normal"] and q24["vezes_o_normal"] >= 1.5
+        return {"titulo": f'Queda {q24["queda_pct"]}% em 24h: {round(q24["chance"] * 100)}%',
+                "acao": "VENDE" if alto else "SEGURA",
+                "risco": (f'4h: cair {q4["queda_pct"]}% = {round(q4["chance"] * 100)}% (normal {round(q4["normal"] * 100)}%)'
+                          if q4 else f'normal: {round(q24["normal"] * 100)}%')}
+    return _resumo_sinal(sinais)
+
+
+def _resumo_sinal(sinais):
     melhor = max(sinais.items(), key=lambda kv: (kv[1]["acao"] != "SEGURA", kv[1]["nivel"], kv[0] == "medio"))
     h, s = melhor
     texto = f'{s["acao"]} {_janela(h)}' + (f' · nível {s["nivel"]}' if s["acao"] != "SEGURA" else "")

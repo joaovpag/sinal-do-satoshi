@@ -49,6 +49,11 @@ def main():
     except Exception as e:  # alerta nunca derruba a coleta
         historico.registrar_falha("alertas", "alertas", e, agora)
         dados["alertas"] = []
+    try:
+        from src import previsao
+        previsao.registrar(dados.get("previsao"), agora)
+    except Exception as e:
+        historico.registrar_falha("previsao", "registro", e, agora)
     sinal.salvar(dados)
     print(f"preço atual: {dados['preco_usd']} | fora do ar: {dados['fontes_fora_do_ar']}")
 

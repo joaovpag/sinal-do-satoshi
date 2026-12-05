@@ -25,7 +25,8 @@ def montar(agora, status_preco, linhas_deriv, erros_deriv, duracao_s):
     atraso_min = round((agora - historico.ultimo_ts("preco_15m")) / 60) if velas else None
 
     fora = sorted(set(erros_deriv) | {e.split(":")[0] for s in status_preco.values() for e in s["erros"]})
-    sinais, placar, _ = ao_vivo.calcular(agora)
+    prev = _previsao(agora)
+    sinais, placar, _ = ao_vivo.calcular(agora, prev)
     return {
         "versao": "0.2-placar",
         "status": "calibrado" if placar else "sem_calibracao",
@@ -37,7 +38,9 @@ def montar(agora, status_preco, linhas_deriv, erros_deriv, duracao_s):
         "variacao_24h_pct": variacao,
         "regime": None,
         "sinais": sinais,
-        "widget": ao_vivo.resumo_widget(sinais),
+        "widget": ao_vivo.resumo_widget(sinais, prev),
+        "previsao": prev,
+        "placar_previsao": _placar_prev(agora),
         "derivativos": {
             "por_fonte": deriv,
             "funding_8h_medio": round(sum(fundings) / len(fundings), 8) if fundings else None,
@@ -71,4 +74,25 @@ def _acumulacao(agora):
         return acumulacao.contexto_ao_vivo(agora)
     except Exception as e:
         historico.registrar_falha("acumulacao", "contexto", e, agora)
+        return None
+
+
+def _previsao(agora):
+    calib = ao_vivo._calibracao()
+    if not calib or "c2" not in calib:
+        return None
+    try:
+        from src import previsao
+        return previsao.prever_ao_vivo(calib["c2"], agora)
+    except Exception as e:
+        historico.registrar_falha("previsao", "ao_vivo", e, agora)
+        return None
+
+
+def _placar_prev(agora):
+    try:
+        from src import previsao
+        return previsao.placar_ao_vivo(agora)
+    except Exception as e:
+        historico.registrar_falha("previsao", "placar", e, agora)
         return None

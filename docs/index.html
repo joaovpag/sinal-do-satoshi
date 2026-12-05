@@ -29,6 +29,13 @@
   .det { margin-top:12px; font-size:14px; line-height:1.45; }
   .det b { color:var(--txt); } .det ul { margin:4px 0 0 18px; padding:0; color:var(--mut); }
   .risco { color:var(--amar); }
+  .hz { margin-top:12px; } .hz:first-child { margin-top:4px; }
+  .hz b { font-size:15px; } .hz .fx { color:var(--mut); font-size:13px; margin-top:2px; }
+  .barra { white-space:nowrap; display:grid; grid-template-columns:52px 1fr 124px; align-items:center; gap:8px; margin-top:6px; font-size:14px; }
+  .trilho { position:relative; height:10px; background:#21262d; border-radius:5px; overflow:hidden; }
+  .trilho i { position:absolute; inset:0 auto 0 0; background:var(--verm); border-radius:5px; }
+  .trilho s { position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--txt); opacity:.7; }
+  .barra .n { text-align:right; font-variant-numeric:tabular-nums; }
   .sinal.COMPRA b { color:var(--verde); } .sinal.VENDE b { color:var(--verm); }
   .alerta { border-left:3px solid var(--verm); padding:6px 10px; margin-top:8px; }
   .alerta p { color:var(--mut); font-size:14px; }
@@ -57,6 +64,12 @@
       <span><span class="rot">1h </span><span id="v1">–</span></span>
       <span><span class="rot">24h </span><span id="v24">–</span></span>
     </div>
+  </section>
+
+  <section class="card" id="caixa-prev" hidden>
+    <h1>Previsão (probabilidades)</h1>
+    <div id="prev"></div>
+    <p class="teste" id="prev-placar"></p>
   </section>
 
   <section class="card" id="caixa-carteira" hidden>
@@ -165,6 +178,27 @@ async function carregar() {
       document.getElementById("contexto").replaceChildren(...lc.flatMap(([a, b]) =>
         [el("dt", {className: "rot", textContent: a}), el("dd", {textContent: b})]));
       document.getElementById("caixa-contexto").hidden = false;
+    }
+    const pv = d.previsao;
+    if (pv && pv.horizontes) {
+      const blocos = Object.values(pv.horizontes).map(h => {
+        const b = el("div", {className: "hz"}, el("b", {textContent: h.nome.charAt(0).toUpperCase() + h.nome.slice(1)}),
+          el("div", {className: "fx", textContent: "Faixa provável (80%): " + usd(h.faixa_80[0]) + " a " + usd(h.faixa_80[1])}));
+        h.quedas.forEach(q => {
+          const tr = el("div", {className: "trilho"}, el("i"), el("s"));
+          tr.children[0].style.width = Math.min(100, q.chance * 100) + "%";
+          tr.children[1].style.left = Math.min(100, q.normal * 100) + "%";
+          b.append(el("div", {className: "barra"}, el("span", {className: "rot", textContent: "cair " + q.queda_pct + "%"}), tr,
+            el("span", {className: "n", textContent: porc(q.chance) + " · normal " + porc(q.normal)})));
+        });
+        return b;
+      });
+      document.getElementById("prev").replaceChildren(...blocos);
+      const pp = d.placar_previsao;
+      document.getElementById("prev-placar").textContent = "Barra vermelha = chance agora; risco branco = chance normal. Testado fora da amostra (jul/2025 a dez/2026): 13% melhor que a chance normal. " +
+        (pp && pp.itens.length ? "Ao vivo: " + pp.itens.filter(x => x.conferidas >= 24).map(x => x.horizonte + " cair " + x.queda_pct + "%: previu " + porc(x.previsto_medio) + ", aconteceu " + porc(x.aconteceu) + " (" + x.conferidas + ")").join("; ") : "Placar ao vivo começa quando as primeiras previsões vencerem.") +
+        " Probabilidade não é certeza.";
+      document.getElementById("caixa-prev").hidden = false;
     }
     const ct = d.carteira;
     if (ct) {

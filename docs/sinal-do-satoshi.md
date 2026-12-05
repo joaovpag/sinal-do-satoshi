@@ -453,6 +453,29 @@ Um app que diga, com números, "pode cair nas próximas horas, amanhã, na próx
 
 Toda mensagem diz que é probabilidade, não certeza.
 
+### Resultado (05/12/2026)
+
+**Desenvolvimento (2021 a jun/2025), Brier skill médio:** C1 +12,4%, **C2 +12,5% (escolhida)**. Todos os 10 alvos ficaram positivos nas duas variantes.
+
+**Holdout (jul/2025 a dez/2026, rodado uma vez, C2), Brier skill:**
+
+| | queda 1% | 2% | 3% | 5% | 7% | 10% | 15% |
+|---|---|---|---|---|---|---|---|
+| 4h | +16% | +17% | +13% | | | | |
+| 24h | | +14% | +14% | +19% | | | |
+| 7 dias | | | | +9% | +11% | +10% | +7% |
+
+Média: **+13%**. É melhor que o B1 nos dois pontos em comum (24h/3%: +14% vs +10%; 7d/7%: +11% vs +10%).
+
+**Calibração:** boa na maior parte da escala (ex.: 24h/3%: previu 15% → aconteceu 16%; previu 25% → 27%). Nas faixas altas, o modelo é um pouco **conservador** (previu 43–54% → aconteceu 47–68%).
+
+### Decisão
+- A previsão C2 vai para o app (4h, 24h e 7 dias), com a faixa provável de preço.
+- O risco de queda de 24h e 7 dias dos sinais passa a vir do C2 (substitui o B1).
+- Toda previsão é gravada a cada hora em `previsoes/` e conferida sozinha; o placar ao vivo aparece na tela.
+- Push mais agressivo conforme a tabela acima, com resumo diário às 8h.
+- O C2 é retreinado a cada 7 dias com todo o histórico.
+
 ---
 
 *Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026.*
