@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-06T06:30:25Z",
-  "preco_usd": 43906.21,
+  "atualizado_em": "2026-12-06T06:45:21Z",
+  "preco_usd": 43706.3,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-06T06:15:00Z",
+  "ultima_vela_15m": "2026-12-06T06:30:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -1.84,
+  "variacao_24h_pct": -2.04,
   "regime": null,
   "sinais": {
     "curto": {
@@ -224,23 +224,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 1.65517e-05,
-        "oi_btc": 32468.934500000098,
-        "oi_usd": 1426590822.0199542
+        "funding_8h": 1.50837e-05,
+        "oi_btc": 32365.631000000092,
+        "oi_usd": 1415993119.686904
       },
       "deribit": {
-        "funding_8h": -0.00029531,
-        "oi_btc": 21988.302663705854,
-        "oi_usd": 964942370.0
+        "funding_8h": -0.00028809,
+        "oi_btc": 22054.72841563062,
+        "oi_usd": 963557190.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 52387.25602,
-        "oi_usd": 2302969968.26721
+        "oi_btc": 51748.60286,
+        "oi_usd": 2264508511.433028
       }
     },
-    "funding_8h_medio": -5.959e-05,
-    "oi_btc_total": 106844.49
+    "funding_8h_medio": -5.767e-05,
+    "oi_btc_total": 106168.96
   },
   "placar": {
     "modelo": "A1",
@@ -273,9 +273,9 @@
   },
   "contexto": {
     "onchain": {
-      "mvrv": null,
-      "fluxo_corretoras_7d_pct": null,
-      "nota": null
+      "mvrv": 0.827,
+      "fluxo_corretoras_7d_pct": 2.31,
+      "nota": 0.0
     },
     "macro": {
       "dolar_28d_pct": 1.73,
@@ -290,25 +290,25 @@
     }
   },
   "acumulacao": {
-    "dia": "2026-12-04",
-    "mvrv": 0.868,
-    "mvrv_percentil_4a": 0.022,
-    "mayer": 0.636,
-    "mayer_percentil_4a": 0.001,
+    "dia": "2026-12-05",
+    "mvrv": 0.827,
+    "mvrv_percentil_4a": 0.001,
+    "mayer": 0.605,
+    "mayer_percentil_4a": 0.0,
     "zona_mvrv_adaptativo": "acumular_forte",
     "zona_mayer_adaptativo": "acumular_forte",
     "aviso": "Só contexto: no teste (2012-2026), essas regras perderam do DCA simples em ~2/3 das janelas."
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.7,
+    "duracao_s": 2.3,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.18,
+  "variacao_1h_pct": -0.56,
   "carteira": {
     "btc_pct": 0.0,
     "usdt_pct": 100.0,
