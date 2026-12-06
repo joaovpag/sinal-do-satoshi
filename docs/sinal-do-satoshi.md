@@ -476,6 +476,30 @@ Média: **+13%**. É melhor que o B1 nos dois pontos em comum (24h/3%: +14% vs +
 - Push mais agressivo conforme a tabela acima, com resumo diário às 8h.
 - O C2 é retreinado a cada 7 dias com todo o histórico.
 
+## 21. Sinais de compra e venda — D1 (pré-registrado em 06/12/2026, antes de rodar)
+
+### Por que
+Até aqui o app não acendeu nenhum sinal de compra. A régua estava errada para o objetivo do João: ela exigia acertar mais de 50% numa janela de 24h ou 7 dias, o que é quase impossível. O João está 100% em USDT e quer recomprar BTC. A pergunta certa para ele é: **comprar quando o sinal acende costuma dar resultado melhor do que comprar num dia qualquer?**
+
+### Sinais candidatos (decididos agora)
+Calculados por dia, com dados de até ontem (preço e MVRV da CoinMetrics desde 2012; funding desde 2019).
+
+| Sinal | Acende quando |
+|---|---|
+| **C1 — Zona de valor** | MVRV entre os 10% mais baixos dos últimos 4 anos |
+| **C2 — Zona de valor + virada** | C1, e o preço fecha acima da média dos últimos 20 dias (o repique começou) |
+| **C3 — Zona de valor + capitulação** | C1, e funding médio do dia negativo (alavancados apostando contra) |
+| **V1 — Euforia (MVRV)** | MVRV entre os 10% mais altos dos últimos 4 anos |
+| **V2 — Euforia (Mayer)** | Múltiplo de Mayer entre os 5% mais altos dos últimos 4 anos |
+
+### Como será julgado
+Para cada sinal, o preço de entrada é o do **dia seguinte** ao sinal. Mede-se o retorno 30, 90, 180 e 365 dias depois e a pior queda no caminho, contra a mesma medida num **dia qualquer** do mesmo período. Dias seguidos de sinal (sem intervalo maior que 30 dias) contam como **um episódio**.
+
+- **Sinal de compra passa** se, em 180 dias: (1) subiu em pelo menos **70%** dos dias de sinal; (2) a mediana do retorno é **maior que a de um dia qualquer**; (3) houve pelo menos **4 episódios**.
+- **Sinal de venda passa** se, em 180 dias: (1) caiu em pelo menos **60%** dos dias de sinal; (2) a mediana do retorno é **menor que a de um dia qualquer**; (3) houve pelo menos **4 episódios**.
+- O que passa acende no app, com o histórico ao lado ("das N vezes, 180 dias depois subiu em X%"). O que não passa não aparece como sinal.
+- **Limite honesto:** são poucos ciclos (de 4 a 10 episódios por sinal). Isso mostra o que aconteceu, não garante o que vai acontecer.
+
 ---
 
 *Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026.*
