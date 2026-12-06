@@ -29,6 +29,11 @@
   .det { margin-top:12px; font-size:14px; line-height:1.45; }
   .det b { color:var(--txt); } .det ul { margin:4px 0 0 18px; padding:0; color:var(--mut); }
   .risco { color:var(--amar); }
+  .d1 { border-radius:10px; padding:12px; margin-top:8px; background:#21262d; }
+  .d1.compra { border-left:4px solid var(--verde); } .d1.venda { border-left:4px solid var(--verm); }
+  .d1 b { display:block; font-size:17px; margin-bottom:4px; }
+  .d1.compra b { color:var(--verde); } .d1.venda b { color:var(--verm); }
+  .d1 p { color:var(--mut); font-size:14px; line-height:1.45; }
   .hz { margin-top:12px; } .hz:first-child { margin-top:4px; }
   .hz b { font-size:15px; } .hz .fx { color:var(--mut); font-size:13px; margin-top:2px; }
   .barra { white-space:nowrap; display:grid; grid-template-columns:52px 1fr 124px; align-items:center; gap:8px; margin-top:6px; font-size:14px; }
@@ -64,6 +69,12 @@
       <span><span class="rot">1h </span><span id="v1">–</span></span>
       <span><span class="rot">24h </span><span id="v24">–</span></span>
     </div>
+  </section>
+
+  <section class="card" id="caixa-d1" hidden>
+    <h1>Sinais de compra e venda</h1>
+    <div id="d1"></div>
+    <p class="teste" id="d1-nota"></p>
   </section>
 
   <section class="card" id="caixa-prev" hidden>
@@ -178,6 +189,18 @@ async function carregar() {
       document.getElementById("contexto").replaceChildren(...lc.flatMap(([a, b]) =>
         [el("dt", {className: "rot", textContent: a}), el("dd", {textContent: b})]));
       document.getElementById("caixa-contexto").hidden = false;
+    }
+    const s1 = d.sinais_d1;
+    if (s1) {
+      const nomes1 = {C1: "Zona de valor", C2: "Zona de valor + virada", C3: "Zona de valor + capitulação", V2: "Euforia (Mayer)"};
+      const caixa = document.getElementById("d1");
+      caixa.replaceChildren(...(s1.acesos.length ? s1.acesos.map(a => el("div", {className: "d1 " + a.tipo},
+        el("b", {textContent: (a.tipo === "compra" ? "SINAL DE COMPRA · " : "SINAL DE VENDA · ") + a.nome}),
+        el("p", {textContent: a.texto}))) : [el("p", {className: "rot", textContent: "Nenhum sinal aceso agora."})]));
+      const apagados = (s1.aprovados || []).filter(x => !s1.acesos.some(a => a.id === x)).map(x => nomes1[x] || x);
+      document.getElementById("d1-nota").textContent = (apagados.length ? "Apagados: " + apagados.join(", ") + ". " : "") +
+        "Sinais testados de 2012 a 2026 pelo que aconteceu depois. Poucos ciclos (4 a 8 episódios): mostra o que aconteceu, não garante o futuro. Dados de " + s1.dia + ".";
+      document.getElementById("caixa-d1").hidden = false;
     }
     const pv = d.previsao;
     if (pv && pv.horizontes) {

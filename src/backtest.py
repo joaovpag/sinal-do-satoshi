@@ -255,7 +255,7 @@ def desatualizada(dias=7):
         gerado = calib["gerado_em"]
     except (FileNotFoundError, KeyError, json.JSONDecodeError):
         return True
-    if "b1" not in calib or "c2" not in calib:
+    if "b1" not in calib or "c2" not in calib or "d1" not in calib:
         return True
     if calib.get("versao_modelo") != modelo.VERSAO:
         # só troca de modelo quando todas as famílias diárias já tiverem histórico
@@ -290,6 +290,11 @@ def main(versao=None, gravar=True):
             calib["b1"] = probabilidade.treinar_final()
         except Exception as e:
             historico.registrar_falha("b1", "treino", e, int(time.time()))
+        try:
+            from src import sinais_d1
+            calib["d1"] = sinais_d1.avaliar()
+        except Exception as e:
+            historico.registrar_falha("d1", "avaliar", e, int(time.time()))
         try:
             from src import previsao
             calib["c2"] = previsao.treinar_final()

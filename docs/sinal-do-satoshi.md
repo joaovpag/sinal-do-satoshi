@@ -500,6 +500,28 @@ Para cada sinal, o preço de entrada é o do **dia seguinte** ao sinal. Mede-se 
 - O que passa acende no app, com o histórico ao lado ("das N vezes, 180 dias depois subiu em X%"). O que não passa não aparece como sinal.
 - **Limite honesto:** são poucos ciclos (de 4 a 10 episódios por sinal). Isso mostra o que aconteceu, não garante o que vai acontecer.
 
+### Resultado (06/12/2026), 180 dias depois do sinal
+
+| Sinal | Episódios | Subiu | Mediana | Queda típica no caminho | Pior queda | Passou? |
+|---|---|---|---|---|---|---|
+| Dia qualquer (base) | — | 65% | +32% | -17% | — | — |
+| **C1 — Zona de valor** | 8 | **79%** | **+50%** | -7% | -50% | ✅ |
+| **C2 — + virada** | 6 | **80%** | **+51%** | -6% | -27% | ✅ |
+| **C3 — + capitulação** | 4 | **85%** | **+58%** | -6% | -30% | ✅ |
+| V1 — Euforia (MVRV) | 8 | caiu em 45% | +5% | | | ❌ |
+| **V2 — Euforia (Mayer)** | 6 | **caiu em 90%** | **-34%** | | | ✅ |
+
+Em 365 dias, os três sinais de compra subiram em 98% a 100% dos casos (mediana de +93% a +128%).
+
+**Ressalvas:**
+- A **zona de valor pode durar meses e cair mais.** O episódio atual começou em 14/11/2026 a US$ 65 mil, e o preço já caiu cerca de 30% depois disso. Em 2022, a zona acendeu a US$ 22 mil e o fundo veio a US$ 16 mil.
+- O **C2 (virada)** é o mais "seguro": a pior queda depois dele foi de 27%, contra 50% do C1. Ele acende mais tarde.
+- O **V2 (euforia)** não acendeu no ciclo de 2024–25 (o último episódio foi em 2021). Para realizar nesse tipo de ciclo, o João usa o alvo da própria posição (seção 19).
+
+### Decisão
+- C1, C2, C3 e V2 acendem no app, com o histórico ao lado. Push quando acendem ou apagam. O widget mostra a primeira linha "SINAL DE COMPRA" ou "SINAL DE VENDA".
+- Em 06/12/2026 estão acesos o **C1** e o **C3**.
+
 ---
 
 *Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026.*

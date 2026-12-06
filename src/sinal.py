@@ -38,7 +38,7 @@ def montar(agora, status_preco, linhas_deriv, erros_deriv, duracao_s):
         "variacao_24h_pct": variacao,
         "regime": None,
         "sinais": sinais,
-        "widget": ao_vivo.resumo_widget(sinais, prev),
+        "widget": ao_vivo.resumo_widget(sinais, prev),  # recebe o sinal D1 em coletar.py
         "previsao": prev,
         "placar_previsao": _placar_prev(agora),
         "derivativos": {
@@ -49,6 +49,7 @@ def montar(agora, status_preco, linhas_deriv, erros_deriv, duracao_s):
         "placar": placar,
         "contexto": ao_vivo.contexto(agora),
         "acumulacao": _acumulacao(agora),
+        "sinais_d1": _d1(agora),
         "fontes_fora_do_ar": fora,
         "execucao": {"duracao_s": round(duracao_s, 1),
                      "velas_novas": {k: s["novas"] for k, s in status_preco.items()}},
@@ -95,4 +96,16 @@ def _placar_prev(agora):
         return previsao.placar_ao_vivo(agora)
     except Exception as e:
         historico.registrar_falha("previsao", "placar", e, agora)
+        return None
+
+
+def _d1(agora):
+    calib = ao_vivo._calibracao()
+    if not calib or "d1" not in calib:
+        return None
+    try:
+        from src import sinais_d1
+        return sinais_d1.ao_vivo(agora, calib["d1"])
+    except Exception as e:
+        historico.registrar_falha("d1", "ao_vivo", e, agora)
         return None
