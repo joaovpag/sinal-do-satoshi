@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-07T00:00:34Z",
-  "preco_usd": 46390.51,
+  "atualizado_em": "2026-12-07T00:15:24Z",
+  "preco_usd": 46539.8,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-06T23:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": 7.83,
+  "ultima_vela_15m": "2026-12-07T00:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": 7.86,
   "regime": null,
   "sinais": {
     "curto": {
@@ -251,23 +251,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 1.3799e-05,
-        "oi_btc": 30807.13890000008,
-        "oi_usd": 1429044590.7265239
+        "funding_8h": 8.2256e-06,
+        "oi_btc": 30925.61450000009,
+        "oi_usd": 1439494578.1315043
       },
       "deribit": {
-        "funding_8h": -0.00024174,
-        "oi_btc": 19936.29371409364,
-        "oi_usd": 924076520.0
+        "funding_8h": -0.0002358,
+        "oi_btc": 19874.361374042383,
+        "oi_usd": 923345340.0
       },
       "hyperliquid": {
-        "funding_8h": 6.08336e-05,
-        "oi_btc": 50252.53824,
-        "oi_usd": 2331918784.4889603
+        "funding_8h": 0.0001,
+        "oi_btc": 50224.09392,
+        "oi_usd": 2336826641.90976
       }
     },
-    "funding_8h_medio": -5.57e-05,
-    "oi_btc_total": 100995.97
+    "funding_8h_medio": -4.252e-05,
+    "oi_btc_total": 101024.07
   },
   "placar": {
     "modelo": "A1",
@@ -365,14 +365,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.7,
+    "duracao_s": 1.2,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
-      "1d": 1
+      "1h": 0,
+      "1d": 0
     }
   },
-  "variacao_1h_pct": 1.36,
+  "variacao_1h_pct": 0.72,
   "carteira": {
     "btc_pct": 0.0,
     "usdt_pct": 100.0,
@@ -383,8 +383,8 @@
   "alertas": [
     {
       "tipo": "alta_24h",
-      "titulo": "BTC subiu +7,8% em 24h",
-      "texto": "Agora: US$ 46.391."
+      "titulo": "BTC subiu +7,9% em 24h",
+      "texto": "Agora: US$ 46.540."
     }
   ]
 }
