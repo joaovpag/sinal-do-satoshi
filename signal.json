@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-07T06:15:21Z",
-  "preco_usd": 48137.93,
+  "atualizado_em": "2026-12-07T06:30:06Z",
+  "preco_usd": 48117.53,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-07T06:00:00Z",
+  "ultima_vela_15m": "2026-12-07T06:15:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": 9.48,
+  "variacao_24h_pct": 9.59,
   "regime": null,
   "sinais": {
     "curto": {
@@ -80,8 +80,8 @@
     "risco": "4h: cair 2% = 26% (normal 12%)",
     "linhas": [
       {
-        "texto": "SINAL DE COMPRA · Zona de valor + capitulação",
-        "cor": "verde"
+        "texto": "ZONA DE COMPRA · esperando a virada",
+        "cor": "amarelo"
       },
       {
         "texto": "4h · cair 2%: 26% (12%)",
@@ -251,23 +251,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -0.0001125406,
-        "oi_btc": 32815.517600000116,
-        "oi_usd": 1579752143.4710455
+        "funding_8h": -0.0001189996,
+        "oi_btc": 33374.9017000001,
+        "oi_usd": 1605276034.4371145
       },
       "deribit": {
-        "funding_8h": -0.00021515,
-        "oi_btc": 19157.745553238947,
-        "oi_usd": 921157090.0
+        "funding_8h": -0.00020921,
+        "oi_btc": 19153.888445172965,
+        "oi_usd": 921135970.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 49536.30264,
-        "oi_usd": 2383092447.40512
+        "oi_btc": 49610.5502,
+        "oi_usd": 2387507728.375
       }
     },
-    "funding_8h_medio": -7.59e-05,
-    "oi_btc_total": 101509.57
+    "funding_8h_medio": -7.607e-05,
+    "oi_btc_total": 102139.34
   },
   "placar": {
     "modelo": "A1",
@@ -354,6 +354,10 @@
         "texto": "Das 4 vezes desde 2012, 180 dias depois o preço estava mais alto em 85% dos casos (mediana +58%; num dia qualquer, +32%). Antes de subir, a queda típica foi de -6%, e a pior chegou a -30%."
       }
     ],
+    "zona_valor": true,
+    "capitulacao": true,
+    "fechamento": 42835.44,
+    "media20": 58716.38,
     "mvrv_percentil_4a": 0.001,
     "mayer_percentil_4a": 0.0,
     "aprovados": [
@@ -365,14 +369,34 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.4,
+    "duracao_s": 1.2,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 1.09,
+  "variacao_1h_pct": 0.84,
+  "painel": {
+    "status": "ZONA DE COMPRA · esperando a virada",
+    "cor": "amarelo",
+    "tipo": "zona",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 58.716 (média de 20 dias). Faltam 22,0%. Capitulação acesa: alavancados apostando contra.",
+    "risco": {
+      "texto": "Risco de curto prazo alto: chance de cair 3% em 24h = 51% (normal 27%).",
+      "nivel": "alto"
+    },
+    "falta_virada_pct": 22.0,
+    "media20": 58716.38,
+    "movimento_7d": {
+      "minima": 40810.66,
+      "minima_em": "2026-12-05T13:00:00Z",
+      "maxima": 61435.11,
+      "maxima_em": "2026-12-01T11:00:00Z",
+      "desde_minima_pct": 17.9,
+      "desde_maxima_pct": -21.7
+    }
+  },
   "carteira": {
     "btc_pct": 0.0,
     "usdt_pct": 100.0,
@@ -383,8 +407,8 @@
   "alertas": [
     {
       "tipo": "alta_24h",
-      "titulo": "BTC subiu +9,5% em 24h",
-      "texto": "Agora: US$ 48.138."
+      "titulo": "BTC subiu +9,6% em 24h",
+      "texto": "Agora: US$ 48.118."
     }
   ]
 }
