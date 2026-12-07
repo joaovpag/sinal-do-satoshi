@@ -36,15 +36,18 @@ def main():
     anterior = sinal.ler()
     dados = sinal.montar(agora, status_preco, linhas, erros, time.time() - inicio)
     dados["variacao_1h_pct"] = alertas.variacao_1h(agora)
-    d1 = dados.get("sinais_d1") or {}
-    if d1.get("acesos"):
-        compra = [a for a in d1["acesos"] if a["tipo"] == "compra"]
-        venda = [a for a in d1["acesos"] if a["tipo"] == "venda"]
-        destaque = ({"texto": "SINAL DE COMPRA · " + compra[-1]["nome"], "cor": "verde"} if compra else
-                    {"texto": "SINAL DE VENDA · " + venda[-1]["nome"], "cor": "vermelho"})
+    try:
+        from src import painel
+        dados["_agora"] = agora
+        dados["painel"] = painel.montar(dados)
         w = dados.get("widget") or {}
-        w["linhas"] = [destaque] + (w.get("linhas") or [])
+        w["linhas"] = [painel.linha_widget(dados["painel"])] + (w.get("linhas") or [])
         dados["widget"] = w
+    except Exception as e:
+        historico.registrar_falha("painel", "montar", e, agora)
+        dados["painel"] = None
+    finally:
+        dados.pop("_agora", None)
     try:
         dados["carteira"] = carteira.estado(carteira.ler(), dados.get("preco_usd"))
         if dados["carteira"] and dados["carteira"].get("preco_medio"):

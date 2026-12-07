@@ -29,6 +29,14 @@
   .det { margin-top:12px; font-size:14px; line-height:1.45; }
   .det b { color:var(--txt); } .det ul { margin:4px 0 0 18px; padding:0; color:var(--mut); }
   .risco { color:var(--amar); }
+  .painel { border-width:2px; }
+  .painel .st { font-size:22px; font-weight:800; letter-spacing:.01em; line-height:1.2; }
+  .painel p { margin-top:8px; font-size:15px; line-height:1.45; }
+  .painel .pr { color:var(--amar); } .painel .pm { color:var(--mut); font-size:14px; }
+  .painel.verde { border-color:var(--verde); } .painel.verde .st { color:var(--verde); }
+  .painel.amarelo { border-color:var(--amar); } .painel.amarelo .st { color:var(--amar); }
+  .painel.vermelho { border-color:var(--verm); } .painel.vermelho .st { color:var(--verm); }
+  .painel.cinza .st { color:var(--mut); }
   .d1 { border-radius:10px; padding:12px; margin-top:8px; background:#21262d; }
   .d1.compra { border-left:4px solid var(--verde); } .d1.venda { border-left:4px solid var(--verm); }
   .d1 b { display:block; font-size:17px; margin-bottom:4px; }
@@ -62,6 +70,13 @@
   <polygon points="0,800 260,620 400,800" fill="#141b29"/><polygon points="240,90 270,60 300,140" fill="#f7931a22"/>
 </svg>
 <main>
+  <section class="card painel" id="caixa-painel" hidden>
+    <div class="st" id="painel-status"></div>
+    <p id="painel-frase"></p>
+    <p class="pr" id="painel-risco"></p>
+    <p class="pm" id="painel-mov"></p>
+  </section>
+
   <section class="card">
     <h1>Bitcoin · USD</h1>
     <div class="preco" id="preco">…</div>
@@ -189,6 +204,18 @@ async function carregar() {
       document.getElementById("contexto").replaceChildren(...lc.flatMap(([a, b]) =>
         [el("dt", {className: "rot", textContent: a}), el("dd", {textContent: b})]));
       document.getElementById("caixa-contexto").hidden = false;
+    }
+    const pn = d.painel;
+    if (pn) {
+      const cx = document.getElementById("caixa-painel");
+      cx.className = "card painel " + pn.cor;
+      document.getElementById("painel-status").textContent = pn.status;
+      document.getElementById("painel-frase").textContent = pn.frase;
+      document.getElementById("painel-risco").textContent = pn.risco ? pn.risco.texto : "";
+      const mv = pn.movimento_7d;
+      document.getElementById("painel-mov").textContent = mv ? ("7 dias: " + (mv.desde_minima_pct >= 0 ? "+" : "") + String(mv.desde_minima_pct).replace(".", ",") +
+        "% desde a mínima (" + usd(mv.minima) + "), " + String(mv.desde_maxima_pct).replace(".", ",") + "% desde a máxima (" + usd(mv.maxima) + ").") : "";
+      cx.hidden = false;
     }
     const s1 = d.sinais_d1;
     if (s1) {

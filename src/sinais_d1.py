@@ -162,6 +162,8 @@ def ao_vivo(agora, resultado):
     for a in acesos:
         a["texto"] = texto_sinal(a)
     return {"dia": historico.iso(b.ind.dias[i])[:10], "acesos": acesos,
+            "zona_valor": "C1" in ativos, "capitulacao": "C3" in ativos,
+            "fechamento": round(b.ind.preco[i], 2), "media20": round(b.media20[i], 2) if b.media20[i] else None,
             "mvrv_percentil_4a": None if q_mvrv is None else round(q_mvrv, 3),
             "mayer_percentil_4a": None if q_mayer is None else round(q_mayer, 3),
             "aprovados": [s for s, r in resultado["sinais"].items() if r.get("passou")]}

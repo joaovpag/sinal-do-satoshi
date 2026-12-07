@@ -522,6 +522,25 @@ Em 365 dias, os três sinais de compra subiram em 98% a 100% dos casos (mediana 
 - C1, C2, C3 e V2 acendem no app, com o histórico ao lado. Push quando acendem ou apagam. O widget mostra a primeira linha "SINAL DE COMPRA" ou "SINAL DE VENDA".
 - Em 06/12/2026 estão acesos o **C1** e o **C3**.
 
+## 22. Painel único e alertas na linguagem do João (07/12/2026)
+
+### Análise crítica que motivou a mudança
+- Em dois dias foram 6 rodadas de modelos, e cada uma adicionou um quadro. A tela mostrava "SEGURA", "SINAL DE COMPRA", "Acumular forte" e "risco 2x" ao mesmo tempo: tudo correto, mas sem uma decisão clara.
+- O objetivo mudou várias vezes sem uma parada para definir **o que o João faz quando o app diz o quê**.
+- Os alertas só olhavam janelas de 1h e 24h. Um repique de +16% espalhado em dois dias aparecia como vários "+6% em 24h", e nunca foi confirmado que os avisos chegavam ao iPhone. Em 07/12, o servidor do ntfy mostrou que os avisos **foram enviados**; o problema estava na entrega ao celular.
+
+### O que mudou
+- **Painel no topo (página e widget):** uma frase só, que organiza o que já foi testado, sem sinal novo:
+  - **SINAL DE VENDA · Euforia** (V2 aceso)
+  - **SINAL DE COMPRA ACESO** (C2: zona de valor + virada)
+  - **ZONA DE COMPRA · esperando a virada**, com o preço que precisa ser superado e quanto falta
+  - **SEM SINAL**
+  
+  Embaixo: o risco de curto prazo (C2) e a distância da mínima e da máxima de 7 dias.
+- **Alertas novos:** +10%, +15%, +20%... desde a mínima de 7 dias; -10%, -15%... desde a máxima; "virada perto de acender" quando faltar 3% ou menos; e um aviso sempre que o status do painel mudar.
+- **Push de teste:** `config/push_teste.json`. Mudar o `id` faz o app mandar um aviso de teste na próxima coleta.
+- **Pausa nos modelos novos:** o placar ao vivo decide se o que já existe funciona.
+
 ---
 
 *Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026.*

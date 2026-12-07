@@ -222,3 +222,23 @@ class TestCarteira(unittest.TestCase):
         self.assertEqual(e["usdt_pct"], 50.0)
         self.assertAlmostEqual(e["carteira_resultado_pct"], 15.0)
         self.assertEqual(e["preco_medio"], 40000.0)
+
+
+class TestPainel(Base):
+    def test_status_e_alertas(self):
+        from src import painel
+        base = {"preco_usd": 47000, "sinais_d1": {"acesos": [{"id": "C1"}, {"id": "C3"}], "zona_valor": True,
+                                                   "capitulacao": True, "media20": 55000}}
+        p = painel.montar(base)
+        self.assertEqual(p["tipo"], "zona")
+        self.assertAlmostEqual(p["falta_virada_pct"], 17.0)
+        self.assertIn("Capitulação", p["frase"])
+        p2 = painel.montar({**base, "sinais_d1": {**base["sinais_d1"], "acesos": [{"id": "C1"}, {"id": "C2"}]}})
+        self.assertEqual(p2["status"], "SINAL DE COMPRA ACESO")
+        p["movimento_7d"] = {"minima": 41000, "minima_em": "2026-12-05T13:00:00Z", "maxima": 50000,
+                             "maxima_em": "2026-12-01T00:00:00Z", "desde_minima_pct": 14.6, "desde_maxima_pct": -6.0}
+        a = painel.alertas(p, 1000, "t1")
+        self.assertEqual([x[0][:5] for x in a], ["Teste", "BTC s"])
+        self.assertEqual(painel.alertas(p, 2000, "t1"), [])  # não repete
+        a = painel.alertas(p2, 3000, "t1")
+        self.assertTrue(a[0][0].startswith("Mudou: SINAL DE COMPRA"))

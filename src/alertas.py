@@ -13,6 +13,7 @@ import json
 import math
 import os
 import urllib.request
+from pathlib import Path
 
 from src import historico
 
@@ -214,17 +215,16 @@ def processar(dados, agora, anterior=None):
     except Exception as e:
         historico.registrar_falha("previsao", "alerta", e, agora)
     try:
-        antes = {a["id"] for a in ((anterior or {}).get("sinais_d1") or {}).get("acesos", [])}
-        agora_ids = {a["id"]: a for a in (dados.get("sinais_d1") or {}).get("acesos", [])}
-        if anterior is not None and (anterior.get("sinais_d1") is not None):
-            for sid, a in agora_ids.items():
-                if sid not in antes:
-                    tipo = "COMPRA" if a["tipo"] == "compra" else "VENDA"
-                    enviar.append((f"d1_{sid}", 0, f"SINAL DE {tipo} acendeu: {a['nome']}", a["texto"], 5))
-            for sid in antes - set(agora_ids):
-                enviar.append((f"d1_off_{sid}", 0, f"Sinal apagou: {sid}", "O sinal saiu da zona. Veja a página para o quadro atual.", 3))
+        from src import painel
+        teste = None
+        try:
+            teste = json.loads((Path(__file__).resolve().parent.parent / "config" / "push_teste.json").read_text()).get("id")
+        except (FileNotFoundError, json.JSONDecodeError):
+            pass
+        for k, (titulo, texto, prio) in enumerate(painel.alertas(dados.get("painel"), agora, teste)):
+            enviar.append((f"painel_{k}", 0, titulo, texto, prio))
     except Exception as e:
-        historico.registrar_falha("d1", "alerta", e, agora)
+        historico.registrar_falha("painel", "alerta", e, agora)
     for chave, titulo, texto, prio in mudancas(anterior, dados):
         enviar.append((chave, 0, titulo, texto, prio))
     topico = os.environ.get("NTFY_TOPICO", "").strip()
@@ -238,9 +238,9 @@ def processar(dados, agora, anterior=None):
             print(f"[alerta enviado] {titulo}")
         except Exception as e:
             historico.registrar_falha("ntfy", "alerta", e, agora)
-            if not chave.startswith(("sinal_", "previsao_", "d1_")):
+            if not chave.startswith(("sinal_", "previsao_", "d1_", "painel_")):
                 novo_estado.pop(chave, None)  # tenta de novo na próxima execução
-    novo_estado = {k: v for k, v in novo_estado.items() if not k.startswith(("previsao_", "d1_"))}
+    novo_estado = {k: v for k, v in novo_estado.items() if not k.startswith(("previsao_", "d1_", "painel_"))}
     arq = _estado_arquivo()
     arq.parent.mkdir(parents=True, exist_ok=True)
     arq.write_text(json.dumps(novo_estado, indent=2) + "\n")
