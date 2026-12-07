@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-07T16:30:35Z",
-  "preco_usd": 47411.26,
+  "atualizado_em": "2026-12-07T16:45:28Z",
+  "preco_usd": 47385.38,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-07T16:15:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": 1.46,
+  "ultima_vela_15m": "2026-12-07T16:30:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": 1.5,
   "regime": null,
   "sinais": {
     "curto": {
@@ -251,23 +251,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -2.02598e-05,
-        "oi_btc": 35185.89670000012,
-        "oi_usd": 1667807984.9903357
+        "funding_8h": -2.70983e-05,
+        "oi_btc": 35004.65200000012,
+        "oi_usd": 1662888992.3296058
       },
       "deribit": {
-        "funding_8h": -7.657e-05,
-        "oi_btc": 17357.284440353425,
-        "oi_usd": 822344570.0
+        "funding_8h": -7.81e-05,
+        "oi_btc": 16926.245124843983,
+        "oi_usd": 804187910.0
       },
       "hyperliquid": {
-        "funding_8h": 3.21168e-05,
-        "oi_btc": 48383.3542,
-        "oi_usd": 2292500088.7044
+        "funding_8h": 6.29992e-05,
+        "oi_btc": 48333.29044,
+        "oi_usd": 2296184128.920212
       }
     },
-    "funding_8h_medio": -2.157e-05,
-    "oi_btc_total": 100926.54
+    "funding_8h_medio": -1.407e-05,
+    "oi_btc_total": 100264.19
   },
   "placar": {
     "modelo": "A1",
@@ -369,14 +369,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.2,
+    "duracao_s": 1.0,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.68,
+  "variacao_1h_pct": -0.83,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -393,8 +393,8 @@
       "minima_em": "2026-12-05T13:00:00Z",
       "maxima": 61435.11,
       "maxima_em": "2026-12-01T11:00:00Z",
-      "desde_minima_pct": 16.2,
-      "desde_maxima_pct": -22.8
+      "desde_minima_pct": 16.1,
+      "desde_maxima_pct": -22.9
     }
   },
   "carteira": {
