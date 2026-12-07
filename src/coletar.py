@@ -42,6 +42,7 @@ def main():
         dados["painel"] = painel.montar(dados)
         w = dados.get("widget") or {}
         w["linhas"] = [painel.linha_widget(dados["painel"])] + (w.get("linhas") or [])
+        w["titulo"] = painel.linha_widget(dados["painel"])["texto"]  # widget antigo também mostra o painel
         dados["widget"] = w
     except Exception as e:
         historico.registrar_falha("painel", "montar", e, agora)

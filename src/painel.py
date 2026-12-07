@@ -137,4 +137,11 @@ def alertas(painel, agora, teste_id=None):
 
 
 def linha_widget(painel):
-    return {"texto": painel["status"], "cor": painel["cor"]}
+    """Versão curta para caber no widget pequeno."""
+    curto = {"compra": "🟢 COMPRA ACESA", "venda": "🔴 VENDA · euforia", "neutro": "⚪ SEM SINAL"}
+    if painel["tipo"] == "zona":
+        f = painel.get("falta_virada_pct")
+        texto = "🟡 ZONA DE COMPRA" + (f" · virada a +{_n(f, 0)}%" if f and f > 0 else " · virada hoje?")
+    else:
+        texto = curto[painel["tipo"]]
+    return {"texto": texto, "cor": painel["cor"]}
