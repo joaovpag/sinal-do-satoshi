@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-07T14:00:33Z",
-  "preco_usd": 46590.8,
+  "atualizado_em": "2026-12-07T14:15:22Z",
+  "preco_usd": 46606.93,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-07T13:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": 1.25,
+  "ultima_vela_15m": "2026-12-07T14:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": 1.15,
   "regime": null,
   "sinais": {
     "curto": {
@@ -251,23 +251,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 1.5783e-06,
-        "oi_btc": 34732.60620000012,
-        "oi_usd": 1618796470.2058854
+        "funding_8h": 3.1482e-06,
+        "oi_btc": 34742.77180000012,
+        "oi_usd": 1619089599.9779656
       },
       "deribit": {
-        "funding_8h": -3.728e-05,
-        "oi_btc": 18201.833560046096,
-        "oi_usd": 847551270.0
+        "funding_8h": -3.772e-05,
+        "oi_btc": 18171.708546014474,
+        "oi_usd": 846507600.0
       },
       "hyperliquid": {
-        "funding_8h": 2.19488e-05,
-        "oi_btc": 46642.0441,
-        "oi_usd": 2172847609.62496
+        "funding_8h": 3.17104e-05,
+        "oi_btc": 46680.20256,
+        "oi_usd": 2175764241.3216
       }
     },
-    "funding_8h_medio": -4.58e-06,
-    "oi_btc_total": 99576.48
+    "funding_8h_medio": -9.5e-07,
+    "oi_btc_total": 99594.68
   },
   "placar": {
     "modelo": "A1",
@@ -369,14 +369,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.5,
+    "duracao_s": 1.1,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.55,
+  "variacao_1h_pct": 0.25,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -394,7 +394,7 @@
       "maxima": 61435.11,
       "maxima_em": "2026-12-01T11:00:00Z",
       "desde_minima_pct": 14.2,
-      "desde_maxima_pct": -24.2
+      "desde_maxima_pct": -24.1
     }
   },
   "carteira": {
