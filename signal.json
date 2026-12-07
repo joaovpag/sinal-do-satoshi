@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-07T05:00:31Z",
-  "preco_usd": 47515.53,
+  "atualizado_em": "2026-12-07T05:15:22Z",
+  "preco_usd": 47618.45,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-07T04:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": 8.02,
+  "ultima_vela_15m": "2026-12-07T05:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": 8.5,
   "regime": null,
   "sinais": {
     "curto": {
@@ -251,23 +251,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -7.35118e-05,
-        "oi_btc": 31754.514500000078,
-        "oi_usd": 1505386268.9015038
+        "funding_8h": -8.223e-05,
+        "oi_btc": 31866.0122000001,
+        "oi_usd": 1517902438.5335848
       },
       "deribit": {
-        "funding_8h": -0.0002059,
-        "oi_btc": 19413.27091162437,
-        "oi_usd": 919528990.0
+        "funding_8h": -0.00021038,
+        "oi_btc": 19301.519401515936,
+        "oi_usd": 919660460.0
       },
       "hyperliquid": {
-        "funding_8h": -0.0001603824,
-        "oi_btc": 50400.84784,
-        "oi_usd": 2389705799.48576
+        "funding_8h": 8.50032e-05,
+        "oi_btc": 49818.91598,
+        "oi_usd": 2374967362.59856
       }
     },
-    "funding_8h_medio": -0.0001466,
-    "oi_btc_total": 101568.63
+    "funding_8h_medio": -6.92e-05,
+    "oi_btc_total": 100986.45
   },
   "placar": {
     "modelo": "A1",
@@ -312,7 +312,7 @@
       "nota": -44.0
     },
     "sentimento": {
-      "fear_greed": 8.0,
+      "fear_greed": 6.0,
       "nota": 100.0
     }
   },
@@ -365,14 +365,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.7,
+    "duracao_s": 3.2,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.73,
+  "variacao_1h_pct": 1.06,
   "carteira": {
     "btc_pct": 0.0,
     "usdt_pct": 100.0,
@@ -383,8 +383,8 @@
   "alertas": [
     {
       "tipo": "alta_24h",
-      "titulo": "BTC subiu +8,0% em 24h",
-      "texto": "Agora: US$ 47.516."
+      "titulo": "BTC subiu +8,5% em 24h",
+      "texto": "Agora: US$ 47.618."
     }
   ]
 }
