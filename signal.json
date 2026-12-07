@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-07T20:15:29Z",
-  "preco_usd": 47619.49,
+  "atualizado_em": "2026-12-07T20:30:26Z",
+  "preco_usd": 47651.95,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-07T20:00:00Z",
+  "ultima_vela_15m": "2026-12-07T20:15:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": 1.86,
+  "variacao_24h_pct": 2.1,
   "regime": null,
   "sinais": {
     "curto": {
@@ -251,23 +251,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -3.90443e-05,
-        "oi_btc": 34482.32380000013,
-        "oi_usd": 1641051720.1981864
+        "funding_8h": -3.58455e-05,
+        "oi_btc": 34511.74800000012,
+        "oi_usd": 1645061138.391606
       },
       "deribit": {
-        "funding_8h": -7.401e-05,
-        "oi_btc": 16850.946944229672,
-        "oi_usd": 802024190.0
+        "funding_8h": -7.199e-05,
+        "oi_btc": 16833.431811088714,
+        "oi_usd": 803116130.0
       },
       "hyperliquid": {
-        "funding_8h": 9.82208e-05,
-        "oi_btc": 46754.29134,
-        "oi_usd": 2225176987.7446203
+        "funding_8h": 0.0001,
+        "oi_btc": 47789.65222,
+        "oi_usd": 2280331045.32952
       }
     },
-    "funding_8h_medio": -4.94e-06,
-    "oi_btc_total": 98087.56
+    "funding_8h_medio": -2.61e-06,
+    "oi_btc_total": 99134.83
   },
   "placar": {
     "modelo": "A1",
@@ -369,14 +369,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.2,
+    "duracao_s": 1.9,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.07,
+  "variacao_1h_pct": 0.13,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -393,8 +393,8 @@
       "minima_em": "2026-12-05T13:00:00Z",
       "maxima": 61435.11,
       "maxima_em": "2026-12-01T11:00:00Z",
-      "desde_minima_pct": 16.7,
-      "desde_maxima_pct": -22.5
+      "desde_minima_pct": 16.8,
+      "desde_maxima_pct": -22.4
     }
   },
   "carteira": {
