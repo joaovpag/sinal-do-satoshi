@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-08T04:30:24Z",
-  "preco_usd": 47109.9,
+  "atualizado_em": "2026-12-08T04:45:20Z",
+  "preco_usd": 47147.54,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-08T04:15:00Z",
+  "ultima_vela_15m": "2026-12-08T04:30:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -0.34,
+  "variacao_24h_pct": -0.43,
   "regime": null,
   "sinais": {
     "curto": {
@@ -251,23 +251,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -2.5116e-06,
-        "oi_btc": 32987.14350000011,
-        "oi_usd": 1554568618.152755
+        "funding_8h": -3.0375e-06,
+        "oi_btc": 33036.395100000125,
+        "oi_usd": 1558105413.019836
       },
       "deribit": {
         "funding_8h": -2.055e-05,
-        "oi_btc": 17423.940898895824,
-        "oi_usd": 820578580.0
+        "oi_btc": 17426.937910493354,
+        "oi_usd": 821477970.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 46820.57548,
-        "oi_usd": 2206372798.91952
+        "oi_btc": 46834.77654,
+        "oi_usd": 2209430583.2745
       }
     },
-    "funding_8h_medio": 2.565e-05,
-    "oi_btc_total": 97231.66
+    "funding_8h_medio": 2.547e-05,
+    "oi_btc_total": 97298.11
   },
   "placar": {
     "modelo": "A1",
@@ -376,24 +376,24 @@
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.42,
+  "variacao_1h_pct": 0.2,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 57.786 (média de 20 dias). Faltam 22,7%. Capitulação acesa: alavancados apostando contra.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 57.786 (média de 20 dias). Faltam 22,6%. Capitulação acesa: alavancados apostando contra.",
     "risco": {
       "texto": "Risco de curto prazo alto: chance de cair 3% em 24h = 51% (normal 27%).",
       "nivel": "alto"
     },
-    "falta_virada_pct": 22.7,
+    "falta_virada_pct": 22.6,
     "media20": 57785.98,
     "movimento_7d": {
       "minima": 40810.66,
       "minima_em": "2026-12-05T13:00:00Z",
       "maxima": 61435.11,
       "maxima_em": "2026-12-01T11:00:00Z",
-      "desde_minima_pct": 15.4,
+      "desde_minima_pct": 15.5,
       "desde_maxima_pct": -23.3
     }
   },
