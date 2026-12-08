@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-08T19:15:22Z",
-  "preco_usd": 47536.32,
+  "atualizado_em": "2026-12-08T19:30:28Z",
+  "preco_usd": 47500.22,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-08T19:00:00Z",
+  "ultima_vela_15m": "2026-12-08T19:15:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -0.11,
+  "variacao_24h_pct": -0.19,
   "regime": null,
   "sinais": {
     "curto": {
@@ -251,23 +251,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 1.82596e-05,
-        "oi_btc": 30853.294900000084,
-        "oi_usd": 1467182159.027154
+        "funding_8h": 1.34694e-05,
+        "oi_btc": 30896.564900000074,
+        "oi_usd": 1466845315.1924033
       },
       "deribit": {
-        "funding_8h": -1.179e-05,
-        "oi_btc": 17076.888451282637,
-        "oi_usd": 811860380.0
+        "funding_8h": -1.181e-05,
+        "oi_btc": 17083.961087658095,
+        "oi_usd": 810989300.0
       },
       "hyperliquid": {
-        "funding_8h": 4.22784e-05,
-        "oi_btc": 46979.43224,
-        "oi_usd": 2234388776.76664
+        "funding_8h": 2.51312e-05,
+        "oi_btc": 46687.75122,
+        "oi_usd": 2217014554.43292
       }
     },
-    "funding_8h_medio": 1.625e-05,
-    "oi_btc_total": 94909.62
+    "funding_8h_medio": 8.93e-06,
+    "oi_btc_total": 94668.28
   },
   "placar": {
     "modelo": "A1",
@@ -376,24 +376,24 @@
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.04,
+  "variacao_1h_pct": 0.18,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 56.925 (média de 20 dias). Faltam 19,7%. Capitulação acesa: alavancados apostando contra.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 56.925 (média de 20 dias). Faltam 19,8%. Capitulação acesa: alavancados apostando contra.",
     "risco": {
       "texto": "Risco de curto prazo alto: chance de cair 3% em 24h = 53% (normal 27%).",
       "nivel": "alto"
     },
-    "falta_virada_pct": 19.7,
+    "falta_virada_pct": 19.8,
     "media20": 56924.68,
     "movimento_7d": {
       "minima": 40810.66,
       "minima_em": "2026-12-05T13:00:00Z",
       "maxima": 60671.97,
       "maxima_em": "2026-12-02T08:00:00Z",
-      "desde_minima_pct": 16.5,
+      "desde_minima_pct": 16.4,
       "desde_maxima_pct": -21.7
     }
   },
