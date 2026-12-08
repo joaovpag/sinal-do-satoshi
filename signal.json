@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-08T08:00:32Z",
-  "preco_usd": 47582.31,
+  "atualizado_em": "2026-12-08T08:15:20Z",
+  "preco_usd": 47593.31,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-08T07:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": -0.6,
+  "ultima_vela_15m": "2026-12-08T08:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": -1.11,
   "regime": null,
   "sinais": {
     "curto": {
@@ -251,23 +251,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -1.26267e-05,
-        "oi_btc": 33846.32950000014,
-        "oi_usd": 1611200361.7203064
+        "funding_8h": -1.2883e-05,
+        "oi_btc": 33884.54650000014,
+        "oi_usd": 1612789205.9419067
       },
       "deribit": {
-        "funding_8h": -1.848e-05,
-        "oi_btc": 17268.05825067029,
-        "oi_usd": 820651690.0
+        "funding_8h": -1.808e-05,
+        "oi_btc": 17232.997065385778,
+        "oi_usd": 820187090.0
       },
       "hyperliquid": {
-        "funding_8h": 4.34048e-05,
-        "oi_btc": 46330.04644,
-        "oi_usd": 2203271688.50064
+        "funding_8h": 6.68256e-05,
+        "oi_btc": 46345.76846,
+        "oi_usd": 2207356260.21288
       }
     },
-    "funding_8h_medio": 4.1e-06,
-    "oi_btc_total": 97444.43
+    "funding_8h_medio": 1.195e-05,
+    "oi_btc_total": 97463.31
   },
   "placar": {
     "modelo": "A1",
@@ -372,11 +372,11 @@
     "duracao_s": 1.4,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.02,
+  "variacao_1h_pct": 0.26,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
