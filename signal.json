@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-08T11:30:33Z",
-  "preco_usd": 47848.22,
+  "atualizado_em": "2026-12-08T11:45:20Z",
+  "preco_usd": 47888.25,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-08T11:15:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": 0.34,
+  "ultima_vela_15m": "2026-12-08T11:30:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": 0.2,
   "regime": null,
   "sinais": {
     "curto": {
@@ -251,23 +251,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.892e-06,
-        "oi_btc": 33543.7438000001,
-        "oi_usd": 1605209024.5539649
+        "funding_8h": 3.1819e-06,
+        "oi_btc": 32203.606100000103,
+        "oi_usd": 1542018152.328745
       },
       "deribit": {
         "funding_8h": -8.2e-07,
-        "oi_btc": 17066.68466742724,
-        "oi_usd": 816637960.0
+        "oi_btc": 17062.228954681264,
+        "oi_usd": 816615340.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 46475.88598,
-        "oi_usd": 2224428854.77476
+        "oi_btc": 46048.0112,
+        "oi_usd": 2204732728.2448
       }
     },
-    "funding_8h_medio": 3.436e-05,
-    "oi_btc_total": 97086.31
+    "funding_8h_medio": 3.412e-05,
+    "oi_btc_total": 95313.85
   },
   "placar": {
     "modelo": "A1",
@@ -369,32 +369,32 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.1,
+    "duracao_s": 1.5,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.68,
+  "variacao_1h_pct": 1.17,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 56.925 (média de 20 dias). Faltam 19,0%. Capitulação acesa: alavancados apostando contra.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 56.925 (média de 20 dias). Faltam 18,9%. Capitulação acesa: alavancados apostando contra.",
     "risco": {
       "texto": "Risco de curto prazo alto: chance de cair 3% em 24h = 50% (normal 27%).",
       "nivel": "alto"
     },
-    "falta_virada_pct": 19.0,
+    "falta_virada_pct": 18.9,
     "media20": 56924.68,
     "movimento_7d": {
       "minima": 40810.66,
       "minima_em": "2026-12-05T13:00:00Z",
       "maxima": 61335.04,
       "maxima_em": "2026-12-01T12:00:00Z",
-      "desde_minima_pct": 17.2,
-      "desde_maxima_pct": -22.0
+      "desde_minima_pct": 17.3,
+      "desde_maxima_pct": -21.9
     }
   },
   "carteira": {
