@@ -411,6 +411,8 @@ Por quê:
 - Plano dele para a primeira entrada: comprar com 100% do caixa e realizar no **alvo de +15%** (scalp). Alerta de queda: **a definir por ele**.
 - O app mostra a divisão BTC/USDT, o preço médio, o resultado da posição e da carteira, e a distância até o alvo. Manda push ao atingir o alvo e ao passar do alerta de queda.
 - Isso só registra e avisa. Não é sinal validado nem recomendação. O repositório é público, então as porcentagens e os preços das operações ficam visíveis.
+- **08/12/2026 — Zona de compra 1:** o João comprou com **50% do caixa**, por volta de **US$ 47.500** (preço aproximado pelo horário), e deixou **50% em USDT** para recomprar mais abaixo. O plano mudou do "100% numa entrada" para entradas em partes.
+- **Degraus de recompra:** push quando o preço fica **-5%, -10%, -15%, -20%, -25% e -30%** abaixo do preço médio, enquanto ainda houver USDT. Um aviso por degrau. O alvo de realização de +15% continua valendo.
 
 ## 20. Previsão C1 — "vislumbre do futuro" em probabilidades (pré-registrado em 05/12/2026, antes de rodar)
 

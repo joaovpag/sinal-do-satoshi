@@ -242,3 +242,16 @@ class TestPainel(Base):
         self.assertEqual(painel.alertas(p, 2000, "t1"), [])  # não repete
         a = painel.alertas(p2, 3000, "t1")
         self.assertTrue(a[0][0].startswith("Mudou: SINAL DE COMPRA"))
+
+
+class TestDegraus(unittest.TestCase):
+    def test_degraus_recompra(self):
+        from src import carteira
+        cfg = {"alvo_realizacao_pct": 15, "degraus_recompra_pct": [5, 10, 15],
+               "operacoes": [{"tipo": "compra", "fracao": 0.5, "preco": 47500}]}
+        e = carteira.estado(cfg, 47500 * 0.88)  # -12%
+        a = {x[0]: x for x in carteira.alertas(e)}
+        self.assertEqual(a["carteira_recompra"][1], 10)
+        self.assertEqual(carteira.alertas(carteira.estado(cfg, 48000)), [])
+        cfg["operacoes"].append({"tipo": "compra", "fracao": 1.0, "preco": 40000})
+        self.assertNotIn("carteira_recompra", {x[0] for x in carteira.alertas(carteira.estado(cfg, 30000))})  # sem USDT

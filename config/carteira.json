@@ -1,6 +1,22 @@
 {
-  "explicacao": "Só porcentagens, sem valores. A carteira começa em 100% USDT (valor 1,0). compra: fracao do USDT usado. venda: fracao do BTC vendido. O Claude edita este arquivo quando o João avisa uma operação no chat.",
+  "explicacao": "Só porcentagens, sem valores. A carteira começa em 100% USDT (valor 1,0). compra: fracao do USDT usado. venda: fracao do BTC vendido. O Claude edita este arquivo quando o João avisa uma operação no chat. degraus_recompra_pct: avisos quando o preço fica X% abaixo do preço médio e ainda há USDT para recomprar.",
   "alvo_realizacao_pct": 15,
   "alerta_queda_pct": null,
-  "operacoes": []
+  "operacoes": [
+    {
+      "data": "2026-12-08T21:40:00Z",
+      "tipo": "compra",
+      "fracao": 0.5,
+      "preco": 47500,
+      "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
+    }
+  ],
+  "degraus_recompra_pct": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ]
 }

@@ -56,6 +56,7 @@ def estado(cfg, preco):
             "preco_alvo": round(medio * (1 + alvo / 100), 2) if alvo else None,
             "falta_para_alvo_pct": round((medio * (1 + alvo / 100) / preco - 1) * 100, 2) if alvo else None,
             "alerta_queda_pct": queda,
+            "degraus_recompra_pct": cfg.get("degraus_recompra_pct") or [],
             "preco_alerta_queda": round(medio * (1 - queda / 100), 2) if queda else None,
         })
     return saida
@@ -71,6 +72,14 @@ def alertas(est):
     if alvo and r >= alvo:
         saida.append(("carteira_alvo", int(r // 5), f"Alvo de +{alvo}% atingido ({r:+.1f}%)".replace(".", ","),
                       "Sua posição chegou no alvo de realização que você definiu.", 5))
+    degraus = [d for d in est.get("degraus_recompra_pct", []) if r <= -d]
+    if degraus and est.get("usdt_pct", 0) > 0.5:
+        d = max(degraus)
+        preco_agora = est["preco_medio"] * (1 + r / 100)
+        saida.append(("carteira_recompra", d,
+                      f"Recompra: BTC {r:+.1f}% abaixo da sua compra".replace(".", ","),
+                      f"Preço médio US$ {est['preco_medio']:,.0f}, agora ~US$ {preco_agora:,.0f} (degrau -{d}%). ".replace(",", ".")
+                      + f"Você tem {est['usdt_pct']:.0f}% em USDT para recomprar.", 5))
     if queda and r <= -queda:
         saida.append(("carteira_queda", int(-r // 5), f"Posição em {r:+.1f}%".replace(".", ","),
                       f"Passou do alerta de queda de -{queda}% que você definiu.", 5))
