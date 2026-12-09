@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-09T21:30:27Z",
-  "preco_usd": 50158.9,
+  "atualizado_em": "2026-12-09T21:45:23Z",
+  "preco_usd": 50068.25,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-09T21:15:00Z",
+  "ultima_vela_15m": "2026-12-09T21:30:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": 5.76,
+  "variacao_24h_pct": 5.36,
   "regime": null,
   "sinais": {
     "curto": {
@@ -99,7 +99,7 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC +5,6% · alvo +15%",
+      "texto": "BTC +5,4% · alvo +15%",
       "cor": "verde"
     }
   },
@@ -256,23 +256,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -4.34339e-05,
-        "oi_btc": 32131.49630000012,
-        "oi_usd": 1610610530.935286
+        "funding_8h": -4.45225e-05,
+        "oi_btc": 32113.12160000012,
+        "oi_usd": 1608000337.876806
       },
       "deribit": {
-        "funding_8h": -3.437e-05,
-        "oi_btc": 15842.588381178544,
-        "oi_usd": 794162340.0
+        "funding_8h": -3.466e-05,
+        "oi_btc": 15837.549686347596,
+        "oi_usd": 792931790.0
       },
       "hyperliquid": {
-        "funding_8h": 0.0001,
-        "oi_btc": 44521.30744,
-        "oi_usd": 2231897663.2746396
+        "funding_8h": 7.46328e-05,
+        "oi_btc": 43527.4414,
+        "oi_usd": 2179767210.4292
       }
     },
-    "funding_8h_medio": 7.4e-06,
-    "oi_btc_total": 92495.39
+    "funding_8h_medio": -1.52e-06,
+    "oi_btc_total": 91478.11
   },
   "placar": {
     "modelo": "A1",
@@ -381,31 +381,31 @@
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.88,
+  "variacao_1h_pct": 0.1,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 56.148 (média de 20 dias). Faltam 11,9%. Capitulação acesa: alavancados apostando contra.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 56.148 (média de 20 dias). Faltam 12,1%. Capitulação acesa: alavancados apostando contra.",
     "risco": {
       "texto": "Risco de curto prazo alto: chance de cair 3% em 24h = 57% (normal 27%).",
       "nivel": "alto"
     },
-    "falta_virada_pct": 11.9,
+    "falta_virada_pct": 12.1,
     "media20": 56147.95,
     "movimento_7d": {
       "minima": 40810.66,
       "minima_em": "2026-12-05T13:00:00Z",
       "maxima": 59565.32,
       "maxima_em": "2026-12-03T02:00:00Z",
-      "desde_minima_pct": 22.9,
-      "desde_maxima_pct": -15.8
+      "desde_minima_pct": 22.7,
+      "desde_maxima_pct": -15.9
     }
   },
   "carteira": {
-    "btc_pct": 51.4,
-    "usdt_pct": 48.6,
-    "carteira_resultado_pct": 2.8,
+    "btc_pct": 51.3,
+    "usdt_pct": 48.7,
+    "carteira_resultado_pct": 2.7,
     "operacoes": 1,
     "ultima_operacao": {
       "data": "2026-12-08T21:40:00Z",
@@ -415,10 +415,10 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": 5.6,
+    "posicao_resultado_pct": 5.41,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
-    "falta_para_alvo_pct": 8.9,
+    "falta_para_alvo_pct": 9.1,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
@@ -433,8 +433,8 @@
   "alertas": [
     {
       "tipo": "alta_24h",
-      "titulo": "BTC subiu +5,8% em 24h",
-      "texto": "Agora: US$ 50.159."
+      "titulo": "BTC subiu +5,4% em 24h",
+      "texto": "Agora: US$ 50.068."
     }
   ]
 }
