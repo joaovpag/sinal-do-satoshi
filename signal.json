@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-10T21:00:38Z",
-  "preco_usd": 47304.84,
+  "atualizado_em": "2026-12-10T21:15:22Z",
+  "preco_usd": 47415.79,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-10T20:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": -5.65,
+  "ultima_vela_15m": "2026-12-10T21:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": -5.46,
   "regime": null,
   "sinais": {
     "curto": {
@@ -75,12 +75,12 @@
     }
   },
   "widget": {
-    "titulo": "🟡 ZONA DE COMPRA · virada a +18%",
+    "titulo": "🟡 ZONA DE COMPRA · virada a +17%",
     "acao": "VENDE",
     "risco": "4h: cair 2% = 23% (normal 12%)",
     "linhas": [
       {
-        "texto": "🟡 ZONA DE COMPRA · virada a +18%",
+        "texto": "🟡 ZONA DE COMPRA · virada a +17%",
         "cor": "amarelo"
       },
       {
@@ -98,7 +98,7 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC -0,4% · alvo +15%",
+      "texto": "BTC -0,2% · alvo +15%",
       "cor": "vermelho"
     }
   },
@@ -255,23 +255,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.84918e-05,
-        "oi_btc": 30887.804200000104,
-        "oi_usd": 1460208588.4333248
+        "funding_8h": 3.78811e-05,
+        "oi_btc": 30910.145700000103,
+        "oi_usd": 1465842566.4873948
       },
       "deribit": {
-        "funding_8h": -2.942e-05,
-        "oi_btc": 16362.860723533679,
-        "oi_usd": 773204730.0
+        "funding_8h": -3.202e-05,
+        "oi_btc": 16303.048631193886,
+        "oi_usd": 773063340.0
       },
       "hyperliquid": {
-        "funding_8h": -2.8588e-05,
-        "oi_btc": 42911.581,
-        "oi_usd": 2028687903.356
+        "funding_8h": 0.0001,
+        "oi_btc": 42926.30184,
+        "oi_usd": 2036792925.485424
       }
     },
-    "funding_8h_medio": -6.51e-06,
-    "oi_btc_total": 90162.25
+    "funding_8h_medio": 3.529e-05,
+    "oi_btc_total": 90139.5
   },
   "placar": {
     "modelo": "A1",
@@ -376,35 +376,35 @@
     "duracao_s": 1.5,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.32,
+  "variacao_1h_pct": -0.13,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 55.576 (média de 20 dias). Faltam 17,5%. Capitulação acesa: alavancados apostando contra.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 55.576 (média de 20 dias). Faltam 17,2%. Capitulação acesa: alavancados apostando contra.",
     "risco": {
       "texto": "Risco de curto prazo alto: chance de cair 3% em 24h = 48% (normal 27%).",
       "nivel": "alto"
     },
-    "falta_virada_pct": 17.5,
+    "falta_virada_pct": 17.2,
     "media20": 55575.87,
     "movimento_7d": {
       "minima": 40810.66,
       "minima_em": "2026-12-05T13:00:00Z",
       "maxima": 54262.74,
       "maxima_em": "2026-12-03T22:00:00Z",
-      "desde_minima_pct": 15.9,
-      "desde_maxima_pct": -12.8
+      "desde_minima_pct": 16.2,
+      "desde_maxima_pct": -12.6
     }
   },
   "carteira": {
-    "btc_pct": 49.9,
-    "usdt_pct": 50.1,
-    "carteira_resultado_pct": -0.21,
+    "btc_pct": 50.0,
+    "usdt_pct": 50.0,
+    "carteira_resultado_pct": -0.09,
     "operacoes": 1,
     "ultima_operacao": {
       "data": "2026-12-08T21:40:00Z",
@@ -414,10 +414,10 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": -0.41,
+    "posicao_resultado_pct": -0.18,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
-    "falta_para_alvo_pct": 15.47,
+    "falta_para_alvo_pct": 15.2,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
@@ -432,8 +432,8 @@
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -5,7% em 24h",
-      "texto": "Agora: US$ 47.305."
+      "titulo": "BTC caiu -5,5% em 24h",
+      "texto": "Agora: US$ 47.416."
     }
   ]
 }
