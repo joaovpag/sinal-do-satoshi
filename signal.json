@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-10T04:00:30Z",
-  "preco_usd": 48871.89,
+  "atualizado_em": "2026-12-10T04:15:20Z",
+  "preco_usd": 48891.32,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-10T03:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": 3.1,
+  "ultima_vela_15m": "2026-12-10T04:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": 3.18,
   "regime": null,
   "sinais": {
     "curto": {
@@ -256,23 +256,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -2.70764e-05,
-        "oi_btc": 31408.37050000011,
-        "oi_usd": 1534016223.5905054
+        "funding_8h": -2.42466e-05,
+        "oi_btc": 31157.6429000001,
+        "oi_usd": 1523611853.574295
       },
       "deribit": {
-        "funding_8h": -6.495e-05,
-        "oi_btc": 15682.68136962075,
-        "oi_usd": 765274860.0
+        "funding_8h": -6.68e-05,
+        "oi_btc": 15545.842881611576,
+        "oi_usd": 760133420.0
       },
       "hyperliquid": {
-        "funding_8h": 1.15544e-05,
-        "oi_btc": 44926.08674,
-        "oi_usd": 2193066924.2131
+        "funding_8h": 0.0001,
+        "oi_btc": 45076.06534,
+        "oi_usd": 2204625279.71406
       }
     },
-    "funding_8h_medio": -2.682e-05,
-    "oi_btc_total": 92017.14
+    "funding_8h_medio": 2.98e-06,
+    "oi_btc_total": 91779.55
   },
   "placar": {
     "modelo": "A1",
@@ -377,11 +377,11 @@
     "duracao_s": 1.6,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.08,
+  "variacao_1h_pct": -0.06,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -405,7 +405,7 @@
   "carteira": {
     "btc_pct": 50.7,
     "usdt_pct": 49.3,
-    "carteira_resultado_pct": 1.44,
+    "carteira_resultado_pct": 1.46,
     "operacoes": 1,
     "ultima_operacao": {
       "data": "2026-12-08T21:40:00Z",
@@ -415,10 +415,10 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": 2.89,
+    "posicao_resultado_pct": 2.93,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
-    "falta_para_alvo_pct": 11.77,
+    "falta_para_alvo_pct": 11.73,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
