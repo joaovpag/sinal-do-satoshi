@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-10T22:15:22Z",
-  "preco_usd": 47387.22,
+  "atualizado_em": "2026-12-10T22:30:32Z",
+  "preco_usd": 47394.79,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-10T22:00:00Z",
-  "atraso_dados_min": 15,
-  "variacao_24h_pct": -5.47,
+  "ultima_vela_15m": "2026-12-10T22:15:00Z",
+  "atraso_dados_min": 16,
+  "variacao_24h_pct": -5.44,
   "regime": null,
   "sinais": {
     "curto": {
@@ -255,23 +255,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.52808e-05,
-        "oi_btc": 30895.813200000102,
-        "oi_usd": 1464322514.5206048
+        "funding_8h": 3.62135e-05,
+        "oi_btc": 30917.5532000001,
+        "oi_usd": 1466005253.063125
       },
       "deribit": {
-        "funding_8h": -4.183e-05,
-        "oi_btc": 16423.932720663706,
-        "oi_usd": 777693580.0
+        "funding_8h": -4.483e-05,
+        "oi_btc": 16441.066620745485,
+        "oi_usd": 779068820.0
       },
       "hyperliquid": {
-        "funding_8h": 5.45424e-05,
-        "oi_btc": 43253.58418,
-        "oi_usd": 2049873861.45856
+        "funding_8h": 7.99272e-05,
+        "oi_btc": 43225.563,
+        "oi_usd": 2049583295.2080002
       }
     },
-    "funding_8h_medio": 1.6e-05,
-    "oi_btc_total": 90573.33
+    "funding_8h_medio": 2.377e-05,
+    "oi_btc_total": 90584.18
   },
   "placar": {
     "modelo": "A1",
@@ -373,14 +373,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.3,
+    "duracao_s": 1.5,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.06,
+  "variacao_1h_pct": 0.14,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -404,7 +404,7 @@
   "carteira": {
     "btc_pct": 49.9,
     "usdt_pct": 50.1,
-    "carteira_resultado_pct": -0.12,
+    "carteira_resultado_pct": -0.11,
     "operacoes": 1,
     "ultima_operacao": {
       "data": "2026-12-08T21:40:00Z",
@@ -414,10 +414,10 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": -0.24,
+    "posicao_resultado_pct": -0.22,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
-    "falta_para_alvo_pct": 15.27,
+    "falta_para_alvo_pct": 15.26,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
@@ -432,8 +432,8 @@
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -5,5% em 24h",
-      "texto": "Agora: US$ 47.387."
+      "titulo": "BTC caiu -5,4% em 24h",
+      "texto": "Agora: US$ 47.395."
     }
   ]
 }
