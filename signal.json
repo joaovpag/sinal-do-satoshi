@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-11T00:30:26Z",
-  "preco_usd": 46858.87,
+  "atualizado_em": "2026-12-11T00:45:24Z",
+  "preco_usd": 47094.04,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-11T00:15:00Z",
+  "ultima_vela_15m": "2026-12-11T00:30:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -6.61,
+  "variacao_24h_pct": -5.71,
   "regime": null,
   "sinais": {
     "curto": {
@@ -75,12 +75,12 @@
     }
   },
   "widget": {
-    "titulo": "🟡 ZONA DE COMPRA · virada a +19%",
+    "titulo": "🟡 ZONA DE COMPRA · virada a +18%",
     "acao": "VENDE",
     "risco": "4h: cair 2% = 28% (normal 12%)",
     "linhas": [
       {
-        "texto": "🟡 ZONA DE COMPRA · virada a +19%",
+        "texto": "🟡 ZONA DE COMPRA · virada a +18%",
         "cor": "amarelo"
       },
       {
@@ -98,7 +98,7 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC -1,4% · alvo +15%",
+      "texto": "BTC -0,8% · alvo +15%",
       "cor": "vermelho"
     }
   },
@@ -255,23 +255,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 1.71168e-05,
-        "oi_btc": 30955.46620000009,
-        "oi_usd": 1452888615.0037642
+        "funding_8h": 1.98809e-05,
+        "oi_btc": 30908.35740000008,
+        "oi_usd": 1455119103.8559039
       },
       "deribit": {
-        "funding_8h": -5.818e-05,
-        "oi_btc": 16713.70074858063,
-        "oi_usd": 783773620.0
+        "funding_8h": -5.934e-05,
+        "oi_btc": 16654.262939394972,
+        "oi_usd": 783070120.0
       },
       "hyperliquid": {
-        "funding_8h": 7.94056e-05,
-        "oi_btc": 42700.99314,
-        "oi_usd": 2004555421.96416
+        "funding_8h": 0.0001,
+        "oi_btc": 42768.72614,
+        "oi_usd": 2013081170.68366
       }
     },
-    "funding_8h_medio": 1.278e-05,
-    "oi_btc_total": 90370.16
+    "funding_8h_medio": 2.018e-05,
+    "oi_btc_total": 90331.35
   },
   "placar": {
     "modelo": "A1",
@@ -380,31 +380,31 @@
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.64,
+  "variacao_1h_pct": 0.25,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 55.576 (média de 20 dias). Faltam 18,6%. Capitulação acesa: alavancados apostando contra.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 55.576 (média de 20 dias). Faltam 18,0%. Capitulação acesa: alavancados apostando contra.",
     "risco": {
       "texto": "Risco de curto prazo alto: chance de cair 3% em 24h = 49% (normal 27%).",
       "nivel": "alto"
     },
-    "falta_virada_pct": 18.6,
+    "falta_virada_pct": 18.0,
     "media20": 55575.87,
     "movimento_7d": {
       "minima": 40810.66,
       "minima_em": "2026-12-05T13:00:00Z",
       "maxima": 53527.59,
       "maxima_em": "2026-12-04T01:00:00Z",
-      "desde_minima_pct": 14.8,
-      "desde_maxima_pct": -12.5
+      "desde_minima_pct": 15.4,
+      "desde_maxima_pct": -12.0
     }
   },
   "carteira": {
-    "btc_pct": 49.7,
-    "usdt_pct": 50.3,
-    "carteira_resultado_pct": -0.67,
+    "btc_pct": 49.8,
+    "usdt_pct": 50.2,
+    "carteira_resultado_pct": -0.43,
     "operacoes": 1,
     "ultima_operacao": {
       "data": "2026-12-08T21:40:00Z",
@@ -414,10 +414,10 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": -1.35,
+    "posicao_resultado_pct": -0.85,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
-    "falta_para_alvo_pct": 16.57,
+    "falta_para_alvo_pct": 15.99,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
@@ -432,8 +432,8 @@
   "alertas": [
     {
       "tipo": "queda_24h",
-      "titulo": "BTC caiu -6,6% em 24h",
-      "texto": "Agora: US$ 46.859."
+      "titulo": "BTC caiu -5,7% em 24h",
+      "texto": "Agora: US$ 47.094."
     }
   ]
 }
