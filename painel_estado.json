@@ -5,9 +5,5 @@
   "faixa": 4,
   "ref": "2026-12-05T13:00:00Z"
  },
- "iniciado": true,
- "queda": {
-  "faixa": 2,
-  "ref": "2026-12-04T16:00:00Z"
- }
+ "iniciado": true
 }
