@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-11T13:00:39Z",
-  "preco_usd": 46727.4,
+  "atualizado_em": "2026-12-11T13:15:28Z",
+  "preco_usd": 46729.39,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-11T12:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": -3.08,
+  "ultima_vela_15m": "2026-12-11T13:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": -3.44,
   "regime": null,
   "sinais": {
     "curto": {
@@ -254,23 +254,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -3.05447e-05,
-        "oi_btc": 30701.529200000095,
-        "oi_usd": 1432855718.5286045
+        "funding_8h": -2.79836e-05,
+        "oi_btc": 30685.487400000096,
+        "oi_usd": 1433380487.4288046
       },
       "deribit": {
-        "funding_8h": -0.00020629,
-        "oi_btc": 16043.795668930898,
-        "oi_usd": 748634310.0
+        "funding_8h": -0.00020544,
+        "oi_btc": 16029.429449492249,
+        "oi_usd": 748576920.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 41330.82956,
-        "oi_usd": 1929649637.414324
+        "oi_btc": 41342.37268,
+        "oi_usd": 1931681021.10032
       }
     },
-    "funding_8h_medio": -4.561e-05,
-    "oi_btc_total": 88076.15
+    "funding_8h_medio": -4.447e-05,
+    "oi_btc_total": 88057.29
   },
   "placar": {
     "modelo": "A1",
@@ -372,14 +372,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.9,
+    "duracao_s": 41.3,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.4,
+  "variacao_1h_pct": -0.2,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -413,7 +413,7 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": -1.63,
+    "posicao_resultado_pct": -1.62,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
     "falta_para_alvo_pct": 16.9,
