@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-11T11:00:31Z",
-  "preco_usd": 46804.05,
+  "atualizado_em": "2026-12-11T11:15:22Z",
+  "preco_usd": 46807.49,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-11T10:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": -2.28,
+  "ultima_vela_15m": "2026-12-11T11:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": -2.88,
   "regime": null,
   "sinais": {
     "curto": {
@@ -254,23 +254,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -4.65955e-05,
-        "oi_btc": 30662.382400000104,
-        "oi_usd": 1434748064.784325
+        "funding_8h": -4.37237e-05,
+        "oi_btc": 30655.827200000094,
+        "oi_usd": 1435293567.1731246
       },
       "deribit": {
-        "funding_8h": -0.00018597,
-        "oi_btc": 16076.82127108862,
-        "oi_usd": 751682550.0
+        "funding_8h": -0.00019094,
+        "oi_btc": 16047.763690498963,
+        "oi_usd": 750850310.0
       },
       "hyperliquid": {
-        "funding_8h": 6.92296e-05,
-        "oi_btc": 41206.59666,
-        "oi_usd": 1928139070.91472
+        "funding_8h": 0.0001,
+        "oi_btc": 41197.36262,
+        "oi_usd": 1928942912.59364
       }
     },
-    "funding_8h_medio": -5.445e-05,
-    "oi_btc_total": 87945.8
+    "funding_8h_medio": -4.489e-05,
+    "oi_btc_total": 87900.95
   },
   "placar": {
     "modelo": "A1",
@@ -372,14 +372,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.9,
+    "duracao_s": 1.7,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.05,
+  "variacao_1h_pct": -0.21,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -413,10 +413,10 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": -1.47,
+    "posicao_resultado_pct": -1.46,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
-    "falta_para_alvo_pct": 16.71,
+    "falta_para_alvo_pct": 16.7,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
