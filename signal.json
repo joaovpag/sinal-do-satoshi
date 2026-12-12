@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-12T19:30:27Z",
-  "preco_usd": 47741.22,
+  "atualizado_em": "2026-12-12T19:45:20Z",
+  "preco_usd": 47754.36,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-12T19:15:00Z",
+  "ultima_vela_15m": "2026-12-12T19:30:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": 2.28,
+  "variacao_24h_pct": 2.23,
   "regime": null,
   "sinais": {
     "curto": {
@@ -287,23 +287,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -2.33778e-05,
-        "oi_btc": 32995.77840000011,
-        "oi_usd": 1574792815.274645
+        "funding_8h": -2.39907e-05,
+        "oi_btc": 32979.305600000116,
+        "oi_usd": 1574946526.5113654
       },
       "deribit": {
-        "funding_8h": -6.46e-06,
-        "oi_btc": 16418.09853560549,
-        "oi_usd": 783495140.0
+        "funding_8h": -2.88e-06,
+        "oi_btc": 16410.840661495753,
+        "oi_usd": 783666710.0
       },
       "hyperliquid": {
-        "funding_8h": 5.31104e-05,
-        "oi_btc": 45382.55756,
-        "oi_usd": 2166068628.036996
+        "funding_8h": 5.54904e-05,
+        "oi_btc": 45499.00652,
+        "oi_usd": 2172946103.282812
       }
     },
-    "funding_8h_medio": 7.76e-06,
-    "oi_btc_total": 94796.43
+    "funding_8h_medio": 9.54e-06,
+    "oi_btc_total": 94889.15
   },
   "placar": {
     "modelo": "A1",
@@ -412,7 +412,7 @@
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.14,
+  "variacao_1h_pct": 0.12,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -616,7 +616,7 @@
   "carteira": {
     "btc_pct": 50.1,
     "usdt_pct": 49.9,
-    "carteira_resultado_pct": 0.25,
+    "carteira_resultado_pct": 0.27,
     "operacoes": 1,
     "ultima_operacao": {
       "data": "2026-12-08T21:40:00Z",
@@ -626,10 +626,10 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": 0.51,
+    "posicao_resultado_pct": 0.54,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
-    "falta_para_alvo_pct": 14.42,
+    "falta_para_alvo_pct": 14.39,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
