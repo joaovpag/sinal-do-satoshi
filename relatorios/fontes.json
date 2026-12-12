@@ -1,13 +1,13 @@
 {
-  "testado_em": "2026-12-12T18:51:04Z",
+  "testado_em": "2026-12-12T19:48:22Z",
   "resultados": [
     {
       "teste": "coinbase preço 15m (últimas 3h)",
       "ok": true,
       "detalhe": {
         "velas": 12,
-        "primeira": "2026-12-12T16:00:00Z",
-        "ultima": "2026-12-12T18:45:00Z"
+        "primeira": "2026-12-12T17:00:00Z",
+        "ultima": "2026-12-12T19:45:00Z"
       },
       "segundos": 0.3
     },
@@ -19,17 +19,17 @@
         "primeira": "2015-07-20T00:00:00Z",
         "ultima": "2016-02-05T00:00:00Z"
       },
-      "segundos": 0.25
+      "segundos": 0.31
     },
     {
       "teste": "kraken preço 15m",
       "ok": true,
       "detalhe": {
         "velas": 12,
-        "primeira": "2026-12-12T16:00:00Z",
-        "ultima": "2026-12-12T18:45:00Z"
+        "primeira": "2026-12-12T17:00:00Z",
+        "ultima": "2026-12-12T19:45:00Z"
       },
-      "segundos": 0.16
+      "segundos": 0.18
     },
     {
       "teste": "kraken preço 1d (profundidade)",
@@ -39,77 +39,77 @@
         "primeira": "2024-12-22T00:00:00Z",
         "ultima": "2026-12-12T00:00:00Z"
       },
-      "segundos": 0.17
+      "segundos": 0.21
     },
     {
       "teste": "okx funding + open interest",
       "ok": true,
       "detalhe": {
-        "ts": "2026-12-12T18:45:00Z",
-        "ts_unix": 1797101100,
+        "ts": "2026-12-12T19:45:00Z",
+        "ts_unix": 1797104700,
         "fonte": "okx",
-        "funding_8h": -1.67637e-05,
-        "funding_bruto": -1.67637360131e-05,
+        "funding_8h": -2.43149e-05,
+        "funding_bruto": -2.43149034762e-05,
         "intervalo_h": 8,
-        "oi_btc": 33073.810700000104,
-        "oi_usd": 1578100340.645155,
-        "preco_mark": 47714.1
+        "oi_btc": 32982.09850000012,
+        "oi_usd": 1574895203.3750055,
+        "preco_mark": 47750.8
       },
-      "segundos": 0.58
+      "segundos": 0.5
     },
     {
       "teste": "bybit funding + open interest",
       "ok": false,
       "detalhe": "ErroFonte: HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}",
-      "segundos": 0.21
+      "segundos": 0.16
     },
     {
       "teste": "deribit funding + open interest",
       "ok": true,
       "detalhe": {
-        "ts": "2026-12-12T18:45:00Z",
-        "ts_unix": 1797101100,
+        "ts": "2026-12-12T19:45:00Z",
+        "ts_unix": 1797104700,
         "fonte": "deribit",
-        "funding_8h": -1.939e-05,
-        "funding_bruto": -1.939e-05,
+        "funding_8h": -2.4e-06,
+        "funding_bruto": -2.4e-06,
         "intervalo_h": 8,
-        "oi_btc": 16424.11528948856,
-        "oi_usd": 783654160.0,
-        "preco_mark": 47713.63
+        "oi_btc": 16413.092082309435,
+        "oi_usd": 783734010.0,
+        "preco_mark": 47750.54
       },
-      "segundos": 0.16
+      "segundos": 0.25
     },
     {
       "teste": "hyperliquid funding + open interest",
       "ok": true,
       "detalhe": {
-        "ts": "2026-12-12T18:45:00Z",
-        "ts_unix": 1797101100,
+        "ts": "2026-12-12T19:45:00Z",
+        "ts_unix": 1797104700,
         "fonte": "hyperliquid",
-        "funding_8h": -1.408e-06,
-        "funding_bruto": -1.76e-07,
+        "funding_8h": 5.75632e-05,
+        "funding_bruto": 7.1954e-06,
         "intervalo_h": 1,
-        "oi_btc": 45606.73906,
-        "oi_usd": 2176125554.2479,
-        "preco_mark": 47715.0
+        "oi_btc": 45501.01028,
+        "oi_usd": 2172946246.93168,
+        "preco_mark": 47756.0
       },
-      "segundos": 0.53
+      "segundos": 0.39
     },
     {
       "teste": "okx histórico de funding",
       "ok": true,
       "detalhe": {
-        "registros": 286,
-        "mais_antigo": "2026-09-08T16:00:00Z",
+        "registros": 287,
+        "mais_antigo": "2026-09-08T08:00:00Z",
         "mais_recente": "2026-12-12T16:00:00Z"
       },
-      "segundos": 1.52
+      "segundos": 1.63
     },
     {
       "teste": "bybit histórico de funding",
       "ok": false,
       "detalhe": "ErroFonte: HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}",
-      "segundos": 0.07
+      "segundos": 0.05
     },
     {
       "teste": "deribit histórico de funding (jan/2019)",
@@ -119,7 +119,7 @@
         "mais_antigo": null,
         "mais_recente": null
       },
-      "segundos": 0.76
+      "segundos": 0.75
     },
     {
       "teste": "hyperliquid histórico de funding",
@@ -129,17 +129,17 @@
         "mais_antigo": "2023-05-12T00:00:00Z",
         "mais_recente": "2023-06-25T10:00:00Z"
       },
-      "segundos": 0.43
+      "segundos": 0.35
     },
     {
       "teste": "onde roda o servidor",
       "ok": true,
       "detalhe": {
-        "region": "Iowa",
+        "region": "Washington",
         "country": "US",
         "org": "AS8075 Microsoft Corporation"
       },
-      "segundos": 0.1
+      "segundos": 0.09
     }
   ]
 }
