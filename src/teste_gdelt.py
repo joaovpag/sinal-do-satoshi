@@ -235,7 +235,8 @@ def main():
     saida = {"gerado_em": historico.iso(time.time()), "pre_registro": "docs/sinal-do-satoshi.md, seção 23",
              "no_sinal": False, **res}
     (historico.raiz() / "mesa").mkdir(parents=True, exist_ok=True)
-    (historico.raiz() / "mesa" / "teste_gdelt.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1) + "\n")
+    (historico.raiz() / "mesa" / "teste_gdelt.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1) + "\n",
+                                                                     encoding="utf-8")
     print(json.dumps(saida, ensure_ascii=False, indent=1))
 
 

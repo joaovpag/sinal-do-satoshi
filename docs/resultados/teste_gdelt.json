@@ -1,0 +1,35 @@
+{
+ "gerado_em": "2026-12-12T18:25:49Z",
+ "pre_registro": "docs/sinal-do-satoshi.md, seção 23",
+ "no_sinal": false,
+ "dias": 2082,
+ "a": -0.0084,
+ "b": 0.0603,
+ "erro_b": 0.023,
+ "t": 2.62,
+ "p_unilateral": 0.0044,
+ "fora_da_amostra": {
+  "2022": {
+   "dias": 365,
+   "reducao_erro": 0.002
+  },
+  "2023": {
+   "dias": 363,
+   "reducao_erro": 0.0073
+  },
+  "2024": {
+   "dias": 366,
+   "reducao_erro": 0.0037
+  },
+  "2025": {
+   "dias": 326,
+   "reducao_erro": -0.0056
+  },
+  "2026": {
+   "dias": 297,
+   "reducao_erro": 0.0008
+  }
+ },
+ "anos_com_ganho": 4,
+ "sinal_de_vida": true
+}

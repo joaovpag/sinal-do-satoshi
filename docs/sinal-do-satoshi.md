@@ -575,6 +575,13 @@ Ideia adaptada do artigo "How to Turn Grok Bot Into Your Own Bloomberg Terminal"
 - **Critério ("sinal de vida"):** b > 0 em e = a + b·z, com p < 0,05 unilateral (erro de Newey-West), **e** redução do erro fora da amostra em pelo menos 3 dos 5 anos de 2022 a 2026.
 - **Qualquer resultado não entra no sinal.** Serve só para calibrar a expectativa do teste ao vivo.
 
+#### Resultado (rodado em 12/12/2026, `docs/resultados/teste_gdelt.json`)
+- **Passou no critério ("sinal de vida" = sim).** b = 0,060 (erro 0,023; t = 2,62; p = 0,004 unilateral), 2.082 dias de 2021 a 2026.
+- **Fora da amostra:** ganho em 4 de 5 anos (2022: +0,2%; 2023: +0,7%; 2024: +0,4%; 2025: −0,6%; 2026: +0,1%).
+- **Tamanho do efeito: pequeno.** Num dia com o dobro da atenção normal sobre bitcoin (z ≈ 0,7), a volatilidade do dia seguinte fica, em média, uns 4% acima do que o C2 previa. O erro cai menos de 1% por ano. É real, mas não muda nenhuma decisão.
+- **Leitura:** o volume de notícias carrega um pouco de informação que o C2 não tem, o que dá alguma esperança ao H2 do teste ao vivo. Continua valendo a regra: **não entra no sinal**.
+- **Como rodou:** a GDELT recusa os servidores do GitHub (HTTP 429). O download de 2020 a 2026 foi feito no computador do João, com o mesmo código (`python -m src.teste_gdelt`); faltam 2 dias na GDELT (01–02/12/2017), e janelas com ≥ 95% dos dias contam como completas.
+
 ### Coleta de notícias — regras (semana 2, decididas em 12/12/2026)
 - **Programa:** `src/noticias.py`, workflow `news.yml`, de hora em hora no minuto 17. Só biblioteca padrão (RSS/Atom lidos com `xml.etree`). Sem chave e sem IA.
 - **Fontes primárias:** CoinDesk, Cointelegraph (tag bitcoin), Decrypt, Fed (comunicados de política monetária), SEC (comunicados à imprensa). **Secundárias:** Bitcoin Magazine e The Block. Não usar CryptoPanic, CoinDesk Data/CryptoCompare nem GitHub Models (encerrados em 2026).
