@@ -1,0 +1,195 @@
+{
+ "gerado_em": "2026-12-12T19:45:28Z",
+ "prazo_dias": 180,
+ "base_mediana_180d": 0.323,
+ "sinais": {
+  "C1": {
+   "nome": "Zona de valor",
+   "tipo": "compra",
+   "passou_secao_21": true,
+   "R1_por_episodio": {
+    "medidos": 7,
+    "subiu": 0.571,
+    "mediana": 0.143,
+    "passou": false
+   },
+   "R2_sem_melhor_episodio": {
+    "medidos": 251,
+    "subiu": 0.737,
+    "mediana": 0.299,
+    "passou": false,
+    "removido": {
+     "inicio": "2018-11-24",
+     "dias": 60,
+     "mediana_180d": 1.809
+    }
+   },
+   "R3_limites": {
+    "passou": true,
+    "variacoes": {
+     "zona_8pct": {
+      "passou": true,
+      "episodios": 10
+     },
+     "zona_12pct": {
+      "passou": true,
+      "episodios": 8
+     }
+    }
+   },
+   "veredito": "frágil em R1, R2"
+  },
+  "C2": {
+   "nome": "Zona de valor + virada",
+   "tipo": "compra",
+   "passou_secao_21": true,
+   "R1_por_episodio": {
+    "medidos": 6,
+    "subiu": 0.833,
+    "mediana": 0.471,
+    "passou": true
+   },
+   "R2_sem_melhor_episodio": {
+    "medidos": 53,
+    "subiu": 0.774,
+    "mediana": 0.455,
+    "passou": true,
+    "removido": {
+     "inicio": "2019-02-08",
+     "dias": 8,
+     "mediana_180d": 2.117
+    }
+   },
+   "R3_limites": {
+    "passou": true,
+    "variacoes": {
+     "zona_8pct": {
+      "passou": true,
+      "episodios": 4
+     },
+     "zona_12pct": {
+      "passou": true,
+      "episodios": 7
+     },
+     "media_16d": {
+      "passou": true,
+      "episodios": 7
+     },
+     "media_24d": {
+      "passou": true,
+      "episodios": 6
+     }
+    }
+   },
+   "veredito": "robusto"
+  },
+  "C3": {
+   "nome": "Zona de valor + capitulação",
+   "tipo": "compra",
+   "passou_secao_21": true,
+   "R1_por_episodio": {
+    "medidos": 3,
+    "subiu": 0.667,
+    "mediana": 0.143,
+    "passou": false
+   },
+   "R2_sem_melhor_episodio": {
+    "medidos": 92,
+    "subiu": 0.826,
+    "mediana": 0.549,
+    "passou": true,
+    "removido": {
+     "inicio": "2020-03-12",
+     "dias": 12,
+     "mediana_180d": 0.845
+    }
+   },
+   "R3_limites": {
+    "passou": true,
+    "variacoes": {
+     "zona_8pct": {
+      "passou": true,
+      "episodios": 5
+     },
+     "zona_12pct": {
+      "passou": true,
+      "episodios": 5
+     }
+    }
+   },
+   "veredito": "frágil em R1"
+  },
+  "V1": {
+   "nome": "Euforia (MVRV)",
+   "tipo": "venda",
+   "passou_secao_21": false,
+   "R1_por_episodio": {
+    "medidos": 8,
+    "subiu": 0.375,
+    "mediana": -0.166,
+    "passou": true
+   },
+   "R2_sem_melhor_episodio": {
+    "medidos": 291,
+    "subiu": 0.577,
+    "mediana": 0.084,
+    "passou": false,
+    "removido": {
+     "inicio": "2013-11-18",
+     "dias": 12,
+     "mediana_180d": -0.371
+    }
+   },
+   "R3_limites": {
+    "passou": false,
+    "variacoes": {
+     "mvrv_alto_8pct": {
+      "passou": false,
+      "episodios": 5
+     },
+     "mvrv_alto_12pct": {
+      "passou": false,
+      "episodios": 11
+     }
+    }
+   },
+   "veredito": "não passou na seção 21"
+  },
+  "V2": {
+   "nome": "Euforia (Mayer)",
+   "tipo": "venda",
+   "passou_secao_21": true,
+   "R1_por_episodio": {
+    "medidos": 6,
+    "subiu": 0.333,
+    "mediana": -0.144,
+    "passou": true
+   },
+   "R2_sem_melhor_episodio": {
+    "medidos": 66,
+    "subiu": 0.167,
+    "mediana": -0.141,
+    "passou": true,
+    "removido": {
+     "inicio": "2017-11-26",
+     "dias": 42,
+     "mediana_180d": -0.556
+    }
+   },
+   "R3_limites": {
+    "passou": true,
+    "variacoes": {
+     "mayer_alto_4pct": {
+      "passou": true,
+      "episodios": 5
+     },
+     "mayer_alto_6pct": {
+      "passou": true,
+      "episodios": 7
+     }
+    }
+   },
+   "veredito": "robusto"
+  }
+ }
+}

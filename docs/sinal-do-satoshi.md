@@ -647,6 +647,25 @@ O critério da seção 21 conta **dias**, não episódios. Um episódio longo (e
 - Vai para esta seção, para `docs/resultados/robustez_d1.json` e para o registro de hipóteses.
 - **Nada muda no app automaticamente.** Se algum sinal aceso no app sair frágil, o João decide se o app ganha um aviso. Nenhuma variante nova de sinal nasce deste teste: R3 só mede fragilidade, e o limite que der melhor **não** substitui o atual.
 
+### Resultado (12/12/2026, `docs/resultados/robustez_d1.json`)
+Antes de rodar, conferido que a regra com os limites originais dá exatamente o mesmo resultado da seção 21. Dia qualquer: mediana de **+32%** em 180 dias.
+
+| Sinal | R1: por episódio (1º dia) | R2: sem o melhor episódio | R3: limites ±20% | Veredito |
+|---|---|---|---|---|
+| **C1 — Zona de valor** | subiu em 4 de 7 (57%), mediana **+14%** ❌ | sem 11/2018: subiu 74%, mediana +30% ❌ | ok | **frágil** |
+| **C2 — + virada** | subiu em 5 de 6 (83%), mediana +47% ✅ | sem 02/2019: subiu 77%, mediana +46% ✅ | ok nas 4 | **robusto** |
+| **C3 — + capitulação** | subiu em 2 de 3 (67%), mediana +14% ❌ | sem 03/2020: subiu 83%, mediana +55% ✅ | ok | **frágil** (só 3 episódios medidos) |
+| V1 — Euforia (MVRV) | — | — | — | já não tinha passado |
+| **V2 — Euforia (Mayer)** | caiu em 4 de 6 (67%), mediana -14% ✅ | sem 11/2017: caiu 83%, mediana -14% ✅ | ok | **robusto** |
+
+**Leitura:**
+- O **C1 sozinho engana.** Os 79% da seção 21 vêm de episódios longos (110 dias em 2014–15, 90 dias em 2022). Comprando no dia em que acendeu, deu certo em só 4 de 7 vezes, com mediana **pior que comprar num dia qualquer** (+14% contra +32%). Os episódios de 10/2014, 12/2014 e 06/2022 caíram uns 22% em 180 dias.
+- O **C3** tem só 3 episódios com 180 dias de futuro; um deles (06/2022) caiu 23%. Pouco para confiar.
+- O **C2 (virada)** e o **V2 (euforia)** aguentaram tudo. São os dois que o painel da seção 22 já usa como "SINAL DE COMPRA ACESO" e "SINAL DE VENDA".
+- O painel trata a zona de valor (C1) como "esperando a virada", não como compra, então ele já estava do lado certo. O que fica enganoso é a linha do C1 e do C3 na lista de sinais acesos, com "subiu em 79%/85%".
+
+**Decisão:** nada mudou no app. Fica com o João decidir se o C1 e o C3 ganham o aviso "frágil: comprando no 1º dia, deu certo em 4 de 7 (C1) / 2 de 3 (C3)" ou saem da lista de sinais acesos.
+
 ---
 
-*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026. Mesa do Satoshi pré-registrada em 12/12/2026.*
+*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026. Mesa do Satoshi pré-registrada em 12/12/2026. Seção 24 (registro de hipóteses e robustez do D1) em 12/12/2026.*

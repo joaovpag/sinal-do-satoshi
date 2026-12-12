@@ -52,6 +52,7 @@ DATA_DIR=dados python -m src.testar_fontes     # testa as fontes
 DATA_DIR=dados python -m src.coletar           # uma coleta
 DATA_DIR=dados python -m src.backtest          # backtest + calibracao.json (inclui o modelo B1)
 DATA_DIR=dados python -m src.probabilidade dev # compara variantes do B1 (o holdout já foi usado)
+DATA_DIR=dados python -m src.robustez          # robustez dos sinais D1 (roda uma vez, seção 24)
 python -m unittest discover -s tests -t .      # testes sem internet
 ```
 
