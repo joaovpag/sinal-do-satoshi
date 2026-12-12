@@ -49,6 +49,17 @@ def main():
         dados["painel"] = None
     finally:
         dados.pop("_agora", None)
+    try:  # Mesa do Satoshi (seção 23): só contexto, nunca entra no sinal
+        from src import calendario
+        dados["mesa"] = calendario.montar(agora)
+        lw = dados["mesa"].get("linha_widget")
+        if lw:
+            w = dados.get("widget") or {}
+            w["linhas"] = (w.get("linhas") or [])[:1] + [{"texto": lw, "cor": "cinza"}] + (w.get("linhas") or [])[1:]
+            dados["widget"] = w
+    except Exception as e:
+        historico.registrar_falha("mesa", "calendario", e, agora)
+        dados["mesa"] = None
     try:
         dados["carteira"] = carteira.estado(carteira.ler(), dados.get("preco_usd"))
         if dados["carteira"] and dados["carteira"].get("preco_medio"):

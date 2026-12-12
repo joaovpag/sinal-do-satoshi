@@ -255,3 +255,81 @@ class TestDegraus(unittest.TestCase):
         self.assertEqual(carteira.alertas(carteira.estado(cfg, 48000)), [])
         cfg["operacoes"].append({"tipo": "compra", "fracao": 1.0, "preco": 40000})
         self.assertNotIn("carteira_recompra", {x[0] for x in carteira.alertas(carteira.estado(cfg, 30000))})  # sem USDT
+
+
+class TestCalendario(Base):
+    def _cal(self):
+        import json
+        from pathlib import Path
+        arq = Path(self.tmp.name) / "cal.json"
+        arq.write_text(json.dumps({"valido_ate": "2027-12-10", "eventos": [
+            {"id": "cpi-2027-01-13", "tipo": "cpi", "nome": "CPI (inflação dos EUA)", "utc": "2027-01-13T13:30Z"}]}))
+        return arq
+
+    def test_config_real_valida(self):
+        from src import calendario
+        evs, valido = calendario.carregar()
+        self.assertGreater(len(evs), 20)
+        self.assertEqual(len({e["id"] for e in evs}), len(evs))
+        cpi = next(e for e in evs if e["id"] == "cpi-2027-01-13")
+        self.assertEqual(cpi["utc"], "2027-01-13T13:30Z")  # 08:30 ET no inverno = 10:30 em Brasília
+
+    def test_linha_e_widget(self):
+        from src import calendario
+        ev = calendario._ts("2027-01-13T13:30Z")
+        m = calendario.montar(ev - 26 * 3600, self._cal())  # véspera, 08:30 BRT do dia 12
+        self.assertFalse(m["no_sinal"])
+        self.assertIn("amanhã às 10:30", m["linha"])
+        m = calendario.montar(ev - 3 * 86400, self._cal())
+        self.assertIsNone(m["linha_widget"])  # widget só nas últimas 24h
+        self.assertIn("qua 13/01 às 10:30", m["linha"])
+        m = calendario.montar(ev + 30 * 60, self._cal())
+        self.assertIn("saiu há 30 min", m["linha"])
+        self.assertIsNone(calendario.montar(ev + 3 * 3600, self._cal())["evento"])
+
+    def test_push_uma_vez(self):
+        from src import calendario
+        ev = calendario._ts("2027-01-13T13:30Z")
+        m = calendario.montar(ev - 60 * 60, self._cal())
+        a = calendario.alertas(m, ev - 60 * 60)
+        self.assertEqual(len(a), 1)
+        self.assertIn("10:30", a[0][1])
+        self.assertEqual(calendario.alertas(m, ev - 45 * 60), [])  # não repete
+        cedo = calendario.montar(ev - 3 * 3600, self._cal())
+        self.assertEqual(calendario.alertas(cedo, ev - 3 * 3600), [])
+
+    def test_vencido(self):
+        from src import calendario
+        m = calendario.montar(calendario._ts("2028-01-01T00:00Z"), self._cal())
+        self.assertFalse(m["calendario_ok"])
+        self.assertIn("desatualizado", m["linha"])
+
+
+class TestGdelt(Base):
+    def test_parse(self):
+        from src import teste_gdelt
+        j = {"timeline": [{"series": "Article Count", "data": [
+            {"date": "20240101T000000Z", "value": 269, "norm": 89190}]}]}
+        self.assertEqual(teste_gdelt.parse_timeline(j), {1704067200: (269, 89190)})
+
+    def test_anomalia_usa_so_o_passado(self):
+        from src import teste_gdelt
+        dados = {86400 * k: (100, 10000) for k in range(40)}
+        dados[86400 * 35] = (300, 10000)  # pico no dia 35
+        z = teste_gdelt.anomalia(dados)
+        self.assertAlmostEqual(z[86400 * 35], 0.0)          # o próprio dia ainda não é conhecido
+        self.assertAlmostEqual(z[86400 * 36], __import__("math").log(3))
+
+    def test_regressao(self):
+        from src import teste_gdelt
+        x = [i / 10 for i in range(100)]
+        y = [0.5 * v + (0.1 if i % 2 else -0.1) for i, v in enumerate(x)]
+        a, b = teste_gdelt.ols(x, y)
+        self.assertAlmostEqual(b, 0.5, places=2)
+        self.assertGreater(b / teste_gdelt.newey_west_b(x, y, a, b), 10)
+        self.assertLess(teste_gdelt.p_unilateral(3), 0.01)
+
+    def test_janelas(self):
+        from src import teste_gdelt
+        j = list(teste_gdelt._janelas(teste_gdelt.calendar.timegm((2017, 8, 15, 0, 0, 0))))
+        self.assertEqual(len(j), 3)

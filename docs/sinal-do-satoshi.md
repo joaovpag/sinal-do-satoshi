@@ -543,6 +543,57 @@ Em 365 dias, os três sinais de compra subiram em 98% a 100% dos casos (mediana 
 - **Push de teste:** `config/push_teste.json`. Mudar o `id` faz o app mandar um aviso de teste na próxima coleta.
 - **Pausa nos modelos novos:** o placar ao vivo decide se o que já existe funciona.
 
+
+## 23. Mesa do Satoshi — notícias e calendário como contexto (pré-registrado em 12/12/2026, antes de rodar)
+
+### Origem
+Ideia adaptada do artigo "How to Turn Grok Bot Into Your Own Bloomberg Terminal" (Roan, @RohOnChain, 26/08/2026): bots separados por papel (notícias, macro, alertas, posição, relatório, analista). O artigo não mostra nenhum resultado de trading e a pilha custa de US$ 300 a 500 por mês ou mais. Do artigo, o app aproveita **só a divisão de papéis**, com ferramentas grátis. Alertas, posição, macro e o resumo das 8h já existiam; faltavam **notícias** e um **chefe de mesa**.
+
+### O que a pesquisa indicou (12/12/2026)
+- **Eventos agendados** (decisão do Fed, CPI, payroll) aumentam a volatilidade do BTC na hora do anúncio, sem direção consistente. É a evidência mais forte.
+- **Sentimento de notícias jornalísticas** quase não prevê direção. Um estudo de 2026 com sentimento gerado por IA a partir de notícias cripto **não melhorou um modelo HAR**, a mesma base do C2.
+- Uma IA atual **não pode ser testada com notícias antigas**: ela pode ter "decorado" o que aconteceu depois. O único teste limpo é o **ao vivo**, a partir de um registro gravado no momento da coleta.
+- Expectativa honesta: o calendário pode ajudar; a classificação por IA provavelmente não acrescenta nada além do C2.
+
+### Regra
+**Nada da Mesa entra no sinal, no nível ou no risco.** Tudo aparece como contexto, com o aviso "não entra no sinal", até passar no teste desta seção.
+
+### Partes
+| Parte | O que faz | Quando |
+|---|---|---|
+| Calendário | Datas de FOMC, CPI e payroll (`config/calendario_macro.json`, em UTC). Linha 📅 no painel, linha no widget nas últimas 24h, push ~1h antes e frase no resumo das 8h | Semana 1 (feito em 12/12/2026) |
+| Teste GDELT | Teste retrospectivo abaixo | Semana 1 |
+| Coleta de notícias | RSS (CoinDesk, Cointelegraph, Decrypt, Fed, SEC) de hora em hora, sem duplicar a mesma história, log mensal em `mesa/` no ramo `dados`, com o horário em que o app **viu** a notícia | Semana 2 |
+| Classificação | Uma chamada por hora para o lote inteiro: tópico, impacto na volatilidade (baixo/médio/alto), direção (com "incerta" como padrão). Ordem: Gemini Flash-Lite grátis → Groq → Cloudflare → regras fixas sem IA | Semana 3 |
+| Chefe de mesa | Texto curto que só narra os números do `signal.json`. Um verificador reprova qualquer número que não esteja nos dados e palavras como "compre"/"venda"; se reprovar, entra um texto-modelo fixo. A carteira nunca vai para a IA | Semana 4 |
+
+### Teste retrospectivo GDELT (`src/teste_gdelt.py`, roda uma vez)
+- **Pergunta:** num dia com volume anormal de notícias sobre bitcoin, a volatilidade das 24h seguintes fica acima do que o C2 já previa?
+- **Dado:** GDELT, busca "bitcoin", participação diária (artigos ÷ total monitorado) desde 2017.
+- **Variável:** z = log(participação de ontem ÷ mediana dos 30 dias anteriores).
+- **Alvo:** e = log(volatilidade realizada nas 24h seguintes) − log(prevista pelo C2), às 00h UTC, com o C2 treinado só com os anos anteriores. Anos: 2021 a 2026.
+- **Critério ("sinal de vida"):** b > 0 em e = a + b·z, com p < 0,05 unilateral (erro de Newey-West), **e** redução do erro fora da amostra em pelo menos 3 dos 5 anos de 2022 a 2026.
+- **Qualquer resultado não entra no sinal.** Serve só para calibrar a expectativa do teste ao vivo.
+
+### Teste ao vivo de 6 meses (congelado quando a classificação começar)
+- **Período:** do início da classificação (semana 3) até 30/06/2027. Prompt, esquema e limites não mudam; mudança vira "v2" e reinicia o relógio.
+- **Alvo:** e = log(volatilidade realizada ÷ prevista pelo C2), em 4h e 24h, com as previsões **gravadas ao vivo** em `previsoes/`.
+- **H1 (calendário):** janelas que começam até 4h antes de um evento agendado têm e médio > 0.
+- **H2 (IA):** descontado o calendário, horas com pelo menos uma notícia de impacto "alto" têm e > 0.
+- **H3 (direção, espera-se nulo):** a direção marcada pela IA acerta o sinal do retorno de 24h em mais de 50%.
+- **Método:** regressão de e no calendário, no impacto alto e no número de veículos da mesma história; erro de Newey-West; α = 0,05 com correção para os 2 horizontes. Menos de 30 notícias "alto" fora do calendário → **inconclusivo**, não negativo.
+- **Para entrar no sinal:** coeficiente significativo **e** melhora do Brier das chances de queda de 4h/24h ao aplicar um multiplicador simples de volatilidade (ajustado nos meses 1–4, testado nos meses 5–6). Depois, mais 3 meses no placar ao vivo antes de qualquer uso.
+- **Robustez:** resultado separado por classificador (Gemini, reserva, regras), sem as horas com menos de 3 fontes no ar, e um placebo com a mesma hora uma semana antes.
+
+### Na tela (sem caixa nova)
+- **Página:** uma linha no painel, com "contexto, não entra no sinal".
+- **Widget:** uma linha só quando há evento nas próximas 24h.
+- **Push:** ~1h antes de cada evento e uma frase no resumo das 8h. Notícia de impacto alto: no máximo 1 push a cada 6h, só se 2 ou mais veículos noticiaram.
+
+### Manutenção
+- As datas de 2027 do Fed são provisórias até cada reunião anterior. O calendário vale até 10/12/2027; depois disso a linha avisa que está desatualizado.
+- Planos grátis mudam sem aviso (em 2026: GitHub Models, CryptoPanic e CoinDesk Data acabaram; o Groq cai para 100 chamadas/dia em 14/12/2026). A cadeia de reservas existe por isso.
+
 ---
 
-*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026.*
+*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026. Mesa do Satoshi pré-registrada em 12/12/2026.*

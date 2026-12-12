@@ -1,0 +1,217 @@
+{
+ "_leia": "Eventos macro agendados (seção 23). Horários em UTC. Fontes: bls.gov/schedule/news_release/cpi.htm e empsit.htm, federalreserve.gov/monetarypolicy/fomccalendars.htm (consultadas em 12/12/2026). As datas do Fed para 2027 são provisórias até a reunião anterior. Atualizar até nov/2027.",
+ "atualizado_em": "2026-12-12",
+ "valido_ate": "2027-12-10",
+ "eventos": [
+  {
+   "id": "payroll-2026-12-04",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2026-12-04T13:30Z"
+  },
+  {
+   "id": "fomc-2026-12-09",
+   "tipo": "fomc",
+   "nome": "Decisão de juros do Fed (FOMC) + projeções",
+   "utc": "2026-12-09T19:00Z"
+  },
+  {
+   "id": "cpi-2026-12-10",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2026-12-10T13:30Z"
+  },
+  {
+   "id": "payroll-2027-01-08",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-01-08T13:30Z"
+  },
+  {
+   "id": "cpi-2027-01-13",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-01-13T13:30Z"
+  },
+  {
+   "id": "fomc-2027-01-27",
+   "tipo": "fomc",
+   "nome": "Decisão de juros do Fed (FOMC)",
+   "utc": "2027-01-27T19:00Z"
+  },
+  {
+   "id": "payroll-2027-02-05",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-02-05T13:30Z"
+  },
+  {
+   "id": "cpi-2027-02-11",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-02-11T13:30Z"
+  },
+  {
+   "id": "payroll-2027-03-05",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-03-05T13:30Z"
+  },
+  {
+   "id": "cpi-2027-03-10",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-03-10T13:30Z"
+  },
+  {
+   "id": "fomc-2027-03-17",
+   "tipo": "fomc",
+   "nome": "Decisão de juros do Fed (FOMC) + projeções",
+   "utc": "2027-03-17T18:00Z"
+  },
+  {
+   "id": "payroll-2027-04-02",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-04-02T12:30Z"
+  },
+  {
+   "id": "cpi-2027-04-13",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-04-13T12:30Z"
+  },
+  {
+   "id": "fomc-2027-04-28",
+   "tipo": "fomc",
+   "nome": "Decisão de juros do Fed (FOMC)",
+   "utc": "2027-04-28T18:00Z"
+  },
+  {
+   "id": "payroll-2027-05-07",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-05-07T12:30Z"
+  },
+  {
+   "id": "cpi-2027-05-12",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-05-12T12:30Z"
+  },
+  {
+   "id": "payroll-2027-06-04",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-06-04T12:30Z"
+  },
+  {
+   "id": "fomc-2027-06-09",
+   "tipo": "fomc",
+   "nome": "Decisão de juros do Fed (FOMC) + projeções",
+   "utc": "2027-06-09T18:00Z"
+  },
+  {
+   "id": "cpi-2027-06-10",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-06-10T12:30Z"
+  },
+  {
+   "id": "payroll-2027-07-02",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-07-02T12:30Z"
+  },
+  {
+   "id": "cpi-2027-07-14",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-07-14T12:30Z"
+  },
+  {
+   "id": "fomc-2027-07-28",
+   "tipo": "fomc",
+   "nome": "Decisão de juros do Fed (FOMC)",
+   "utc": "2027-07-28T18:00Z"
+  },
+  {
+   "id": "payroll-2027-08-06",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-08-06T12:30Z"
+  },
+  {
+   "id": "cpi-2027-08-11",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-08-11T12:30Z"
+  },
+  {
+   "id": "payroll-2027-09-03",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-09-03T12:30Z"
+  },
+  {
+   "id": "cpi-2027-09-14",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-09-14T12:30Z"
+  },
+  {
+   "id": "fomc-2027-09-15",
+   "tipo": "fomc",
+   "nome": "Decisão de juros do Fed (FOMC) + projeções",
+   "utc": "2027-09-15T18:00Z"
+  },
+  {
+   "id": "payroll-2027-10-08",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-10-08T12:30Z"
+  },
+  {
+   "id": "cpi-2027-10-14",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-10-14T12:30Z"
+  },
+  {
+   "id": "fomc-2027-10-27",
+   "tipo": "fomc",
+   "nome": "Decisão de juros do Fed (FOMC)",
+   "utc": "2027-10-27T18:00Z"
+  },
+  {
+   "id": "payroll-2027-11-05",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-11-05T12:30Z"
+  },
+  {
+   "id": "cpi-2027-11-10",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-11-10T13:30Z"
+  },
+  {
+   "id": "fomc-2027-11-17",
+   "tipo": "fomc",
+   "nome": "Decisão de juros do Fed (FOMC) + projeções",
+   "utc": "2027-11-17T19:00Z"
+  },
+  {
+   "id": "payroll-2027-12-03",
+   "tipo": "payroll",
+   "nome": "Payroll (empregos dos EUA)",
+   "utc": "2027-12-03T13:30Z"
+  },
+  {
+   "id": "cpi-2027-12-10",
+   "tipo": "cpi",
+   "nome": "CPI (inflação dos EUA)",
+   "utc": "2027-12-10T13:30Z"
+  }
+ ]
+}

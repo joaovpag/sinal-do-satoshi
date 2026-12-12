@@ -209,11 +209,20 @@ def processar(dados, agora, anterior=None):
     except Exception as e:
         historico.registrar_falha("carteira", "alerta", e, agora)
     try:
-        from src import previsao
+        from src import calendario, previsao
+        extra = calendario.linha_resumo(dados.get("mesa"))
         for k, (titulo, texto, prio) in enumerate(previsao.alertas_push(dados.get("previsao"), agora)):
+            if extra and titulo.startswith("Previsão do dia"):
+                texto = f"{texto}\n{extra}"
             enviar.append((f"previsao_{k}", 0, titulo, texto, prio))
     except Exception as e:
         historico.registrar_falha("previsao", "alerta", e, agora)
+    try:
+        from src import calendario
+        for k, (titulo, texto, prio) in enumerate(calendario.alertas(dados.get("mesa"), agora)):
+            enviar.append((f"mesa_{k}", 0, titulo, texto, prio))
+    except Exception as e:
+        historico.registrar_falha("mesa", "alerta", e, agora)
     try:
         from src import painel
         teste = None
@@ -238,9 +247,9 @@ def processar(dados, agora, anterior=None):
             print(f"[alerta enviado] {titulo}")
         except Exception as e:
             historico.registrar_falha("ntfy", "alerta", e, agora)
-            if not chave.startswith(("sinal_", "previsao_", "d1_", "painel_")):
+            if not chave.startswith(("sinal_", "previsao_", "d1_", "painel_", "mesa_")):
                 novo_estado.pop(chave, None)  # tenta de novo na próxima execução
-    novo_estado = {k: v for k, v in novo_estado.items() if not k.startswith(("previsao_", "d1_", "painel_"))}
+    novo_estado = {k: v for k, v in novo_estado.items() if not k.startswith(("previsao_", "d1_", "painel_", "mesa_"))}
     arq = _estado_arquivo()
     arq.parent.mkdir(parents=True, exist_ok=True)
     arq.write_text(json.dumps(novo_estado, indent=2) + "\n")

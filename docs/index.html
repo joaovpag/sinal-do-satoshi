@@ -75,6 +75,7 @@
     <p id="painel-frase"></p>
     <p class="pr" id="painel-risco"></p>
     <p class="pm" id="painel-mov"></p>
+    <p class="pm" id="painel-mesa" hidden><span id="mesa-linha"></span> <span class="rot">· contexto, não entra no sinal</span></p>
   </section>
 
   <section class="card">
@@ -215,6 +216,9 @@ async function carregar() {
       const mv = pn.movimento_7d;
       document.getElementById("painel-mov").textContent = mv ? ("7 dias: " + (mv.desde_minima_pct >= 0 ? "+" : "") + String(mv.desde_minima_pct).replace(".", ",") +
         "% desde a mínima (" + usd(mv.minima) + "), " + String(mv.desde_maxima_pct).replace(".", ",") + "% desde a máxima (" + usd(mv.maxima) + ").") : "";
+      const ms = d.mesa;
+      document.getElementById("painel-mesa").hidden = !(ms && ms.linha);
+      if (ms && ms.linha) document.getElementById("mesa-linha").textContent = ms.linha;
       cx.hidden = false;
     }
     const s1 = d.sinais_d1;

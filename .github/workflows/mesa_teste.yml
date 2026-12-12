@@ -1,0 +1,33 @@
+name: Mesa - teste GDELT
+
+# Teste retrospectivo pré-registrado (docs/sinal-do-satoshi.md, seção 23). Roda só quando chamado.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DATA_DIR: dados
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ramo de dados
+        run: bash scripts/preparar_dados.sh
+      - name: Rodar teste
+        run: python -m src.teste_gdelt
+      - name: Salvar dados
+        if: always()
+        run: bash scripts/salvar_dados.sh "mesa: teste gdelt"
