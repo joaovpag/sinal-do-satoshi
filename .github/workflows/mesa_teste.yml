@@ -14,7 +14,7 @@ concurrency:
 jobs:
   teste:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     env:
       DATA_DIR: dados
       GH_TOKEN: ${{ github.token }}

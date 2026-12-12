@@ -331,5 +331,18 @@ class TestGdelt(Base):
 
     def test_janelas(self):
         from src import teste_gdelt
-        j = list(teste_gdelt._janelas(teste_gdelt.calendar.timegm((2017, 8, 15, 0, 0, 0))))
+        j = list(teste_gdelt._janelas(teste_gdelt.calendar.timegm((2017, 8, 15, 0, 0, 0)), 3))
         self.assertEqual(len(j), 3)
+
+    def test_divide_em_trimestres(self):
+        from src import teste_gdelt
+        cal = teste_gdelt.calendar
+        ini, fim = cal.timegm((2018, 1, 1, 0, 0, 0)), cal.timegm((2019, 1, 1, 0, 0, 0))
+        anual = {ini: (1, 10)}  # resolução grossa: 1 ponto no ano
+        def falso(i, f):
+            return anual if f - i > 100 * 86400 else {t: (1, 10) for t in range(i, f, 86400)}
+        with mock.patch.object(teste_gdelt, "_pedir", side_effect=falso), \
+             mock.patch.object(teste_gdelt, "PAUSA_S", 0), \
+             mock.patch.object(teste_gdelt, "INICIO_GDELT", (2018, 1, 1)):
+            dados = teste_gdelt.baixar(fim)
+        self.assertEqual(len(dados), 365)

@@ -33,19 +33,20 @@ from src.rede import UA
 URL = "https://api.gdeltproject.org/api/v2/doc/doc"
 INICIO_GDELT = (2017, 1, 1)
 ANOS = list(range(2021, 2027))
-PAUSA_S = 7
+PAUSA_S = 60  # a GDELT limita muito os servidores do GitHub (HTTP 429)
 
 
 # ---------------- coleta ----------------
 
-def _janelas(ate_unix):
-    """Trimestres de jan/2017 até `ate_unix`."""
+def _janelas(ate_unix, meses=12):
+    """Janelas de `meses` meses de jan/2017 até `ate_unix`."""
     a, m = INICIO_GDELT[0], 1
     while True:
         ini = calendar.timegm((a, m, 1, 0, 0, 0))
         if ini >= ate_unix:
             return
-        a2, m2 = (a, m + 3) if m + 3 <= 12 else (a + 1, m + 3 - 12)
+        k = m - 1 + meses
+        a2, m2 = a + k // 12, k % 12 + 1
         fim = min(calendar.timegm((a2, m2, 1, 0, 0, 0)), ate_unix)
         yield ini, fim
         a, m = a2, m2
@@ -76,33 +77,62 @@ def _pedir(ini, fim, tentativas=5):
                 return parse_timeline(json.loads(r.read().decode()))
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ConnectionError, ValueError) as e:
             erro = e
-            time.sleep(30 * (k + 1))
+            time.sleep(min(300, 60 * 2 ** k))
     raise RuntimeError(f"GDELT falhou em {_fmt(ini)}: {erro}")
 
 
-def baixar(ate_unix):
-    arq = historico.raiz() / "mesa" / "gdelt_bitcoin_diario.csv"
-    dados = {}
-    if arq.exists():
-        with open(arq, newline="") as f:
-            for r in csv.DictReader(f):
-                dados[int(r["ts_unix"])] = (int(r["artigos"]), int(r["total"]))
-    for ini, fim in _janelas(ate_unix):
-        if all(t in dados for t in range(ini, fim, 86400)):
-            continue
-        novos = _pedir(ini, fim)
-        if len(novos) < 0.8 * (fim - ini) / 86400 or any(t % 86400 for t in novos):
-            raise RuntimeError(f"GDELT não devolveu dados diários em {_fmt(ini)} ({len(novos)} pontos)")
-        dados.update(novos)
-        print(f"GDELT {_fmt(ini)[:8]}: ok ({len(dados)} dias)")
-        time.sleep(PAUSA_S)
+def _gravar(arq, dados):
     arq.parent.mkdir(parents=True, exist_ok=True)
     with open(arq, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["ts", "ts_unix", "artigos", "total"])
         for t in sorted(dados):
             w.writerow([historico.iso(t), t, *dados[t]])
+
+
+def _diario(novos, ini, fim):
+    return len(novos) >= 0.8 * (fim - ini) / 86400 and not any(t % 86400 for t in novos)
+
+
+def baixar(ate_unix):
+    """Baixa por ano; se a GDELT não devolver dias, divide em trimestres. Grava a cada janela,
+    então uma nova execução continua de onde parou."""
+    arq = historico.raiz() / "mesa" / "gdelt_bitcoin_diario.csv"
+    dados = {}
+    if arq.exists():
+        with open(arq, newline="") as f:
+            for r in csv.DictReader(f):
+                dados[int(r["ts_unix"])] = (int(r["artigos"]), int(r["total"]))
+    fila = list(_janelas(ate_unix, 12))
+    while fila:
+        ini, fim = fila.pop(0)
+        if all(t in dados for t in range(ini, fim, 86400)):
+            continue
+        novos = _pedir(ini, fim)
+        time.sleep(PAUSA_S)
+        if not _diario(novos, ini, fim):
+            if fim - ini > 100 * 86400:
+                fila = [j for j in _janelas_entre(ini, fim)] + fila
+                continue
+            raise RuntimeError(f"GDELT não devolveu dados diários em {_fmt(ini)} ({len(novos)} pontos)")
+        dados.update(novos)
+        _gravar(arq, dados)
+        print(f"GDELT {_fmt(ini)[:8]}–{_fmt(fim)[:8]}: ok ({len(dados)} dias)")
     return dados
+
+
+def _janelas_entre(ini, fim):
+    """Trimestres entre ini e fim."""
+    g = time.gmtime(ini)
+    a, m = g.tm_year, g.tm_mon
+    while True:
+        i = calendar.timegm((a, m, 1, 0, 0, 0))
+        if i >= fim:
+            return
+        k = m - 1 + 3
+        a2, m2 = a + k // 12, k % 12 + 1
+        yield i, min(calendar.timegm((a2, m2, 1, 0, 0, 0)), fim)
+        a, m = a2, m2
 
 
 # ---------------- variável e estatística ----------------
