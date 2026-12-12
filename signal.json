@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-12T18:38:27Z",
-  "preco_usd": 47674.72,
+  "atualizado_em": "2026-12-12T18:45:21Z",
+  "preco_usd": 47697.33,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-12T18:15:00Z",
-  "atraso_dados_min": 23,
-  "variacao_24h_pct": 1.88,
+  "ultima_vela_15m": "2026-12-12T18:30:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": 2.03,
   "regime": null,
   "sinais": {
     "curto": {
@@ -255,23 +255,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -1.55184e-05,
-        "oi_btc": 33001.658800000136,
-        "oi_usd": 1574179124.7600064
+        "funding_8h": -1.65108e-05,
+        "oi_btc": 33002.081300000136,
+        "oi_usd": 1573945161.9839964
       },
       "deribit": {
-        "funding_8h": -2.531e-05,
-        "oi_btc": 16425.910577980787,
-        "oi_usd": 783649970.0
+        "funding_8h": -2.194e-05,
+        "oi_btc": 16435.714404063274,
+        "oi_usd": 783651740.0
       },
       "hyperliquid": {
-        "funding_8h": 7.3048e-06,
-        "oi_btc": 45563.40096,
-        "oi_usd": 2173875423.20256
+        "funding_8h": 2.3856e-06,
+        "oi_btc": 45628.05232,
+        "oi_usd": 2175408650.46064
       }
     },
-    "funding_8h_medio": -1.117e-05,
-    "oi_btc_total": 94990.97
+    "funding_8h_medio": -1.202e-05,
+    "oi_btc_total": 95065.85
   },
   "placar": {
     "modelo": "A1",
@@ -373,14 +373,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.3,
+    "duracao_s": 1.6,
     "velas_novas": {
-      "15m": 0,
+      "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.39,
+  "variacao_1h_pct": -0.32,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -397,8 +397,8 @@
       "minima_em": "2026-12-05T23:00:00Z",
       "maxima": 51081.43,
       "maxima_em": "2026-12-09T18:00:00Z",
-      "desde_minima_pct": 12.2,
-      "desde_maxima_pct": -6.7
+      "desde_minima_pct": 12.3,
+      "desde_maxima_pct": -6.6
     }
   },
   "mesa": {
@@ -412,7 +412,7 @@
   "carteira": {
     "btc_pct": 50.1,
     "usdt_pct": 49.9,
-    "carteira_resultado_pct": 0.18,
+    "carteira_resultado_pct": 0.21,
     "operacoes": 1,
     "ultima_operacao": {
       "data": "2026-12-08T21:40:00Z",
@@ -422,10 +422,10 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": 0.37,
+    "posicao_resultado_pct": 0.42,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
-    "falta_para_alvo_pct": 14.58,
+    "falta_para_alvo_pct": 14.52,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
