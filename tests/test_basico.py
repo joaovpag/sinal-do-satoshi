@@ -243,6 +243,17 @@ class TestPainel(Base):
         a = painel.alertas(p2, 3000, "t1")
         self.assertTrue(a[0][0].startswith("Mudou: SINAL DE COMPRA"))
 
+    def test_movimento_com_serie(self):
+        from src import historico, painel
+        t0 = 1_800_000_000
+        velas = [{"ts": historico.iso(t0 + i * 3600), "ts_unix": t0 + i * 3600, "open": 100, "high": 101 + i,
+                  "low": 99 - i, "close": 100 + i, "volume": 1, "fonte": "x"} for i in range(5)]
+        historico.gravar("preco_1h", velas, list(velas[0]), ["ts_unix"], por="ano")
+        m = painel.movimento(104, t0 + 4 * 3600 + 60)
+        self.assertEqual(m["serie_1h"]["fechamentos"], [100, 101, 102, 103, 104])
+        self.assertEqual(m["serie_1h"]["inicio"], velas[0]["ts"])
+        self.assertEqual(m["minima"], 95)
+
 
 class TestDegraus(unittest.TestCase):
     def test_degraus_recompra(self):

@@ -70,7 +70,9 @@ def movimento(preco, agora):
     hi = max(velas, key=lambda v: float(v["high"]))
     return {"minima": float(lo["low"]), "minima_em": lo["ts"], "maxima": float(hi["high"]), "maxima_em": hi["ts"],
             "desde_minima_pct": round((preco / float(lo["low"]) - 1) * 100, 1),
-            "desde_maxima_pct": round((preco / float(hi["high"]) - 1) * 100, 1)}
+            "desde_maxima_pct": round((preco / float(hi["high"]) - 1) * 100, 1),
+            # só para o gráfico do app e do widget: fechamentos de 1h, em ordem
+            "serie_1h": {"inicio": velas[0]["ts"], "fechamentos": [round(float(v["close"])) for v in velas]}}
 
 
 # ---------------- alertas ----------------

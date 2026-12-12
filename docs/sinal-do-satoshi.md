@@ -543,6 +543,12 @@ Em 365 dias, os três sinais de compra subiram em 98% a 100% dos casos (mediana 
 - **Push de teste:** `config/push_teste.json`. Mudar o `id` faz o app mandar um aviso de teste na próxima coleta.
 - **Pausa nos modelos novos:** o placar ao vivo decide se o que já existe funciona.
 
+### Visual novo do app e do widget (12/12/2026)
+Só apresentação: nenhum número, regra ou sinal mudou.
+- **App:** o painel virou uma faixa no topo, na cor do status, com facetas low poly. Logo abaixo, o preço com um gráfico de 7 dias (velas de 1h), o cone da faixa provável de 24h e as linhas da virada (média de 20 dias) e do preço médio. Sinais D1 em três números (quanto subiu em 180 dias, mediana, pior queda no caminho); chances de queda em barras com o traço da chance normal (vermelho só quando a chance passa do normal); posição numa régua até o alvo. Motivos e placares ficam em "abrir para ler". Tema escuro com o laranja do Bitcoin; em telas largas, duas colunas.
+- **Servidor:** `painel.movimento_7d.serie_1h` leva os fechamentos de 1h dos últimos 7 dias, só para desenhar o gráfico.
+- **Widget (Scriptable):** pequeno (status, preço, posição e gráfico), médio (+ chances de queda em barras) e grande (+ frase do painel, faixa provável e sinais acesos). Fundo na cor do status e cores que funcionam no modo claro e no escuro.
+
 
 ## 23. Mesa do Satoshi — notícias e calendário como contexto (pré-registrado em 12/12/2026, antes de rodar)
 
