@@ -619,6 +619,34 @@ Ideia adaptada do artigo "How to Turn Grok Bot Into Your Own Bloomberg Terminal"
 - As datas de 2027 do Fed são provisórias até cada reunião anterior. O calendário vale até 10/12/2027; depois disso a linha avisa que está desatualizado.
 - Planos grátis mudam sem aviso (em 2026: GitHub Models, CryptoPanic e CoinDesk Data acabaram; o Groq cai para 100 chamadas/dia em 14/12/2026). A cadeia de reservas existe por isso.
 
+## 24. Disciplina de pesquisa e teste de robustez do D1 (pré-registrado em 12/12/2026, antes de rodar)
+
+### Origem
+Ideias aproveitadas de um guia de "mesa de pesquisa quant" com agentes do Claude Code (robô de trading em conta simulada, com kill switch). O projeto já fazia o principal (pré-registro, holdout usado uma vez, no máximo 3 variantes). Do guia entram só quatro coisas, que não criam sinal novo:
+
+1. **Registro de hipóteses** (`docs/hipoteses.csv`): toda ideia testada numa linha, com o motivo da morte **em número**. Ideia morta (ou a mesma regra com outro parâmetro) não volta sem um motivo novo escrito aqui antes. Uma ideia nova ganha linha **antes** de rodar.
+2. **Teste de olhar o futuro** (`tests/test_futuro.py`): os indicadores de cada modelo (A1, B1, C2 e D1) calculados no histórico inteiro têm de dar exatamente o mesmo valor que calculados sem os últimos 100 dias.
+3. **Agente cético** (`.claude/agents/cetico.md`): antes de pré-registrar uma ideia, ele procura os 8 erros que fazem backtest mentir e as ideias mortas parecidas no registro. Ele só lê, nunca edita.
+4. **Teste de robustez ("quebrador") dos sinais D1** (`src/robustez.py`, roda uma vez), descrito abaixo.
+
+Ficou de fora: corretora, ordens e kill switch (o app não opera, só avisa), os 7 agentes (custo alto para um projeto com pausa em modelos novos) e o sandbox, que não roda no Windows.
+
+### Por que testar o D1 de novo
+O critério da seção 21 conta **dias**, não episódios. Um episódio longo (ex.: 110 dias em 2014–15) pesa 110 vezes mais que um de 3 dias. O João recebe o push no **primeiro dia** em que o sinal acende, então a pergunta prática é: comprar no dia em que acendeu deu certo em quantos episódios?
+
+### Testes (fixados agora, com os mesmos limites da seção 21: compra ≥ 70% subiu e mediana acima do dia qualquer; venda ≥ 60% caiu e mediana abaixo)
+| | O que faz | Passa se |
+|---|---|---|
+| **R1 — por episódio** | cada episódio vale 1: retorno de 180 dias comprando no dia seguinte ao 1º dia do episódio | os limites da seção 21 valem contando episódios |
+| **R2 — sem o melhor episódio** | tira o episódio mais favorável (maior mediana de 180 dias para compra, menor para venda) e refaz a conta por dias | os limites da seção 21 continuam valendo (a regra dos 4 episódios não é reaplicada aqui) |
+| **R3 — limites ±20%** | zona de valor nos 8% e 12% mais baixos (em vez de 10%); euforia MVRV nos 8% e 12% mais altos; euforia Mayer nos 4% e 6% mais altos (em vez de 5%); virada com média de 16 e 24 dias (em vez de 20) | o sinal passa na seção 21 (com os 4 episódios) em todas as variações |
+
+**Robusto** = passa em R1, R2 e R3. Senão, **frágil**, com o teste que falhou.
+
+### O que acontece com o resultado (decidido antes)
+- Vai para esta seção, para `docs/resultados/robustez_d1.json` e para o registro de hipóteses.
+- **Nada muda no app automaticamente.** Se algum sinal aceso no app sair frágil, o João decide se o app ganha um aviso. Nenhuma variante nova de sinal nasce deste teste: R3 só mede fragilidade, e o limite que der melhor **não** substitui o atual.
+
 ---
 
 *Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026. Mesa do Satoshi pré-registrada em 12/12/2026.*
