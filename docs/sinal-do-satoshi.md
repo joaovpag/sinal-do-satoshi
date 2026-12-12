@@ -575,6 +575,18 @@ Ideia adaptada do artigo "How to Turn Grok Bot Into Your Own Bloomberg Terminal"
 - **Critério ("sinal de vida"):** b > 0 em e = a + b·z, com p < 0,05 unilateral (erro de Newey-West), **e** redução do erro fora da amostra em pelo menos 3 dos 5 anos de 2022 a 2026.
 - **Qualquer resultado não entra no sinal.** Serve só para calibrar a expectativa do teste ao vivo.
 
+### Coleta de notícias — regras (semana 2, decididas em 12/12/2026)
+- **Programa:** `src/noticias.py`, workflow `news.yml`, de hora em hora no minuto 17. Só biblioteca padrão (RSS/Atom lidos com `xml.etree`). Sem chave e sem IA.
+- **Fontes primárias:** CoinDesk, Cointelegraph (tag bitcoin), Decrypt, Fed (comunicados de política monetária), SEC (comunicados à imprensa). **Secundárias:** Bitcoin Magazine e The Block. Não usar CryptoPanic, CoinDesk Data/CryptoCompare nem GitHub Models (encerrados em 2026).
+- **SEC:** exige um contato no cabeçalho do pedido. O contato fica no segredo `SEC_CONTATO` do GitHub (nunca no código, o repositório é público). Sem o segredo, a SEC pode recusar e isso aparece em `mesa/saude_fontes.csv`.
+- **Rede:** 10 s de limite por pedido, 2 tentativas. Falha vai para `mesa/falhas.csv` (mesmo formato do `falhas.csv`; arquivo separado para a Mesa e a coleta de 15 min nunca disputarem o mesmo arquivo).
+- **Mesma notícia:** URL limpa (sem `utm_*`, sem `#`, sem barra final) → `item_id` = sha1. Títulos parecidos (Jaccard ≥ 0,6 entre as palavras) vistos nas últimas 12h e publicados com até 12h de diferença = mesma história (`cluster_id`). Cada linha guarda `n_fontes`: quantos veículos diferentes já deram aquela história quando o app a viu.
+- **Log:** `mesa/raw/AAAA-MM.jsonl` no ramo `dados`, uma linha por notícia nova: `item_id`, `cluster_id`, `n_fontes`, `fonte`, `url`, `titulo`, `resumo` (no máximo 300 caracteres, sem HTML), `published_at_utc`, `fetched_at_utc`, `lag_min`. **Nunca o texto completo** (repositório público). O carimbo oficial para o teste é `fetched_at_utc`, o momento em que o app viu a notícia.
+- **Saúde:** `mesa/saude_fontes.csv` ganha uma linha por fonte a cada rodada (ok, itens, novos, tempo, erro). `mesa/noticias_status.json` guarda a última rodada.
+- **Sem dados ≠ calmo:** se menos de 2 fontes primárias responderem, o status é "sem dados de notícias", nunca "calmo".
+- **Não atrasa o sinal:** o `news.yml` roda em grupo de concorrência próprio (`mesa`), não no grupo `dados`. Se ficasse no mesmo grupo, a coleta de 15 min teria de esperar a Mesa, e o GitHub cancela uma execução que está na fila quando chega outra. Os dois gravam arquivos diferentes, e o `salvar_dados.sh` já tenta de novo quando o ramo anda no meio do caminho.
+- **Pronto quando:** 7 dias seguidos sem buraco maior que 2h no `saude_fontes.csv` (`python -m src.noticias --checar`).
+
 ### Teste ao vivo de 6 meses (congelado quando a classificação começar)
 - **Período:** do início da classificação (semana 3) até 30/06/2027. Prompt, esquema e limites não mudam; mudança vira "v2" e reinicia o relógio.
 - **Alvo:** e = log(volatilidade realizada ÷ prevista pelo C2), em 4h e 24h, com as previsões **gravadas ao vivo** em `previsoes/`.

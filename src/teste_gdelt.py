@@ -106,7 +106,10 @@ def baixar(ate_unix):
     fila = list(_janelas(ate_unix, 12))
     while fila:
         ini, fim = fila.pop(0)
-        if all(t in dados for t in range(ini, fim, 86400)):
+        dias = range(ini, fim, 86400)
+        # A GDELT às vezes não tem alguns dias (ex.: 01-02/12/2017). Janela com ≥ 95% dos dias já baixada
+        # conta como feita; senão a mesma janela era pedida de novo a cada execução e gastava a cota.
+        if sum(t in dados for t in dias) >= 0.95 * len(dias):
             continue
         novos = _pedir(ini, fim)
         time.sleep(PAUSA_S)

@@ -1,0 +1,39 @@
+name: Mesa - notícias
+
+# Coleta de notícias da Mesa do Satoshi (docs/sinal-do-satoshi.md, seção 23). Não entra no sinal.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Grupo próprio: a coleta de 15 min (grupo "dados") nunca espera pela Mesa.
+# Os arquivos são diferentes e o salvar_dados.sh tenta de novo se o ramo andar.
+concurrency:
+  group: mesa
+  cancel-in-progress: false
+
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATA_DIR: dados
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ramo de dados
+        run: bash scripts/preparar_dados.sh
+      - name: Coletar notícias
+        env:
+          SEC_CONTATO: ${{ secrets.SEC_CONTATO }}
+        run: python -m src.noticias
+      - name: Salvar dados
+        if: always()
+        run: bash scripts/salvar_dados.sh "mesa - noticias"
