@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-12T13:30:25Z",
-  "preco_usd": 47855.69,
+  "atualizado_em": "2026-12-12T13:45:22Z",
+  "preco_usd": 47853.17,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-12T13:15:00Z",
+  "ultima_vela_15m": "2026-12-12T13:30:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": 2.48,
+  "variacao_24h_pct": 2.52,
   "regime": null,
   "sinais": {
     "curto": {
@@ -98,7 +98,7 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC +0,8% · alvo +15%",
+      "texto": "BTC +0,7% · alvo +15%",
       "cor": "verde"
     }
   },
@@ -255,23 +255,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 2.9079e-05,
-        "oi_btc": 31688.467300000128,
-        "oi_usd": 1517240645.477276
+        "funding_8h": 2.78311e-05,
+        "oi_btc": 31694.527200000124,
+        "oi_usd": 1516313723.038806
       },
       "deribit": {
-        "funding_8h": -5.392e-05,
-        "oi_btc": 16564.99691475466,
-        "oi_usd": 792747910.0
+        "funding_8h": -5.391e-05,
+        "oi_btc": 16571.60701393139,
+        "oi_usd": 792562460.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 45166.0502,
-        "oi_usd": 2162008490.9736
+        "oi_btc": 45223.28462,
+        "oi_usd": 2163481936.2208
       }
     },
-    "funding_8h_medio": 2.505e-05,
-    "oi_btc_total": 93419.51
+    "funding_8h_medio": 2.464e-05,
+    "oi_btc_total": 93489.42
   },
   "placar": {
     "modelo": "A1",
@@ -373,14 +373,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.3,
+    "duracao_s": 39.7,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.37,
+  "variacao_1h_pct": 0.48,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -422,7 +422,7 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": 0.75,
+    "posicao_resultado_pct": 0.74,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
     "falta_para_alvo_pct": 14.15,
