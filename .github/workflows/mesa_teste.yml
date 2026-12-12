@@ -30,4 +30,4 @@ jobs:
         run: python -m src.teste_gdelt
       - name: Salvar dados
         if: always()
-        run: bash scripts/salvar_dados.sh "mesa: teste gdelt"
+        run: bash scripts/salvar_dados.sh "mesa - teste gdelt"
