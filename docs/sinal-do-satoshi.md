@@ -587,6 +587,7 @@ Ideia adaptada do artigo "How to Turn Grok Bot Into Your Own Bloomberg Terminal"
 - **Tamanho do efeito: pequeno.** Num dia com o dobro da atenção normal sobre bitcoin (z ≈ 0,7), a volatilidade do dia seguinte fica, em média, uns 4% acima do que o C2 previa. O erro cai menos de 1% por ano. É real, mas não muda nenhuma decisão.
 - **Leitura:** o volume de notícias carrega um pouco de informação que o C2 não tem, o que dá alguma esperança ao H2 do teste ao vivo. Continua valendo a regra: **não entra no sinal**.
 - **Como rodou:** a GDELT recusa os servidores do GitHub (HTTP 429). O download de 2020 a 2026 foi feito no computador do João, com o mesmo código (`python -m src.teste_gdelt`); faltam 2 dias na GDELT (01–02/12/2017), e janelas com ≥ 95% dos dias contam como completas.
+- **Workflow removido (14/12/2026):** o `mesa_teste.yml` só falhava no GitHub pelo mesmo HTTP 429. Para rodar de novo, use o computador: `DATA_DIR=dados python -m src.teste_gdelt`.
 
 ### Coleta de notícias — regras (semana 2, decididas em 12/12/2026)
 - **Programa:** `src/noticias.py`, workflow `news.yml`, de hora em hora no minuto 17. Só biblioteca padrão (RSS/Atom lidos com `xml.etree`). Sem chave e sem IA.
