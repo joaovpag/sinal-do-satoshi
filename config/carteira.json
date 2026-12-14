@@ -4,11 +4,18 @@
   "alerta_queda_pct": null,
   "operacoes": [
     {
-      "data": "2026-12-08T21:40:00Z",
+      "data": "2026-12-08T21:48:17Z",
       "tipo": "compra",
-      "fracao": 0.5,
+      "fracao": 0.603,
       "preco": 47500,
-      "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
+      "nota": "Zona de compra 1 (Binance, compra com reais). Preço pelo gráfico do horário (US$ 47.370–47.520). Fração recalculada pelos saldos reais: 60% do capital, não 50%"
+    },
+    {
+      "data": "2026-12-14T22:33:49Z",
+      "tipo": "compra",
+      "fracao": 0.4,
+      "preco": 46050,
+      "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     }
   ],
   "degraus_recompra_pct": [
