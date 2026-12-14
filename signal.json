@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-14T15:15:33Z",
-  "preco_usd": 46842.83,
+  "atualizado_em": "2026-12-14T15:30:32Z",
+  "preco_usd": 47144.03,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-14T15:00:00Z",
+  "ultima_vela_15m": "2026-12-14T15:15:00Z",
   "atraso_dados_min": 16,
-  "variacao_24h_pct": -2.31,
+  "variacao_24h_pct": -1.46,
   "regime": null,
   "sinais": {
     "curto": {
@@ -74,12 +74,12 @@
     }
   },
   "widget": {
-    "titulo": "🟡 ZONA DE COMPRA · virada a +13%",
+    "titulo": "🟡 ZONA DE COMPRA · virada a +12%",
     "acao": "SEGURA",
     "risco": "4h: cair 2% = 9% (normal 12%)",
     "linhas": [
       {
-        "texto": "🟡 ZONA DE COMPRA · virada a +13%",
+        "texto": "🟡 ZONA DE COMPRA · virada a +12%",
         "cor": "amarelo"
       },
       {
@@ -97,7 +97,7 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC -1,4% · alvo +15%",
+      "texto": "BTC -0,8% · alvo +15%",
       "cor": "vermelho"
     }
   },
@@ -286,23 +286,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.83203e-05,
-        "oi_btc": 32557.62400000013,
-        "oi_usd": 1524527022.6120062
+        "funding_8h": 3.1223e-05,
+        "oi_btc": 31982.90460000012,
+        "oi_usd": 1508262608.2886457
       },
       "deribit": {
-        "funding_8h": -9.797e-05,
-        "oi_btc": 16377.239848521893,
-        "oi_usd": 766976440.0
+        "funding_8h": -0.00010116,
+        "oi_btc": 16270.234059191069,
+        "oi_usd": 766509600.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 45666.92512,
-        "oi_usd": 2139495441.872
+        "oi_btc": 44661.30624,
+        "oi_usd": 2105557282.6848
       }
     },
-    "funding_8h_medio": 1.345e-05,
-    "oi_btc_total": 94601.79
+    "funding_8h_medio": 1.002e-05,
+    "oi_btc_total": 92914.44
   },
   "placar": {
     "modelo": "A1",
@@ -404,32 +404,32 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.2,
+    "duracao_s": 1.4,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.06,
+  "variacao_1h_pct": 0.77,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 52.966 (média de 20 dias). Faltam 13,1%. Capitulação acesa: alavancados apostando contra.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 52.966 (média de 20 dias). Faltam 12,4%. Capitulação acesa: alavancados apostando contra.",
     "risco": {
       "texto": "Risco de curto prazo normal: chance de cair 3% em 24h = 28% (normal 27%).",
       "nivel": "normal"
     },
-    "falta_virada_pct": 13.1,
+    "falta_virada_pct": 12.4,
     "media20": 52966.32,
     "movimento_7d": {
       "minima": 45617.02,
       "minima_em": "2026-12-11T15:00:00Z",
       "maxima": 51081.43,
       "maxima_em": "2026-12-09T18:00:00Z",
-      "desde_minima_pct": 2.7,
-      "desde_maxima_pct": -8.3,
+      "desde_minima_pct": 3.3,
+      "desde_maxima_pct": -7.7,
       "serie_1h": {
         "inicio": "2026-12-07T16:00:00Z",
         "fechamentos": [
@@ -613,9 +613,9 @@
     "calendario_ok": true
   },
   "carteira": {
-    "btc_pct": 49.7,
-    "usdt_pct": 50.3,
-    "carteira_resultado_pct": -0.69,
+    "btc_pct": 49.8,
+    "usdt_pct": 50.2,
+    "carteira_resultado_pct": -0.37,
     "operacoes": 1,
     "ultima_operacao": {
       "data": "2026-12-08T21:40:00Z",
@@ -625,10 +625,10 @@
       "nota": "Zona de compra 1 (preço aproximado pelo horário; confirmar com o João)"
     },
     "preco_medio": 47500.0,
-    "posicao_resultado_pct": -1.38,
+    "posicao_resultado_pct": -0.75,
     "alvo_pct": 15,
     "preco_alvo": 54625.0,
-    "falta_para_alvo_pct": 16.61,
+    "falta_para_alvo_pct": 15.87,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
