@@ -1,5 +1,9 @@
 {
  "teste": "2026-12-07-1",
  "status": "ZONA DE COMPRA \u00b7 esperando a virada",
- "iniciado": true
+ "iniciado": true,
+ "queda": {
+  "faixa": 2,
+  "ref": "2026-12-09T18:00:00Z"
+ }
 }
