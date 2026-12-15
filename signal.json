@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-15T00:45:24Z",
-  "preco_usd": 45729.56,
+  "atualizado_em": "2026-12-15T01:00:38Z",
+  "preco_usd": 45679.21,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-15T00:30:00Z",
-  "atraso_dados_min": 15,
-  "variacao_24h_pct": -4.15,
+  "ultima_vela_15m": "2026-12-15T00:45:00Z",
+  "atraso_dados_min": 16,
+  "variacao_24h_pct": -4.23,
   "regime": null,
   "sinais": {
     "curto": {
@@ -14,18 +14,18 @@
       "nivel": 1,
       "motivos": [
         "Preço em tendência de queda",
-        "Funding baixo ou negativo (-0,004%/8h)"
+        "Funding baixo ou negativo (-0,005%/8h)"
       ],
-      "nota": -13.8,
+      "nota": -14.8,
       "inclinacao": "SEGURA",
       "familias": {
-        "tecnico": -63.6,
-        "derivativos": 36.1
+        "tecnico": -66.4,
+        "derivativos": 36.8
       },
       "risco_queda": {
         "queda_pct": 3,
         "janela": "24h",
-        "chance": 0.435,
+        "chance": 0.431,
         "normal": 0.272,
         "fonte": "C2 (probabilidade validada fora da amostra)"
       }
@@ -34,20 +34,19 @@
       "acao": "SEGURA",
       "nivel": 1,
       "motivos": [
-        "Famílias de dados discordam",
         "Preço em tendência de queda",
-        "Funding baixo ou negativo (-0,004%/8h)"
+        "Funding baixo ou negativo (-0,005%/8h)"
       ],
-      "nota": -20.5,
+      "nota": -18.8,
       "inclinacao": "SEGURA",
       "familias": {
-        "tecnico": -58.3,
-        "derivativos": 36.1
+        "tecnico": -55.9,
+        "derivativos": 36.8
       },
       "risco_queda": {
         "queda_pct": 7,
         "janela": "7 dias",
-        "chance": 0.445,
+        "chance": 0.442,
         "normal": 0.322,
         "fonte": "C2 (probabilidade validada fora da amostra)"
       }
@@ -58,13 +57,13 @@
       "motivos": [
         "Famílias de dados discordam",
         "Preço em tendência de queda",
-        "Funding baixo ou negativo (-0,004%/8h)"
+        "Funding baixo ou negativo (-0,005%/8h)"
       ],
-      "nota": -57.2,
+      "nota": -56.0,
       "inclinacao": "SEGURA",
       "familias": {
-        "tecnico": -80.5,
-        "derivativos": 36.1
+        "tecnico": -79.2,
+        "derivativos": 36.8
       },
       "risco_queda": {
         "queda_pct": 15,
@@ -77,18 +76,18 @@
   "widget": {
     "titulo": "🟡 ZONA DE COMPRA · virada a +16%",
     "acao": "VENDE",
-    "risco": "4h: cair 2% = 23% (normal 12%)",
+    "risco": "4h: cair 2% = 22% (normal 12%)",
     "linhas": [
       {
         "texto": "🟡 ZONA DE COMPRA · virada a +16%",
         "cor": "amarelo"
       },
       {
-        "texto": "4h · cair 2%: 23% (12%)",
+        "texto": "4h · cair 2%: 22% (12%)",
         "cor": "vermelho"
       },
       {
-        "texto": "24h · cair 3%: 44% (27%)",
+        "texto": "24h · cair 3%: 43% (27%)",
         "cor": "vermelho"
       },
       {
@@ -98,13 +97,13 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC -3,1% · alvo +15%",
+      "texto": "BTC -3,2% · alvo +15%",
       "cor": "vermelho"
     }
   },
   "previsao": {
-    "base_em": "2026-12-14T23:00:00Z",
-    "preco_base": 45707.6,
+    "base_em": "2026-12-15T00:00:00Z",
+    "preco_base": 45643.91,
     "modelo": "C2",
     "horizontes": {
       "4h": {
@@ -112,90 +111,90 @@
         "quedas": [
           {
             "queda_pct": 1,
-            "chance": 0.492,
+            "chance": 0.482,
             "normal": 0.307,
-            "vezes_o_normal": 1.6
+            "vezes_o_normal": 1.57
           },
           {
             "queda_pct": 2,
-            "chance": 0.229,
+            "chance": 0.224,
             "normal": 0.123,
-            "vezes_o_normal": 1.86
+            "vezes_o_normal": 1.82
           },
           {
             "queda_pct": 3,
-            "chance": 0.114,
+            "chance": 0.11,
             "normal": 0.061,
-            "vezes_o_normal": 1.89
+            "vezes_o_normal": 1.81
           }
         ],
         "faixa_80": [
-          44778,
-          46612
+          44737,
+          46526
         ],
-        "vol_pct": 1.29
+        "vol_pct": 1.26
       },
       "24h": {
         "nome": "nas próximas 24h",
         "quedas": [
           {
             "queda_pct": 2,
-            "chance": 0.587,
+            "chance": 0.583,
             "normal": 0.415,
             "vezes_o_normal": 1.41
           },
           {
             "queda_pct": 3,
-            "chance": 0.435,
+            "chance": 0.431,
             "normal": 0.272,
-            "vezes_o_normal": 1.6
+            "vezes_o_normal": 1.58
           },
           {
             "queda_pct": 5,
-            "chance": 0.237,
+            "chance": 0.233,
             "normal": 0.125,
-            "vezes_o_normal": 1.9
+            "vezes_o_normal": 1.87
           }
         ],
         "faixa_80": [
-          43272,
-          48047
+          43238,
+          47953
         ],
-        "vol_pct": 3.77
+        "vol_pct": 3.73
       },
       "7d": {
         "nome": "nos próximos 7 dias",
         "quedas": [
           {
             "queda_pct": 5,
-            "chance": 0.591,
+            "chance": 0.589,
             "normal": 0.457,
             "vezes_o_normal": 1.29
           },
           {
             "queda_pct": 7,
-            "chance": 0.445,
+            "chance": 0.442,
             "normal": 0.322,
             "vezes_o_normal": 1.38
           },
           {
             "queda_pct": 10,
-            "chance": 0.289,
+            "chance": 0.287,
             "normal": 0.202,
-            "vezes_o_normal": 1.43
+            "vezes_o_normal": 1.42
           },
           {
             "queda_pct": 15,
-            "chance": 0.16,
+            "chance": 0.158,
             "normal": 0.101,
-            "vezes_o_normal": 1.58
+            "vezes_o_normal": 1.56
           }
         ],
         "faixa_80": [
-          40243,
-          52134
+          40214,
+          52026
         ],
-        "vol_pct": 10.01
+        "vol_pct": 9.96
       }
     }
   },
@@ -205,81 +204,81 @@
       {
         "horizonte": "24h",
         "queda_pct": 2,
-        "conferidas": 198,
+        "conferidas": 199,
         "skill": 0.11,
-        "previsto_medio": 0.587,
-        "aconteceu": 0.53
+        "previsto_medio": 0.586,
+        "aconteceu": 0.533
       },
       {
         "horizonte": "24h",
         "queda_pct": 3,
-        "conferidas": 198,
+        "conferidas": 199,
         "skill": 0.008,
-        "previsto_medio": 0.442,
-        "aconteceu": 0.308
+        "previsto_medio": 0.441,
+        "aconteceu": 0.312
       },
       {
         "horizonte": "24h",
         "queda_pct": 5,
-        "conferidas": 198,
-        "skill": -0.214,
-        "previsto_medio": 0.253,
-        "aconteceu": 0.096
+        "conferidas": 199,
+        "skill": -0.207,
+        "previsto_medio": 0.252,
+        "aconteceu": 0.101
       },
       {
         "horizonte": "4h",
         "queda_pct": 1,
-        "conferidas": 218,
-        "skill": 0.131,
-        "previsto_medio": 0.463,
-        "aconteceu": 0.468
+        "conferidas": 219,
+        "skill": 0.13,
+        "previsto_medio": 0.462,
+        "aconteceu": 0.47
       },
       {
         "horizonte": "4h",
         "queda_pct": 2,
-        "conferidas": 218,
-        "skill": 0.146,
-        "previsto_medio": 0.22,
-        "aconteceu": 0.202
+        "conferidas": 219,
+        "skill": 0.142,
+        "previsto_medio": 0.219,
+        "aconteceu": 0.205
       },
       {
         "horizonte": "4h",
         "queda_pct": 3,
-        "conferidas": 218,
-        "skill": 0.056,
+        "conferidas": 219,
+        "skill": 0.05,
         "previsto_medio": 0.116,
-        "aconteceu": 0.078
+        "aconteceu": 0.082
       },
       {
         "horizonte": "7d",
         "queda_pct": 10,
-        "conferidas": 54,
-        "skill": -1.891,
-        "previsto_medio": 0.341,
+        "conferidas": 55,
+        "skill": -1.885,
+        "previsto_medio": 0.34,
         "aconteceu": 0.0
       },
       {
         "horizonte": "7d",
         "queda_pct": 15,
-        "conferidas": 54,
-        "skill": -2.675,
-        "previsto_medio": 0.192,
+        "conferidas": 55,
+        "skill": -2.666,
+        "previsto_medio": 0.191,
         "aconteceu": 0.0
       },
       {
         "horizonte": "7d",
         "queda_pct": 5,
-        "conferidas": 54,
-        "skill": -0.757,
+        "conferidas": 55,
+        "skill": -0.725,
         "previsto_medio": 0.636,
-        "aconteceu": 0.093
+        "aconteceu": 0.109
       },
       {
         "horizonte": "7d",
         "queda_pct": 7,
-        "conferidas": 54,
-        "skill": -1.46,
-        "previsto_medio": 0.503,
+        "conferidas": 55,
+        "skill": -1.456,
+        "previsto_medio": 0.502,
         "aconteceu": 0.0
       }
     ]
@@ -287,23 +286,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 5.1177e-06,
-        "oi_btc": 31124.16340000009,
-        "oi_usd": 1423295542.6166441
+        "funding_8h": 1.3927e-06,
+        "oi_btc": 31110.95190000009,
+        "oi_usd": 1421689613.3550642
       },
       "deribit": {
-        "funding_8h": -6.617e-05,
-        "oi_btc": 16479.688965058886,
-        "oi_usd": 753296800.0
+        "funding_8h": -6.94e-05,
+        "oi_btc": 16520.317381827674,
+        "oi_usd": 754377330.0
       },
       "hyperliquid": {
-        "funding_8h": 9.44744e-05,
-        "oi_btc": 47189.85578,
-        "oi_usd": 2158558383.08876
+        "funding_8h": 8.41544e-05,
+        "oi_btc": 47180.72958,
+        "oi_usd": 2156206522.53558
       }
     },
-    "funding_8h_medio": 1.114e-05,
-    "oi_btc_total": 94793.71
+    "funding_8h_medio": 5.38e-06,
+    "oi_btc_total": 94812.0
   },
   "placar": {
     "modelo": "A1",
@@ -405,36 +404,35 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.4,
+    "duracao_s": 1.5,
     "velas_novas": {
       "15m": 1,
-      "1h": 0,
+      "1h": 1,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.09,
+  "variacao_1h_pct": -0.05,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 52.966 (média de 20 dias). Faltam 15,8%. Capitulação acesa: alavancados apostando contra.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 52.966 (média de 20 dias). Faltam 16,0%. Capitulação acesa: alavancados apostando contra.",
     "risco": {
-      "texto": "Risco de curto prazo alto: chance de cair 3% em 24h = 44% (normal 27%).",
+      "texto": "Risco de curto prazo alto: chance de cair 3% em 24h = 43% (normal 27%).",
       "nivel": "alto"
     },
-    "falta_virada_pct": 15.8,
+    "falta_virada_pct": 16.0,
     "media20": 52966.32,
     "movimento_7d": {
       "minima": 45000.0,
       "minima_em": "2026-12-14T22:00:00Z",
       "maxima": 51081.43,
       "maxima_em": "2026-12-09T18:00:00Z",
-      "desde_minima_pct": 1.6,
-      "desde_maxima_pct": -10.5,
+      "desde_minima_pct": 1.5,
+      "desde_maxima_pct": -10.6,
       "serie_1h": {
-        "inicio": "2026-12-08T01:00:00Z",
+        "inicio": "2026-12-08T02:00:00Z",
         "fechamentos": [
-          46860,
           46861,
           47024,
           47289,
@@ -600,7 +598,8 @@
           46535,
           46377,
           45072,
-          45708
+          45708,
+          45644
         ]
       }
     }
@@ -616,7 +615,7 @@
   "carteira": {
     "btc_pct": 75.6,
     "usdt_pct": 24.4,
-    "carteira_resultado_pct": -2.36,
+    "carteira_resultado_pct": -2.44,
     "operacoes": 2,
     "ultima_operacao": {
       "data": "2026-12-14T22:33:49Z",
@@ -626,10 +625,10 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": -3.1,
+    "posicao_resultado_pct": -3.2,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 18.67,
+    "falta_para_alvo_pct": 18.8,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
