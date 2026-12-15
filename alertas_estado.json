@@ -1,1 +1,10 @@
-{}
+{
+  "queda_24h": {
+    "faixa": 1,
+    "ts": 1797308122
+  },
+  "carteira_recompra": {
+    "faixa": 5,
+    "ts": 1797308122
+  }
+}
