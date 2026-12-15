@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-15T00:15:23Z",
-  "preco_usd": 45675.89,
+  "atualizado_em": "2026-12-15T00:30:26Z",
+  "preco_usd": 45662.45,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-15T00:00:00Z",
+  "ultima_vela_15m": "2026-12-15T00:15:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -4.27,
+  "variacao_24h_pct": -4.83,
   "regime": null,
   "sinais": {
     "curto": {
@@ -287,23 +287,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 8.4756e-06,
-        "oi_btc": 31100.539700000103,
-        "oi_usd": 1421207582.7788446
+        "funding_8h": 1.11064e-05,
+        "oi_btc": 31032.618100000094,
+        "oi_usd": 1418845435.411914
       },
       "deribit": {
-        "funding_8h": -6.557e-05,
-        "oi_btc": 16540.838998144467,
-        "oi_usd": 755044640.0
+        "funding_8h": -6.397e-05,
+        "oi_btc": 16445.671949896787,
+        "oi_usd": 752054000.0
       },
       "hyperliquid": {
-        "funding_8h": 7.29512e-05,
-        "oi_btc": 47336.87748,
-        "oi_usd": 2162679921.42876
+        "funding_8h": 9.56592e-05,
+        "oi_btc": 47236.50172,
+        "oi_usd": 2160408642.66592
       }
     },
-    "funding_8h_medio": 5.29e-06,
-    "oi_btc_total": 94978.26
+    "funding_8h_medio": 1.427e-05,
+    "oi_btc_total": 94714.79
   },
   "placar": {
     "modelo": "A1",
@@ -412,7 +412,7 @@
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.88,
+  "variacao_1h_pct": 0.04,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -616,7 +616,7 @@
   "carteira": {
     "btc_pct": 75.6,
     "usdt_pct": 24.4,
-    "carteira_resultado_pct": -2.44,
+    "carteira_resultado_pct": -2.47,
     "operacoes": 2,
     "ultima_operacao": {
       "data": "2026-12-14T22:33:49Z",
@@ -626,10 +626,10 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": -3.21,
+    "posicao_resultado_pct": -3.24,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 18.81,
+    "falta_para_alvo_pct": 18.85,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
