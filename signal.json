@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-18T16:00:39Z",
-  "preco_usd": 45320.02,
+  "atualizado_em": "2026-12-18T16:15:29Z",
+  "preco_usd": 45124.03,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-18T15:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": -0.35,
+  "ultima_vela_15m": "2026-12-18T16:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": -0.81,
   "regime": null,
   "sinais": {
     "curto": {
@@ -75,12 +75,12 @@
     }
   },
   "widget": {
-    "titulo": "🟡 ZONA DE COMPRA · virada a +10%",
+    "titulo": "🟡 ZONA DE COMPRA · virada a +11%",
     "acao": "SEGURA",
     "risco": "4h: cair 2% = 20% (normal 12%)",
     "linhas": [
       {
-        "texto": "🟡 ZONA DE COMPRA · virada a +10%",
+        "texto": "🟡 ZONA DE COMPRA · virada a +11%",
         "cor": "amarelo"
       },
       {
@@ -98,7 +98,7 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC -4,0% · alvo +15%",
+      "texto": "BTC -4,4% · alvo +15%",
       "cor": "vermelho"
     }
   },
@@ -287,23 +287,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 4.37049e-05,
-        "oi_btc": 31949.96740000012,
-        "oi_usd": 1449330396.1825056
+        "funding_8h": 3.82561e-05,
+        "oi_btc": 32124.32670000014,
+        "oi_usd": 1451094386.2310462
       },
       "deribit": {
         "funding_8h": 3e-08,
-        "oi_btc": 15533.164768919416,
-        "oi_usd": 703901050.0
+        "oi_btc": 15616.180112300875,
+        "oi_usd": 704516470.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 48753.98976,
-        "oi_usd": 2211773499.45216
+        "oi_btc": 48916.46056,
+        "oi_usd": 2208529277.82344
       }
     },
-    "funding_8h_medio": 4.791e-05,
-    "oi_btc_total": 96237.12
+    "funding_8h_medio": 4.61e-05,
+    "oi_btc_total": 96656.97
   },
   "placar": {
     "modelo": "A1",
@@ -393,32 +393,32 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.5,
+    "duracao_s": 1.7,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 1.37,
+  "variacao_1h_pct": 0.64,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 49.892 (média de 20 dias). Faltam 10,1%.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 49.892 (média de 20 dias). Faltam 10,6%.",
     "risco": {
       "texto": "Risco de curto prazo um pouco acima do normal: chance de cair 3% em 24h = 35% (normal 27%).",
       "nivel": "um pouco acima do normal"
     },
-    "falta_virada_pct": 10.1,
+    "falta_virada_pct": 10.6,
     "media20": 49891.98,
     "movimento_7d": {
       "minima": 42450.0,
       "minima_em": "2026-12-16T18:00:00Z",
       "maxima": 48720.72,
       "maxima_em": "2026-12-13T05:00:00Z",
-      "desde_minima_pct": 6.8,
-      "desde_maxima_pct": -7.0,
+      "desde_minima_pct": 6.3,
+      "desde_maxima_pct": -7.4,
       "serie_1h": {
         "inicio": "2026-12-11T17:00:00Z",
         "fechamentos": [
@@ -604,7 +604,7 @@
   "carteira": {
     "btc_pct": 75.4,
     "usdt_pct": 24.6,
-    "carteira_resultado_pct": -3.02,
+    "carteira_resultado_pct": -3.34,
     "operacoes": 2,
     "ultima_operacao": {
       "data": "2026-12-14T22:33:49Z",
@@ -614,10 +614,10 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": -3.96,
+    "posicao_resultado_pct": -4.38,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 19.75,
+    "falta_para_alvo_pct": 20.27,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
