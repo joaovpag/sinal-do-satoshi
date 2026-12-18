@@ -11,3 +11,4 @@ ts,fonte,tipo,erro
 2026-12-15T09:15:31Z,deribit,derivativos,"ErroFonte: HTTP 503: {""jsonrpc"":""2.0"",""error"":{""message"":""system_maintenance"",""code"":11051}}"
 2026-12-15T09:30:29Z,deribit,derivativos,"ErroFonte: HTTP 503: {""jsonrpc"":""2.0"",""error"":{""message"":""system_maintenance"",""code"":11051}}"
 2026-12-15T09:45:24Z,deribit,derivativos,"ErroFonte: HTTP 503: {""jsonrpc"":""2.0"",""error"":{""message"":""system_maintenance"",""code"":11051}}"
+2026-12-18T22:45:29Z,macro,diario,fred DTWEXBGS: HTTP Error 403: Forbidden
