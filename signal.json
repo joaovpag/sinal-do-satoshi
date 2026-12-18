@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-18T21:00:38Z",
-  "preco_usd": 45637.29,
+  "atualizado_em": "2026-12-18T21:15:43Z",
+  "preco_usd": 45509.78,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-18T20:45:00Z",
+  "ultima_vela_15m": "2026-12-18T21:00:00Z",
   "atraso_dados_min": 16,
-  "variacao_24h_pct": -0.92,
+  "variacao_24h_pct": -1.1,
   "regime": null,
   "sinais": {
     "curto": {
@@ -74,12 +74,12 @@
     }
   },
   "widget": {
-    "titulo": "🟡 ZONA DE COMPRA · virada a +9%",
+    "titulo": "🟡 ZONA DE COMPRA · virada a +10%",
     "acao": "SEGURA",
     "risco": "4h: cair 2% = 14% (normal 12%)",
     "linhas": [
       {
-        "texto": "🟡 ZONA DE COMPRA · virada a +9%",
+        "texto": "🟡 ZONA DE COMPRA · virada a +10%",
         "cor": "amarelo"
       },
       {
@@ -97,7 +97,7 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC -3,3% · alvo +15%",
+      "texto": "BTC -3,6% · alvo +15%",
       "cor": "vermelho"
     }
   },
@@ -286,23 +286,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 6.02877e-05,
-        "oi_btc": 31007.69140000011,
-        "oi_usd": 1416301110.848125
+        "funding_8h": 6.22934e-05,
+        "oi_btc": 31080.729600000115,
+        "oi_usd": 1415764530.1555252
       },
       "deribit": {
-        "funding_8h": 9.6e-07,
-        "oi_btc": 15785.863327145928,
-        "oi_usd": 720909280.0
+        "funding_8h": 9.7e-07,
+        "oi_btc": 15847.626702330092,
+        "oi_usd": 721651000.0
       },
       "hyperliquid": {
-        "funding_8h": 0.0001,
-        "oi_btc": 47888.64826,
-        "oi_usd": 2187074566.0342
+        "funding_8h": 4.63968e-05,
+        "oi_btc": 47852.34358,
+        "oi_usd": 2179568974.913124
       }
     },
-    "funding_8h_medio": 5.375e-05,
-    "oi_btc_total": 94682.2
+    "funding_8h_medio": 3.655e-05,
+    "oi_btc_total": 94780.7
   },
   "placar": {
     "modelo": "A1",
@@ -392,32 +392,32 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 2.0,
+    "duracao_s": 1.6,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.22,
+  "variacao_1h_pct": -0.17,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 49.892 (média de 20 dias). Faltam 9,3%.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 49.892 (média de 20 dias). Faltam 9,6%.",
     "risco": {
       "texto": "Risco de curto prazo normal: chance de cair 3% em 24h = 27% (normal 27%).",
       "nivel": "normal"
     },
-    "falta_virada_pct": 9.3,
+    "falta_virada_pct": 9.6,
     "media20": 49891.98,
     "movimento_7d": {
       "minima": 42450.0,
       "minima_em": "2026-12-16T18:00:00Z",
       "maxima": 48720.72,
       "maxima_em": "2026-12-13T05:00:00Z",
-      "desde_minima_pct": 7.5,
-      "desde_maxima_pct": -6.3,
+      "desde_minima_pct": 7.2,
+      "desde_maxima_pct": -6.6,
       "serie_1h": {
         "inicio": "2026-12-11T22:00:00Z",
         "fechamentos": [
@@ -601,9 +601,9 @@
     "calendario_ok": true
   },
   "carteira": {
-    "btc_pct": 75.6,
-    "usdt_pct": 24.4,
-    "carteira_resultado_pct": -2.51,
+    "btc_pct": 75.5,
+    "usdt_pct": 24.5,
+    "carteira_resultado_pct": -2.71,
     "operacoes": 2,
     "ultima_operacao": {
       "data": "2026-12-14T22:33:49Z",
@@ -613,10 +613,10 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": -3.29,
+    "posicao_resultado_pct": -3.56,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 18.91,
+    "falta_para_alvo_pct": 19.25,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
