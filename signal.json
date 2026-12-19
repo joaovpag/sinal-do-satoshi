@@ -1,11 +1,11 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-19T17:45:26Z",
+  "atualizado_em": "2026-12-19T18:00:37Z",
   "preco_usd": 47159.99,
   "preco_fonte": "coinbase",
   "ultima_vela_15m": "2026-12-19T17:30:00Z",
-  "atraso_dados_min": 15,
+  "atraso_dados_min": 31,
   "variacao_24h_pct": 3.23,
   "regime": null,
   "sinais": {
@@ -17,11 +17,11 @@
         "Preço em tendência de alta",
         "Funding baixo ou negativo (0,001%/8h)"
       ],
-      "nota": 34.4,
+      "nota": 34.2,
       "inclinacao": "COMPRA",
       "familias": {
         "tecnico": 45.7,
-        "derivativos": 23.0
+        "derivativos": 22.8
       },
       "risco_queda": {
         "queda_pct": 3,
@@ -39,11 +39,11 @@
         "Preço em tendência de queda",
         "Funding baixo ou negativo (0,001%/8h)"
       ],
-      "nota": -22.7,
+      "nota": -22.8,
       "inclinacao": "SEGURA",
       "familias": {
         "tecnico": -53.2,
-        "derivativos": 23.0
+        "derivativos": 22.8
       },
       "risco_queda": {
         "queda_pct": 7,
@@ -65,7 +65,7 @@
       "inclinacao": "SEGURA",
       "familias": {
         "tecnico": -72.7,
-        "derivativos": 23.0
+        "derivativos": 22.8
       },
       "risco_queda": {
         "queda_pct": 15,
@@ -288,23 +288,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 6.62296e-05,
-        "oi_btc": 32400.37180000012,
-        "oi_usd": 1519204833.1443057
+        "funding_8h": 6.61454e-05,
+        "oi_btc": 32432.484300000127,
+        "oi_usd": 1518018643.903656
       },
       "deribit": {
-        "funding_8h": 1.232e-05,
-        "oi_btc": 15020.045745605383,
-        "oi_usd": 704286190.0
+        "funding_8h": 1.272e-05,
+        "oi_btc": 15054.51635948237,
+        "oi_usd": 704262620.0
       },
       "hyperliquid": {
-        "funding_8h": 0.0001,
-        "oi_btc": 46773.8877,
-        "oi_usd": 2193882428.6808
+        "funding_8h": 6.1776e-06,
+        "oi_btc": 46992.69878,
+        "oi_usd": 2198647397.81986
       }
     },
-    "funding_8h_medio": 5.952e-05,
-    "oi_btc_total": 94194.31
+    "funding_8h_medio": 2.835e-05,
+    "oi_btc_total": 94479.7
   },
   "placar": {
     "modelo": "A1",
@@ -396,9 +396,9 @@
     "macro"
   ],
   "execucao": {
-    "duracao_s": 47.7,
+    "duracao_s": 46.6,
     "velas_novas": {
-      "15m": 2,
+      "15m": 0,
       "1h": 0,
       "1d": 0
     }
@@ -423,9 +423,8 @@
       "desde_minima_pct": 11.1,
       "desde_maxima_pct": -3.2,
       "serie_1h": {
-        "inicio": "2026-12-12T18:00:00Z",
+        "inicio": "2026-12-12T19:00:00Z",
         "fechamentos": [
-          47653,
           47757,
           47809,
           48030,
