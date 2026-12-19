@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-19T03:00:34Z",
-  "preco_usd": 46727.68,
+  "atualizado_em": "2026-12-19T03:15:23Z",
+  "preco_usd": 46723.46,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-19T02:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": 5.06,
+  "ultima_vela_15m": "2026-12-19T03:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": 5.13,
   "regime": null,
   "sinais": {
     "curto": {
@@ -288,23 +288,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 7.05959e-05,
-        "oi_btc": 31132.55490000012,
-        "oi_usd": 1455755153.8685155
+        "funding_8h": 7.27742e-05,
+        "oi_btc": 31214.017900000123,
+        "oi_usd": 1459645512.0487556
       },
       "deribit": {
-        "funding_8h": 1.45e-05,
-        "oi_btc": 15572.431681028576,
-        "oi_usd": 727484210.0
+        "funding_8h": 1.467e-05,
+        "oi_btc": 15660.143745279207,
+        "oi_usd": 732079930.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 46937.72698,
-        "oi_usd": 2194479549.49594
+        "oi_btc": 47003.2192,
+        "oi_usd": 2198058542.6688
       }
     },
-    "funding_8h_medio": 6.17e-05,
-    "oi_btc_total": 93642.71
+    "funding_8h_medio": 6.248e-05,
+    "oi_btc_total": 93877.38
   },
   "placar": {
     "modelo": "A1",
@@ -396,14 +396,14 @@
     "macro"
   ],
   "execucao": {
-    "duracao_s": 49.9,
+    "duracao_s": 46.4,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.53,
+  "variacao_1h_pct": -0.9,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -617,10 +617,10 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": -0.98,
+    "posicao_resultado_pct": -0.99,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 16.14,
+    "falta_para_alvo_pct": 16.15,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
@@ -636,7 +636,7 @@
     {
       "tipo": "alta_24h",
       "titulo": "BTC subiu +5,1% em 24h",
-      "texto": "Agora: US$ 46.728."
+      "texto": "Agora: US$ 46.723."
     }
   ]
 }
