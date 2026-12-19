@@ -90,3 +90,5 @@ ts,fonte,tipo,erro
 2026-12-19T16:30:30Z,macro,diario,fred DTWEXBGS: HTTP Error 403: Forbidden
 2026-12-19T16:45:27Z,coinbase,preco_15m,"coinbase: HTTP 503: {""message"":""Coinbase Exchange is currently under maintenance. For updates please see https://status.exchange.coinbase.com/.""}"
 2026-12-19T16:45:27Z,macro,diario,fred DTWEXBGS: HTTP Error 403: Forbidden
+2026-12-19T17:00:33Z,coinbase,preco_15m,"coinbase: HTTP 503: {""message"":""Coinbase Exchange is currently under maintenance. For updates please see https://status.exchange.coinbase.com/.""}"
+2026-12-19T17:00:33Z,macro,diario,fred DTWEXBGS: HTTP Error 403: Forbidden
