@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-19T20:00:39Z",
-  "preco_usd": 46894.2,
+  "atualizado_em": "2026-12-19T20:15:28Z",
+  "preco_usd": 46893.02,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-19T19:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": 2.53,
+  "ultima_vela_15m": "2026-12-19T20:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": 2.86,
   "regime": null,
   "sinais": {
     "curto": {
@@ -288,23 +288,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 6.46952e-05,
-        "oi_btc": 32329.499700000113,
-        "oi_usd": 1516683518.2760153
+        "funding_8h": 6.41349e-05,
+        "oi_btc": 32335.020800000115,
+        "oi_usd": 1516577145.5616055
       },
       "deribit": {
-        "funding_8h": 1.575e-05,
-        "oi_btc": 15136.119590391785,
-        "oi_usd": 710259990.0
+        "funding_8h": 1.578e-05,
+        "oi_btc": 15127.086594985536,
+        "oi_usd": 708916240.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 47431.5861,
-        "oi_usd": 2225395156.6398
+        "oi_btc": 47455.64284,
+        "oi_usd": 2224483258.125
       }
     },
-    "funding_8h_medio": 6.015e-05,
-    "oi_btc_total": 94897.21
+    "funding_8h_medio": 5.997e-05,
+    "oi_btc_total": 94917.75
   },
   "placar": {
     "modelo": "A1",
@@ -396,14 +396,14 @@
     "macro"
   ],
   "execucao": {
-    "duracao_s": 46.7,
+    "duracao_s": 47.4,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.14,
+  "variacao_1h_pct": -0.02,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
@@ -421,7 +421,7 @@
       "maxima": 48720.72,
       "maxima_em": "2026-12-13T05:00:00Z",
       "desde_minima_pct": 10.5,
-      "desde_maxima_pct": -3.7,
+      "desde_maxima_pct": -3.8,
       "serie_1h": {
         "inicio": "2026-12-12T21:00:00Z",
         "fechamentos": [
