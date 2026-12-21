@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-21T20:00:36Z",
-  "preco_usd": 44764.09,
+  "atualizado_em": "2026-12-21T20:15:27Z",
+  "preco_usd": 44755.35,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-21T19:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": -4.45,
+  "ultima_vela_15m": "2026-12-21T20:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": -4.48,
   "regime": null,
   "sinais": {
     "curto": {
@@ -98,7 +98,7 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC -5,1% · alvo +15%",
+      "texto": "BTC -5,2% · alvo +15%",
       "cor": "vermelho"
     }
   },
@@ -287,23 +287,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 4.6842e-05,
-        "oi_btc": 31928.90580000016,
-        "oi_usd": 1430804512.4907672
+        "funding_8h": 4.65429e-05,
+        "oi_btc": 31903.979800000165,
+        "oi_usd": 1428752736.9854274
       },
       "deribit": {
-        "funding_8h": 1.265e-05,
-        "oi_btc": 15720.029706255507,
-        "oi_usd": 704024360.0
+        "funding_8h": 1.262e-05,
+        "oi_btc": 15733.125629761533,
+        "oi_usd": 704355200.0
       },
       "hyperliquid": {
-        "funding_8h": 1.45768e-05,
-        "oi_btc": 47450.1778,
-        "oi_usd": 2126195017.0402
+        "funding_8h": -1.09984e-05,
+        "oi_btc": 47128.06698,
+        "oi_usd": 2110630479.6993
       }
     },
-    "funding_8h_medio": 2.469e-05,
-    "oi_btc_total": 95099.11
+    "funding_8h_medio": 1.605e-05,
+    "oi_btc_total": 94765.17
   },
   "placar": {
     "modelo": "A1",
@@ -337,7 +337,7 @@
   "contexto": {
     "onchain": {
       "mvrv": 0.93,
-      "fluxo_corretoras_7d_pct": -4.65,
+      "fluxo_corretoras_7d_pct": -10.52,
       "nota": 100.0
     },
     "macro": {
@@ -395,32 +395,32 @@
     "macro"
   ],
   "execucao": {
-    "duracao_s": 45.2,
+    "duracao_s": 47.1,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.03,
+  "variacao_1h_pct": -0.01,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 47.919 (média de 20 dias). Faltam 7,0%.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 47.919 (média de 20 dias). Faltam 7,1%.",
     "risco": {
       "texto": "Risco de curto prazo um pouco acima do normal: chance de cair 3% em 24h = 35% (normal 27%).",
       "nivel": "um pouco acima do normal"
     },
-    "falta_virada_pct": 7.0,
+    "falta_virada_pct": 7.1,
     "media20": 47918.6,
     "movimento_7d": {
       "minima": 42450.0,
       "minima_em": "2026-12-16T18:00:00Z",
       "maxima": 47437.54,
       "maxima_em": "2026-12-19T08:00:00Z",
-      "desde_minima_pct": 5.5,
-      "desde_maxima_pct": -5.6,
+      "desde_minima_pct": 5.4,
+      "desde_maxima_pct": -5.7,
       "serie_1h": {
         "inicio": "2026-12-14T21:00:00Z",
         "fechamentos": [
@@ -606,7 +606,7 @@
   "carteira": {
     "btc_pct": 75.2,
     "usdt_pct": 24.8,
-    "carteira_resultado_pct": -3.92,
+    "carteira_resultado_pct": -3.93,
     "operacoes": 2,
     "ultima_operacao": {
       "data": "2026-12-14T22:33:49Z",
@@ -616,10 +616,10 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": -5.14,
+    "posicao_resultado_pct": -5.16,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 21.23,
+    "falta_para_alvo_pct": 21.26,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
