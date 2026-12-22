@@ -1,5 +1,6 @@
 {
  "teste": "2026-12-07-1",
  "status": "ZONA DE COMPRA \u00b7 esperando a virada",
- "iniciado": true
+ "iniciado": true,
+ "virada_perto": true
 }
