@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-22T02:30:28Z",
-  "preco_usd": 45293.33,
+  "atualizado_em": "2026-12-22T02:45:25Z",
+  "preco_usd": 45503.27,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-22T02:15:00Z",
+  "ultima_vela_15m": "2026-12-22T02:30:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -1.58,
+  "variacao_24h_pct": -0.72,
   "regime": null,
   "sinais": {
     "curto": {
@@ -75,12 +75,12 @@
     }
   },
   "widget": {
-    "titulo": "🟡 ZONA DE COMPRA · virada a +6%",
+    "titulo": "🟡 ZONA DE COMPRA · virada a +5%",
     "acao": "SEGURA",
     "risco": "4h: cair 2% = 8% (normal 12%)",
     "linhas": [
       {
-        "texto": "🟡 ZONA DE COMPRA · virada a +6%",
+        "texto": "🟡 ZONA DE COMPRA · virada a +5%",
         "cor": "amarelo"
       },
       {
@@ -98,7 +98,7 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC -4,0% · alvo +15%",
+      "texto": "BTC -3,6% · alvo +15%",
       "cor": "vermelho"
     }
   },
@@ -287,23 +287,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 2.29408e-05,
-        "oi_btc": 31647.694100000128,
-        "oi_usd": 1436131216.2556758
+        "funding_8h": 2.51823e-05,
+        "oi_btc": 31508.38560000014,
+        "oi_usd": 1435115589.7617664
       },
       "deribit": {
-        "funding_8h": 1.66e-05,
-        "oi_btc": 15328.437140299273,
-        "oi_usd": 695147690.0
+        "funding_8h": 2.003e-05,
+        "oi_btc": 15278.434963253929,
+        "oi_usd": 695149540.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 46101.02664,
-        "oi_usd": 2091419174.5502398
+        "oi_btc": 45937.6911,
+        "oi_usd": 2091956515.0029
       }
     },
-    "funding_8h_medio": 4.651e-05,
-    "oi_btc_total": 93077.16
+    "funding_8h_medio": 4.84e-05,
+    "oi_btc_total": 92724.51
   },
   "placar": {
     "modelo": "A1",
@@ -341,11 +341,11 @@
       "nota": 100.0
     },
     "macro": {
-      "dolar_28d_pct": 1.26,
-      "juros_10a_28d_pp": 0.07,
+      "dolar_28d_pct": 1.85,
+      "juros_10a_28d_pp": 0.06,
       "nasdaq_28d_pct": 10.04,
       "vix": 17.4,
-      "nota": 7.7
+      "nota": 1.3
     },
     "sentimento": {
       "fear_greed": 12.0,
@@ -393,32 +393,32 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.9,
+    "duracao_s": 1.8,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 1.0,
+  "variacao_1h_pct": 1.57,
   "painel": {
     "status": "ZONA DE COMPRA · esperando a virada",
     "cor": "amarelo",
     "tipo": "zona",
-    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 47.919 (média de 20 dias). Faltam 5,8%.",
+    "frase": "O preço está na zona de valor, mas a virada só acende quando ele fechar o dia acima de US$ 47.919 (média de 20 dias). Faltam 5,3%.",
     "risco": {
       "texto": "Risco de curto prazo normal: chance de cair 3% em 24h = 30% (normal 27%).",
       "nivel": "normal"
     },
-    "falta_virada_pct": 5.8,
+    "falta_virada_pct": 5.3,
     "media20": 47918.6,
     "movimento_7d": {
       "minima": 42450.0,
       "minima_em": "2026-12-16T18:00:00Z",
       "maxima": 47437.54,
       "maxima_em": "2026-12-19T08:00:00Z",
-      "desde_minima_pct": 6.7,
-      "desde_maxima_pct": -4.5,
+      "desde_minima_pct": 7.2,
+      "desde_maxima_pct": -4.1,
       "serie_1h": {
         "inicio": "2026-12-15T03:00:00Z",
         "fechamentos": [
@@ -602,9 +602,9 @@
     "calendario_ok": true
   },
   "carteira": {
-    "btc_pct": 75.4,
-    "usdt_pct": 24.6,
-    "carteira_resultado_pct": -3.06,
+    "btc_pct": 75.5,
+    "usdt_pct": 24.5,
+    "carteira_resultado_pct": -2.72,
     "operacoes": 2,
     "ultima_operacao": {
       "data": "2026-12-14T22:33:49Z",
@@ -614,10 +614,10 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": -4.02,
+    "posicao_resultado_pct": -3.57,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 19.82,
+    "falta_para_alvo_pct": 19.26,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
