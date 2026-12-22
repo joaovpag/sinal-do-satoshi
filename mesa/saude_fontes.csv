@@ -223,3 +223,10 @@ ts,fonte,primaria,ok,itens,novos,ms,erro
 2026-12-22T18:00:39Z,sec,1,1,25,0,155,
 2026-12-22T18:00:39Z,bitcoinmagazine,0,1,10,5,203,
 2026-12-22T18:00:39Z,theblock,0,1,19,2,118,
+2026-12-22T23:16:26Z,coindesk,1,1,15,1,547,
+2026-12-22T23:16:26Z,cointelegraph,1,1,30,1,107,
+2026-12-22T23:16:26Z,decrypt,1,0,0,0,22117,TimeoutError: The read operation timed out
+2026-12-22T23:16:26Z,fed,1,1,15,0,82,
+2026-12-22T23:16:26Z,sec,1,1,25,0,401,
+2026-12-22T23:16:26Z,bitcoinmagazine,0,1,10,7,234,
+2026-12-22T23:16:26Z,theblock,0,1,19,1,99,
