@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-24T14:00:35Z",
-  "preco_usd": 48529.64,
+  "atualizado_em": "2026-12-24T14:15:36Z",
+  "preco_usd": 48527.15,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-24T13:45:00Z",
+  "ultima_vela_15m": "2026-12-24T14:00:00Z",
   "atraso_dados_min": 16,
-  "variacao_24h_pct": 3.63,
+  "variacao_24h_pct": 3.59,
   "regime": null,
   "sinais": {
     "curto": {
@@ -288,22 +288,22 @@
     "por_fonte": {
       "okx": {
         "funding_8h": 0.0001,
-        "oi_btc": 34149.256300000176,
-        "oi_usd": 1657676614.2402384
+        "oi_btc": 34138.32120000017,
+        "oi_usd": 1659433069.0429285
       },
       "deribit": {
-        "funding_8h": 9.7e-07,
-        "oi_btc": 14606.039115754184,
-        "oi_usd": 708902940.0
+        "funding_8h": 1.16e-06,
+        "oi_btc": 14624.27217354725,
+        "oi_usd": 710591630.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 49460.665,
-        "oi_usd": 2401760431.735
+        "oi_btc": 49297.76396,
+        "oi_usd": 2396265710.56768
       }
     },
-    "funding_8h_medio": 6.699e-05,
-    "oi_btc_total": 98215.96
+    "funding_8h_medio": 6.705e-05,
+    "oi_btc_total": 98060.36
   },
   "placar": {
     "modelo": "A1",
@@ -405,14 +405,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.5,
+    "duracao_s": 1.2,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.16,
+  "variacao_1h_pct": 0.08,
   "painel": {
     "status": "SINAL DE COMPRA ACESO",
     "cor": "verde",
@@ -626,7 +626,7 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": 2.84,
+    "posicao_resultado_pct": 2.83,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
     "falta_para_alvo_pct": 11.83,
