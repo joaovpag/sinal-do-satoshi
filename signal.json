@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-25T05:30:38Z",
-  "preco_usd": 49686.57,
+  "atualizado_em": "2026-12-25T05:45:43Z",
+  "preco_usd": 49690.29,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-25T05:15:00Z",
+  "ultima_vela_15m": "2026-12-25T05:30:00Z",
   "atraso_dados_min": 16,
-  "variacao_24h_pct": 4.85,
+  "variacao_24h_pct": 4.63,
   "regime": null,
   "sinais": {
     "curto": {
@@ -287,23 +287,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 5.4821e-06,
-        "oi_btc": 33771.67740000016,
-        "oi_usd": 1679006222.289368
+        "funding_8h": 3.5695e-06,
+        "oi_btc": 33979.01770000016,
+        "oi_usd": 1689922659.997118
       },
       "deribit": {
-        "funding_8h": 4.41e-06,
-        "oi_btc": 14127.401639622803,
-        "oi_usd": 702586340.0
+        "funding_8h": 6.33e-06,
+        "oi_btc": 14121.008260770877,
+        "oi_usd": 702377680.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 47994.85868,
-        "oi_usd": 2386721928.8401155
+        "oi_btc": 48038.46784,
+        "oi_usd": 2389625544.2329597
       }
     },
     "funding_8h_medio": 3.663e-05,
-    "oi_btc_total": 95893.94
+    "oi_btc_total": 96138.49
   },
   "placar": {
     "modelo": "A1",
@@ -405,14 +405,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.4,
+    "duracao_s": 1.5,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.89,
+  "variacao_1h_pct": 0.78,
   "painel": {
     "status": "SINAL DE COMPRA ACESO",
     "cor": "verde",
@@ -616,7 +616,7 @@
   "carteira": {
     "btc_pct": 77.1,
     "usdt_pct": 22.9,
-    "carteira_resultado_pct": 4.03,
+    "carteira_resultado_pct": 4.04,
     "operacoes": 2,
     "ultima_operacao": {
       "data": "2026-12-14T22:33:49Z",
@@ -626,10 +626,10 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": 5.29,
+    "posicao_resultado_pct": 5.3,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 9.22,
+    "falta_para_alvo_pct": 9.21,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
