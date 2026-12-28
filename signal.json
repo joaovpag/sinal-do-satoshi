@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-28T02:15:24Z",
-  "preco_usd": 48665.64,
+  "atualizado_em": "2026-12-28T02:30:29Z",
+  "preco_usd": 48663.71,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-28T02:00:00Z",
+  "ultima_vela_15m": "2026-12-28T02:15:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -1.07,
+  "variacao_24h_pct": -1.04,
   "regime": null,
   "sinais": {
     "curto": {
@@ -277,23 +277,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 4.05567e-05,
-        "oi_btc": 34148.67040000014,
-        "oi_usd": 1662907068.665447
+        "funding_8h": 4.79283e-05,
+        "oi_btc": 34166.97510000015,
+        "oi_usd": 1664369024.651287
       },
       "deribit": {
-        "funding_8h": 8.535e-05,
-        "oi_btc": 13546.561116838286,
-        "oi_usd": 659528010.0
+        "funding_8h": 8.597e-05,
+        "oi_btc": 13562.313701986008,
+        "oi_usd": 660514650.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 51727.0462,
-        "oi_usd": 2518879550.93672
+        "oi_btc": 51279.0137,
+        "oi_usd": 2497698199.2996
       }
     },
-    "funding_8h_medio": 7.53e-05,
-    "oi_btc_total": 99422.28
+    "funding_8h_medio": 7.797e-05,
+    "oi_btc_total": 99008.3
   },
   "placar": {
     "modelo": "A1",
@@ -402,7 +402,7 @@
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.96,
+  "variacao_1h_pct": -0.67,
   "painel": {
     "status": "SINAL DE COMPRA ACESO",
     "cor": "verde",
@@ -603,7 +603,7 @@
       "tipo": "payroll",
       "nome": "Payroll (empregos dos EUA)",
       "utc": "2027-01-08T13:30Z",
-      "em_min": 16514
+      "em_min": 16499
     },
     "linha": "📅 Payroll (empregos dos EUA): sex 08/01 às 10:30 (Brasília). Costuma aumentar a volatilidade na hora do anúncio.",
     "linha_widget": null,
@@ -622,10 +622,10 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": 3.13,
+    "posicao_resultado_pct": 3.12,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 11.51,
+    "falta_para_alvo_pct": 11.52,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
