@@ -1,9 +1,11 @@
 {
- "ts": "2026-12-28T09:56:40Z",
+ "ts": "2026-12-28T20:53:45Z",
  "status": "ok",
  "texto": null,
- "primarias_ok": 5,
+ "primarias_ok": 4,
  "primarias_total": 5,
- "fontes_fora_do_ar": [],
- "novos": 13
+ "fontes_fora_do_ar": [
+  "decrypt"
+ ],
+ "novos": 14
 }

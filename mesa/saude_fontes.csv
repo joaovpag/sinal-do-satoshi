@@ -377,3 +377,10 @@ ts,fonte,primaria,ok,itens,novos,ms,erro
 2026-12-28T09:56:40Z,sec,1,1,25,0,60,
 2026-12-28T09:56:40Z,bitcoinmagazine,0,1,10,1,253,
 2026-12-28T09:56:40Z,theblock,0,1,19,4,43,
+2026-12-28T20:53:45Z,coindesk,1,1,15,2,114,
+2026-12-28T20:53:45Z,cointelegraph,1,1,30,3,68,
+2026-12-28T20:53:45Z,decrypt,1,0,0,0,22072,TimeoutError: The read operation timed out
+2026-12-28T20:53:45Z,fed,1,1,15,0,78,
+2026-12-28T20:53:45Z,sec,1,1,25,0,96,
+2026-12-28T20:53:45Z,bitcoinmagazine,0,1,10,7,107,
+2026-12-28T20:53:45Z,theblock,0,1,19,2,65,
