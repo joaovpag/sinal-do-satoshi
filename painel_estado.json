@@ -2,9 +2,5 @@
  "teste": "2026-12-07-1",
  "status": "SINAL DE COMPRA ACESO",
  "iniciado": true,
- "virada_perto": true,
- "subida": {
-  "faixa": 2,
-  "ref": "2026-12-21T20:00:00Z"
- }
+ "virada_perto": true
 }
