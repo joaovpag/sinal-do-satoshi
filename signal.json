@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-29T04:37:56Z",
-  "preco_usd": 49161.41,
+  "atualizado_em": "2026-12-29T04:45:27Z",
+  "preco_usd": 49160.7,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-29T04:15:00Z",
-  "atraso_dados_min": 23,
-  "variacao_24h_pct": 1.88,
+  "ultima_vela_15m": "2026-12-29T04:30:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": 1.75,
   "regime": null,
   "sinais": {
     "curto": {
@@ -277,23 +277,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.98403e-05,
-        "oi_btc": 33534.022700000125,
-        "oi_usd": 1647774687.018986
+        "funding_8h": 3.94265e-05,
+        "oi_btc": 33558.49590000012,
+        "oi_usd": 1651161894.5197558
       },
       "deribit": {
-        "funding_8h": 2.168e-05,
-        "oi_btc": 12796.561631415389,
-        "oi_usd": 628624180.0
+        "funding_8h": 2.194e-05,
+        "oi_btc": 12779.452237211397,
+        "oi_usd": 628587390.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 51873.0426,
-        "oi_usd": 2549093186.4066
+        "oi_btc": 51841.56248,
+        "oi_usd": 2551330655.89072
       }
     },
-    "funding_8h_medio": 5.384e-05,
-    "oi_btc_total": 98203.63
+    "funding_8h_medio": 5.379e-05,
+    "oi_btc_total": 98179.51
   },
   "placar": {
     "modelo": "A1",
@@ -395,14 +395,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.4,
+    "duracao_s": 1.6,
     "velas_novas": {
-      "15m": 0,
+      "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.48,
+  "variacao_1h_pct": 0.13,
   "painel": {
     "status": "SINAL DE COMPRA ACESO",
     "cor": "verde",
@@ -603,7 +603,7 @@
       "tipo": "payroll",
       "nome": "Payroll (empregos dos EUA)",
       "utc": "2027-01-08T13:30Z",
-      "em_min": 14932
+      "em_min": 14924
     },
     "linha": "📅 Payroll (empregos dos EUA): sex 08/01 às 10:30 (Brasília). Costuma aumentar a volatilidade na hora do anúncio.",
     "linha_widget": null,
