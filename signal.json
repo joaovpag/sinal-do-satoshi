@@ -1,11 +1,11 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-29T13:00:33Z",
+  "atualizado_em": "2026-12-29T13:03:35Z",
   "preco_usd": 48319.21,
   "preco_fonte": "coinbase",
   "ultima_vela_15m": "2026-12-29T12:45:00Z",
-  "atraso_dados_min": 16,
+  "atraso_dados_min": 19,
   "variacao_24h_pct": 0.09,
   "regime": null,
   "sinais": {
@@ -277,23 +277,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 2.87668e-05,
-        "oi_btc": 34313.80660000013,
-        "oi_usd": 1657868134.4983463
+        "funding_8h": 2.83945e-05,
+        "oi_btc": 34324.295300000136,
+        "oi_usd": 1656030545.6209865
       },
       "deribit": {
-        "funding_8h": 7.45e-06,
-        "oi_btc": 12880.704453914053,
-        "oi_usd": 622132100.0
+        "funding_8h": 7.41e-06,
+        "oi_btc": 12892.511416528576,
+        "oi_usd": 621868870.0
       },
       "hyperliquid": {
-        "funding_8h": 9.1104e-05,
-        "oi_btc": 53640.83926,
-        "oi_usd": 2591871712.20394
+        "funding_8h": 0.0001,
+        "oi_btc": 53722.22942,
+        "oi_usd": 2592258736.20326
       }
     },
-    "funding_8h_medio": 4.244e-05,
-    "oi_btc_total": 100835.35
+    "funding_8h_medio": 4.527e-05,
+    "oi_btc_total": 100939.04
   },
   "placar": {
     "modelo": "A1",
@@ -395,10 +395,10 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 2.0,
+    "duracao_s": 1.0,
     "velas_novas": {
-      "15m": 1,
-      "1h": 1,
+      "15m": 0,
+      "1h": 0,
       "1d": 0
     }
   },
@@ -603,7 +603,7 @@
       "tipo": "payroll",
       "nome": "Payroll (empregos dos EUA)",
       "utc": "2027-01-08T13:30Z",
-      "em_min": 14429
+      "em_min": 14426
     },
     "linha": "📅 Payroll (empregos dos EUA): sex 08/01 às 10:30 (Brasília). Costuma aumentar a volatilidade na hora do anúncio.",
     "linha_widget": null,
