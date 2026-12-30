@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2026-12-30T17:00:34Z",
-  "preco_usd": 48633.52,
+  "atualizado_em": "2026-12-30T17:15:41Z",
+  "preco_usd": 48633.81,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2026-12-30T16:45:00Z",
+  "ultima_vela_15m": "2026-12-30T17:00:00Z",
   "atraso_dados_min": 16,
-  "variacao_24h_pct": 0.98,
+  "variacao_24h_pct": 1.15,
   "regime": null,
   "sinais": {
     "curto": {
@@ -277,23 +277,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.46272e-05,
-        "oi_btc": 33224.64950000013,
-        "oi_usd": 1614717965.7000062
+        "funding_8h": 3.62301e-05,
+        "oi_btc": 33266.761500000124,
+        "oi_usd": 1619532403.4568062
       },
       "deribit": {
-        "funding_8h": 6.144e-05,
-        "oi_btc": 12508.624193678177,
-        "oi_usd": 607787420.0
+        "funding_8h": 5.868e-05,
+        "oi_btc": 12500.671819196863,
+        "oi_usd": 608827470.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 53031.27656,
-        "oi_usd": 2578009447.41128
+        "oi_btc": 53043.69372,
+        "oi_usd": 2584172061.912216
       }
     },
-    "funding_8h_medio": 6.536e-05,
-    "oi_btc_total": 98764.55
+    "funding_8h_medio": 6.497e-05,
+    "oi_btc_total": 98811.13
   },
   "placar": {
     "modelo": "A1",
@@ -395,14 +395,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.6,
+    "duracao_s": 1.5,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
+      "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.41,
+  "variacao_1h_pct": -0.12,
   "painel": {
     "status": "SINAL DE COMPRA ACESO",
     "cor": "verde",
@@ -603,7 +603,7 @@
       "tipo": "payroll",
       "nome": "Payroll (empregos dos EUA)",
       "utc": "2027-01-08T13:30Z",
-      "em_min": 12749
+      "em_min": 12734
     },
     "linha": "📅 Payroll (empregos dos EUA): sex 08/01 às 10:30 (Brasília). Costuma aumentar a volatilidade na hora do anúncio.",
     "linha_widget": null,
