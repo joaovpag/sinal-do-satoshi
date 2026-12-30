@@ -187,6 +187,7 @@
     <p class="frase" id="painel-frase"></p>
     <div class="chips" id="chips"></div>
     <p class="mesa" id="painel-mesa" hidden></p>
+    <p class="mesa" id="painel-liq" hidden></p>
   </div>
 </header>
 
@@ -405,6 +406,9 @@ function veredito(d) {
   const ms = d.mesa;
   $("painel-mesa").hidden = !(ms && ms.linha);
   if (ms && ms.linha) $("painel-mesa").textContent = ms.linha + " · contexto, não entra no sinal";
+  const lq = ms && ms.liquidacoes;
+  $("painel-liq").hidden = !(lq && lq.linha);
+  if (lq && lq.linha) $("painel-liq").textContent = lq.linha + " · contexto, não entra no sinal";
 }
 
 function preco(d) {

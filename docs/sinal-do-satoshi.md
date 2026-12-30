@@ -667,6 +667,32 @@ Antes de rodar, conferido que a regra com os limites originais dá exatamente o 
 
 **Decisão:** nada mudou no app. Fica com o João decidir se o C1 e o C3 ganham o aviso "frágil: comprando no 1º dia, deu certo em 4 de 7 (C1) / 2 de 3 (C3)" ou saem da lista de sinais acesos.
 
+## 25. Mesa — liquidações e fluxo de compra e venda como contexto (decidido em 30/12/2026, antes de programar)
+
+### Origem
+Vídeo do @radaropensource sobre o **11Charts**, um terminal grátis de fluxo de ordens. O programa em si **não será usado**: só roda em Windows/Mac, não achamos no site uma forma de o robô puxar os dados, o GitHub não detecta código no repositório (parece só distribuir o app pronto) e o app não é assinado e se atualiza sozinho. Aproveitamos só a ideia, com os dados públicos da OKX, que já é fonte nossa.
+
+### Dados (conferidos na API em 30/12/2026)
+| Dado | Histórico grátis | Pasta no ramo `dados` |
+|---|---|---|
+| Liquidações do BTC-USDT-SWAP | só ~24h: o que não for gravado se perde | `liquidacoes/` (soma por janela de 15 min) |
+| Volume agressor de compra e de venda, por hora | ~60 dias (1.440 horas) | `fluxo_1h/` |
+| Volume agressor de compra e de venda, por dia (UTC) | Desde 03/02/2024 (1.061 dias em 30/12/2026). Antes disso a API devolve zero, que tratamos como falta de dado | `fluxo_1d/` |
+
+### Regras
+- **Nada disto entra no sinal, no nível ou no risco.** Só contexto, com o aviso na tela.
+- Valores em BTC. "Comprados" = posições compradas (long) liquidadas; "vendidos" = posições vendidas (short) liquidadas.
+- **Zero ≠ sem dado:** uma janela só é gravada (mesmo com zero) quando a API foi lida até o começo dela. Janela não lida fica em falta e é tentada de novo nas coletas seguintes, enquanto a OKX ainda tiver o dado (o app busca até 23h para trás).
+- A tela só mostra o total de 24h com as 96 janelas completas. Faltando alguma, diz que está incompleto; nunca mostra soma parcial como se fosse o total.
+- É **só a OKX**, não o mercado inteiro, e a tela diz isso.
+- Falha vai para `falhas.csv` e `fontes_fora_do_ar` e não derruba a coleta. A leitura tem limite de tempo para não atrasar o sinal num dia de queda forte.
+
+### Na tela
+Uma linha na página, abaixo do calendário. Sem push e sem mudança no widget.
+
+### Próximo passo (não feito)
+Nenhuma hipótese foi testada. Qualquer teste (por exemplo, "liquidações altas aumentam a chance de queda") passa antes pelo agente cético, ganha a próxima linha do `hipoteses.csv` e é pré-registrado aqui. Expectativa honesta: ganho pequeno ou nulo.
+
 ---
 
-*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026. Mesa do Satoshi pré-registrada em 12/12/2026. Seção 24 (registro de hipóteses e robustez do D1) em 12/12/2026.*
+*Versão base v0.1 fechada em 25/10/2026. Backtest A1 e etapa 2 (A2) em 05/12/2026. B1 pré-registrado e testado em 05/12/2026. Modo Acumulação pré-registrado e testado em 05/12/2026. Mesa do Satoshi pré-registrada em 12/12/2026. Seção 24 (registro de hipóteses e robustez do D1) em 12/12/2026. Seção 25 (liquidações e fluxo como contexto) em 30/12/2026.*

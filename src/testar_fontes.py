@@ -8,7 +8,7 @@ import os
 import time
 
 from src import historico
-from src.coletores import derivativos, preco
+from src.coletores import derivativos, fluxo, preco
 from src.rede import pedir_json
 
 
@@ -33,6 +33,8 @@ def testes(agora):
         ("bybit funding + open interest", lambda: derivativos.bybit(slot)),
         ("deribit funding + open interest", lambda: derivativos.deribit(slot)),
         ("hyperliquid funding + open interest", lambda: derivativos.hyperliquid(slot)),
+        ("okx liquidações (última hora)", lambda: {"registros": len(fluxo.ler_liquidacoes(slot - 3600, slot)[0])}),
+        ("okx volume agressor 1h", lambda: _hist(fluxo.ler_agressor("1H", agora - 6 * 3600, agora))),
         ("okx histórico de funding", lambda: _hist(derivativos.hist_okx(max_paginas=40))),
         ("bybit histórico de funding", lambda: _hist(derivativos.hist_bybit(max_paginas=3))),
         ("deribit histórico de funding (jan/2019)",

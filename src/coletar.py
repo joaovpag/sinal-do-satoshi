@@ -5,7 +5,7 @@ Uso: DATA_DIR=dados python -m src.coletar
 import time
 
 from src import alertas, backtest, carteira, historico, sinal
-from src.coletores import derivativos, diarios, preco
+from src.coletores import derivativos, diarios, fluxo, preco
 
 
 def main():
@@ -26,6 +26,10 @@ def main():
     erros_diarios = diarios.atualizar(agora)
     print(f"diários: erros {erros_diarios}")
     erros = {**erros, **erros_diarios}
+
+    erros_fluxo = fluxo.coletar(agora)  # seção 25: só contexto, nunca entra no sinal
+    print(f"fluxo: erros {erros_fluxo}")
+    erros = {**erros, **erros_fluxo}
 
     if backtest.desatualizada():
         try:
@@ -60,6 +64,10 @@ def main():
     except Exception as e:
         historico.registrar_falha("mesa", "calendario", e, agora)
         dados["mesa"] = None
+    try:
+        dados["mesa"] = {**(dados["mesa"] or {}), "liquidacoes": fluxo.resumo(agora)}
+    except Exception as e:
+        historico.registrar_falha("mesa", "liquidacoes", e, agora)
     try:
         dados["carteira"] = carteira.estado(carteira.ler(), dados.get("preco_usd"))
         if dados["carteira"] and dados["carteira"].get("preco_medio"):

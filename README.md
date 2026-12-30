@@ -10,7 +10,7 @@ Uso pessoal, não comercial. Diz **COMPRA, SEGURA ou VENDE** Bitcoin em três ho
 O GitHub Actions roda a cada 15 minutos (`.github/workflows/coleta.yml`):
 
 1. Coleta velas de preço (Coinbase, reserva Kraken) em 15m, 1h e 1d.
-2. Coleta funding rate e open interest de OKX, Deribit e Hyperliquid.
+2. Coleta funding rate e open interest de OKX, Deribit e Hyperliquid, e liquidações e volume agressor da OKX (só contexto, seção 25).
 3. Grava tudo em CSV no ramo [`dados`](../../tree/dados) e publica o `signal.json`.
 4. Manda alertas de movimento forte para o iPhone (ntfy). São fatos, não sinal.
 
