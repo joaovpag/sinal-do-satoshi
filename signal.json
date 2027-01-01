@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2027-01-01T08:15:19Z",
-  "preco_usd": 49346.22,
+  "atualizado_em": "2027-01-01T08:30:24Z",
+  "preco_usd": 49347.33,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2027-01-01T08:00:00Z",
+  "ultima_vela_15m": "2027-01-01T08:15:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -3.28,
+  "variacao_24h_pct": -3.42,
   "regime": null,
   "sinais": {
     "curto": {
@@ -277,23 +277,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 3.00847e-05,
-        "oi_btc": 34779.55530000013,
-        "oi_usd": 1717414440.7140062
+        "funding_8h": 2.70462e-05,
+        "oi_btc": 34724.94650000014,
+        "oi_usd": 1715245677.3568068
       },
       "deribit": {
         "funding_8h": -1.38e-06,
-        "oi_btc": 11502.546866167975,
-        "oi_usd": 567547510.0
+        "oi_btc": 11519.346372866577,
+        "oi_usd": 568590790.0
       },
       "hyperliquid": {
-        "funding_8h": 8.47808e-05,
-        "oi_btc": 55690.1312,
-        "oi_usd": 2750201439.1808
+        "funding_8h": 0.0001,
+        "oi_btc": 55739.41778,
+        "oi_usd": 2753582977.74978
       }
     },
-    "funding_8h_medio": 3.783e-05,
-    "oi_btc_total": 101972.23
+    "funding_8h_medio": 4.189e-05,
+    "oi_btc_total": 101983.71
   },
   "placar": {
     "modelo": "A1",
@@ -395,14 +395,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.4,
+    "duracao_s": 1.2,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": 0.03,
+  "variacao_1h_pct": 0.19,
   "painel": {
     "status": "SINAL DE COMPRA ACESO",
     "cor": "verde",
@@ -603,7 +603,7 @@
       "tipo": "payroll",
       "nome": "Payroll (empregos dos EUA)",
       "utc": "2027-01-08T13:30Z",
-      "em_min": 10394
+      "em_min": 10379
     },
     "linha": "📅 Payroll (empregos dos EUA): sex 08/01 às 10:30 (Brasília). Costuma aumentar a volatilidade na hora do anúncio.",
     "linha_widget": null,
@@ -625,7 +625,7 @@
     "posicao_resultado_pct": 4.57,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 9.98,
+    "falta_para_alvo_pct": 9.97,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
