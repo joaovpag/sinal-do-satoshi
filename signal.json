@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2027-01-01T02:15:23Z",
-  "preco_usd": 49158.35,
+  "atualizado_em": "2027-01-01T02:30:25Z",
+  "preco_usd": 49158.36,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2027-01-01T02:00:00Z",
+  "ultima_vela_15m": "2027-01-01T02:15:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -3.3,
+  "variacao_24h_pct": -3.51,
   "regime": null,
   "sinais": {
     "curto": {
@@ -277,23 +277,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": 1.159e-06,
-        "oi_btc": 34084.782000000116,
-        "oi_usd": 1677707505.6912057
+        "funding_8h": 6.576e-07,
+        "oi_btc": 34141.794900000124,
+        "oi_usd": 1679438305.310496
       },
       "deribit": {
-        "funding_8h": 1.925e-05,
-        "oi_btc": 11657.133999640182,
-        "oi_usd": 573432490.0
+        "funding_8h": 1.696e-05,
+        "oi_btc": 11666.897918912835,
+        "oi_usd": 573627420.0
       },
       "hyperliquid": {
         "funding_8h": 0.0001,
-        "oi_btc": 55489.41544,
-        "oi_usd": 2731577453.86488
+        "oi_btc": 55420.0492,
+        "oi_usd": 2726721840.6892
       }
     },
-    "funding_8h_medio": 4.014e-05,
-    "oi_btc_total": 101231.33
+    "funding_8h_medio": 3.921e-05,
+    "oi_btc_total": 101228.74
   },
   "placar": {
     "modelo": "A1",
@@ -395,14 +395,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.5,
+    "duracao_s": 1.2,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.05,
+  "variacao_1h_pct": 0.04,
   "painel": {
     "status": "SINAL DE COMPRA ACESO",
     "cor": "verde",
@@ -603,7 +603,7 @@
       "tipo": "payroll",
       "nome": "Payroll (empregos dos EUA)",
       "utc": "2027-01-08T13:30Z",
-      "em_min": 10754
+      "em_min": 10739
     },
     "linha": "📅 Payroll (empregos dos EUA): sex 08/01 às 10:30 (Brasília). Costuma aumentar a volatilidade na hora do anúncio.",
     "linha_widget": null,
