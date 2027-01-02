@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2027-01-02T04:15:19Z",
-  "preco_usd": 47085.31,
+  "atualizado_em": "2027-01-02T04:30:26Z",
+  "preco_usd": 47084.91,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2027-01-02T04:00:00Z",
+  "ultima_vela_15m": "2027-01-02T04:15:00Z",
   "atraso_dados_min": 15,
-  "variacao_24h_pct": -4.21,
+  "variacao_24h_pct": -4.22,
   "regime": null,
   "sinais": {
     "curto": {
@@ -286,23 +286,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -6.36084e-05,
-        "oi_btc": 33922.34120000015,
-        "oi_usd": 1599102556.402127
+        "funding_8h": -5.43019e-05,
+        "oi_btc": 34003.23010000015,
+        "oi_usd": 1602732049.794477
       },
       "deribit": {
-        "funding_8h": 3.47e-06,
-        "oi_btc": 12050.465381883121,
-        "oi_usd": 567758520.0
+        "funding_8h": 2.08e-06,
+        "oi_btc": 12065.209707335101,
+        "oi_usd": 568336650.0
       },
       "hyperliquid": {
-        "funding_8h": 1.63496e-05,
-        "oi_btc": 52991.07334,
-        "oi_usd": 2498211161.5409603
+        "funding_8h": 2.01064e-05,
+        "oi_btc": 53013.95414,
+        "oi_usd": 2499077798.1596003
       }
     },
-    "funding_8h_medio": -1.46e-05,
-    "oi_btc_total": 98963.88
+    "funding_8h_medio": -1.071e-05,
+    "oi_btc_total": 99082.39
   },
   "placar": {
     "modelo": "A1",
@@ -404,14 +404,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.2,
+    "duracao_s": 1.6,
     "velas_novas": {
       "15m": 1,
       "1h": 0,
       "1d": 0
     }
   },
-  "variacao_1h_pct": -0.34,
+  "variacao_1h_pct": -0.38,
   "painel": {
     "status": "SINAL DE COMPRA ACESO",
     "cor": "verde",
@@ -429,7 +429,7 @@
       "maxima": 51656.6,
       "maxima_em": "2026-12-31T01:00:00Z",
       "desde_minima_pct": 1.6,
-      "desde_maxima_pct": -8.8,
+      "desde_maxima_pct": -8.9,
       "serie_1h": {
         "inicio": "2026-12-26T05:00:00Z",
         "fechamentos": [
@@ -612,7 +612,7 @@
       "tipo": "payroll",
       "nome": "Payroll (empregos dos EUA)",
       "utc": "2027-01-08T13:30Z",
-      "em_min": 9194
+      "em_min": 9179
     },
     "linha": "📅 Payroll (empregos dos EUA): sex 08/01 às 10:30 (Brasília). Costuma aumentar a volatilidade na hora do anúncio.",
     "linha_widget": null,
