@@ -1,12 +1,12 @@
 {
   "versao": "0.2-placar",
   "status": "calibrado",
-  "atualizado_em": "2027-01-02T00:00:31Z",
-  "preco_usd": 47366.56,
+  "atualizado_em": "2027-01-02T00:15:22Z",
+  "preco_usd": 46860.19,
   "preco_fonte": "coinbase",
-  "ultima_vela_15m": "2027-01-01T23:45:00Z",
-  "atraso_dados_min": 16,
-  "variacao_24h_pct": -3.95,
+  "ultima_vela_15m": "2027-01-02T00:00:00Z",
+  "atraso_dados_min": 15,
+  "variacao_24h_pct": -5.08,
   "regime": null,
   "sinais": {
     "curto": {
@@ -97,8 +97,8 @@
     ],
     "legenda": "chance de cair (normal)",
     "posicao": {
-      "texto": "BTC +0,4% · alvo +15%",
-      "cor": "verde"
+      "texto": "BTC -0,7% · alvo +15%",
+      "cor": "vermelho"
     }
   },
   "previsao": {
@@ -286,23 +286,23 @@
   "derivativos": {
     "por_fonte": {
       "okx": {
-        "funding_8h": -3.96769e-05,
-        "oi_btc": 33472.21270000016,
-        "oi_usd": 1583439841.2074776
+        "funding_8h": -4.43479e-05,
+        "oi_btc": 33220.87820000015,
+        "oi_usd": 1557590773.1973872
       },
       "deribit": {
-        "funding_8h": 2.102e-05,
-        "oi_btc": 12008.395089425077,
-        "oi_usd": 567385260.0
+        "funding_8h": 2.097e-05,
+        "oi_btc": 12084.409839457223,
+        "oi_usd": 566573930.0
       },
       "hyperliquid": {
-        "funding_8h": -4.70728e-05,
-        "oi_btc": 53516.05232,
-        "oi_usd": 2531897951.31152
+        "funding_8h": -2.52368e-05,
+        "oi_btc": 53709.47772,
+        "oi_usd": 2520478370.44416
       }
     },
-    "funding_8h_medio": -2.191e-05,
-    "oi_btc_total": 98996.66
+    "funding_8h_medio": -1.62e-05,
+    "oi_btc_total": 99014.77
   },
   "placar": {
     "modelo": "A1",
@@ -404,14 +404,14 @@
   },
   "fontes_fora_do_ar": [],
   "execucao": {
-    "duracao_s": 1.9,
+    "duracao_s": 1.7,
     "velas_novas": {
       "15m": 1,
-      "1h": 1,
-      "1d": 1
+      "1h": 0,
+      "1d": 0
     }
   },
-  "variacao_1h_pct": -0.32,
+  "variacao_1h_pct": -1.05,
   "painel": {
     "status": "SINAL DE COMPRA ACESO",
     "cor": "verde",
@@ -421,15 +421,15 @@
       "texto": "Risco de curto prazo normal: chance de cair 3% em 24h = 26% (normal 27%).",
       "nivel": "normal"
     },
-    "falta_virada_pct": -0.1,
+    "falta_virada_pct": 1.0,
     "media20": 47341.89,
     "movimento_7d": {
       "minima": 46974.85,
       "minima_em": "2027-01-01T23:00:00Z",
       "maxima": 51656.6,
       "maxima_em": "2026-12-31T01:00:00Z",
-      "desde_minima_pct": 0.8,
-      "desde_maxima_pct": -8.3,
+      "desde_minima_pct": -0.2,
+      "desde_maxima_pct": -9.3,
       "serie_1h": {
         "inicio": "2026-12-26T01:00:00Z",
         "fechamentos": [
@@ -612,16 +612,16 @@
       "tipo": "payroll",
       "nome": "Payroll (empregos dos EUA)",
       "utc": "2027-01-08T13:30Z",
-      "em_min": 9449
+      "em_min": 9434
     },
     "linha": "📅 Payroll (empregos dos EUA): sex 08/01 às 10:30 (Brasília). Costuma aumentar a volatilidade na hora do anúncio.",
     "linha_widget": null,
     "calendario_ok": true
   },
   "carteira": {
-    "btc_pct": 76.2,
-    "usdt_pct": 23.8,
-    "carteira_resultado_pct": 0.28,
+    "btc_pct": 76.1,
+    "usdt_pct": 23.9,
+    "carteira_resultado_pct": -0.53,
     "operacoes": 2,
     "ultima_operacao": {
       "data": "2026-12-14T22:33:49Z",
@@ -631,10 +631,10 @@
       "nota": "Binance spot: +0,00199 BTC, taxa 0,00000199 BTC (preço já inclui a taxa de 0,1%). Preço aproximado pelo horário, em plena queda (US$ 45.500–46.300); a fração quase não depende dele"
     },
     "preco_medio": 47190.26,
-    "posicao_resultado_pct": 0.37,
+    "posicao_resultado_pct": -0.7,
     "alvo_pct": 15,
     "preco_alvo": 54268.8,
-    "falta_para_alvo_pct": 14.57,
+    "falta_para_alvo_pct": 15.81,
     "alerta_queda_pct": null,
     "degraus_recompra_pct": [
       5,
@@ -646,5 +646,11 @@
     ],
     "preco_alerta_queda": null
   },
-  "alertas": []
+  "alertas": [
+    {
+      "tipo": "queda_24h",
+      "titulo": "BTC caiu -5,1% em 24h",
+      "texto": "Agora: US$ 46.860."
+    }
+  ]
 }
